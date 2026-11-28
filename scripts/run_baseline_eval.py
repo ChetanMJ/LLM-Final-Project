@@ -39,9 +39,8 @@ def parse_final_answer(model_output: str) -> str:
     lines = [line.strip() for line in model_output.strip().splitlines() if line.strip()]
     return lines[-1] if lines else model_output.strip()
 
-def run_tatqa_eval(client: HFChatModelClient, n: int, include_context: bool) -> None:
-    """TODO: loop over the first `n` TAT-QA contexts (reuse the loading
-    pattern from scripts/explore_datasets.py), and for EACH question in each
+def run_tatqa_eval(client: HFChatModelClient, n: int, include_context: bool, split: str = "validation") -> None:
+    """TODO: loop over the first `n` TAT-QA contexts (reuse the loading    pattern from scripts/explore_datasets.py), and for EACH question in each
     context:
       1. Build the prompt with format_tatqa_prompt(table, paragraphs, question, include_context).
       2. prediction = parse_final_answer(client.generate(prompt))
@@ -52,7 +51,7 @@ def run_tatqa_eval(client: HFChatModelClient, n: int, include_context: bool) -> 
       4. Print the question, prediction, reference answer, and score(s).
     Keep a running count so you can print an aggregate accuracy/F1 at the end.
     """
-    dataset = load_dataset("next-tat/TAT-QA", split="train")
+    dataset = load_dataset("next-tat/TAT-QA", split=split)
 
     total = 0
     em_correct = 0
@@ -144,13 +143,14 @@ def main() -> None:
     parser.add_argument("--n", type=int, default=5)
     parser.add_argument("--model_id", default=DEFAULT_MODEL_ID)
     parser.add_argument("--no_context", action="store_true", help="Closed-book contamination probe")
+    parser.add_argument("--split", default="validation", help="TAT-QA split (train/validation/test). Ignored for financebench.")
     args = parser.parse_args()
 
     client = HFChatModelClient(model_id=args.model_id)
     include_context = not args.no_context
 
     if args.dataset == "tatqa":
-        run_tatqa_eval(client, args.n, include_context)
+        run_tatqa_eval(client, args.n, include_context, split=args.split)
     else:
         run_financebench_eval(client, args.n, include_context)
 
