@@ -101,3 +101,84 @@ if __name__ == "__main__":
     print(format_financebench_prompt(fb_evidence, fb_row["question"]))
     print("\n=== FinanceBench prompt (closed-book / contamination probe) ===")
     print(format_financebench_prompt(fb_evidence, fb_row["question"], include_context=False))
+
+
+def _format_tatqa_example_block(table, paragraphs, question, answer_text) -> str:
+    """Render one COMPLETE worked TAT-QA example (context+question+answer),
+    used as a few-shot exemplar shown to the model before the real question."""
+    paragraph_text = "\n".join(p["text"] for p in paragraphs)
+    return (
+        f"Table:\n{_format_table(table)}\n\n"
+        f"Paragraphs:\n{paragraph_text}\n\n"
+        f"Question: {question}\n"
+        f"Final Answer: {answer_text}\n"
+    )
+
+
+def format_tatqa_fewshot_prompt(exemplars, table, paragraphs, question, include_context=True) -> str:
+    """Few-shot version of format_tatqa_prompt: shows `exemplars` (already-solved
+    examples) before the real question.
+
+    `exemplars` is a list of dicts: {"table", "paragraphs", "question", "answer_text"}
+    """
+    instructions = (
+        "You are a financial analyst assistant. Answer the question using "
+        "numerical reasoning where needed (e.g. addition, subtraction, "
+        "percentage change). Keep your reasoning brief, then end your "
+        "response with a single line in the exact form:\n"
+        "Final Answer: <answer>\n"
+    )
+
+    exemplar_blocks = "\n---\n".join(
+        _format_tatqa_example_block(ex["table"], ex["paragraphs"], ex["question"], ex["answer_text"])
+        for ex in exemplars
+    )
+
+    if include_context:
+        paragraph_text = "\n".join(p["text"] for p in paragraphs)
+        context_block = f"Table:\n{_format_table(table)}\n\nParagraphs:\n{paragraph_text}\n\n"
+    else:
+        context_block = ""
+
+    return (
+        f"{instructions}\n"
+        f"Here are some example questions and answers:\n\n{exemplar_blocks}\n---\n\n"
+        f"Now answer this question:\n\n{context_block}Question: {question}\n"
+    )
+
+
+def _format_financebench_example_block(evidence_text, question, answer_text) -> str:
+    """Render one COMPLETE worked FinanceBench example, used as a few-shot exemplar."""
+    return (
+        f"Filing excerpt:\n{evidence_text}\n\n"
+        f"Question: {question}\n"
+        f"Final Answer: {answer_text}\n"
+    )
+
+
+def format_financebench_fewshot_prompt(exemplars, evidence_text, question, include_context=True) -> str:
+    """Few-shot version of format_financebench_prompt.
+
+    `exemplars` is a list of dicts: {"evidence_text", "question", "answer_text"}
+    """
+    instructions = (
+        "You are a financial analyst assistant. Answer the question about a "
+        "company's public SEC filing. If the question requires a computed "
+        "metric (e.g. a ratio or percentage), show the formula and numbers "
+        "you used, then end your response with a single line in the exact "
+        "form:\n"
+        "Final Answer: <answer>\n"
+    )
+
+    exemplar_blocks = "\n---\n".join(
+        _format_financebench_example_block(ex["evidence_text"], ex["question"], ex["answer_text"])
+        for ex in exemplars
+    )
+
+    context_block = f"Filing excerpt:\n{evidence_text}\n\n" if include_context else ""
+
+    return (
+        f"{instructions}\n"
+        f"Here are some example questions and answers:\n\n{exemplar_blocks}\n---\n\n"
+        f"Now answer this question:\n\n{context_block}Question: {question}\n"
+    )

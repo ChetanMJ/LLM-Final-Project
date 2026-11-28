@@ -16,7 +16,12 @@ from datasets import load_dataset
 
 from src.eval.metrics import exact_match, f1_score, numerical_accuracy
 from src.models.hf_chat_client import HFChatModelClient
-from src.prompting.templates import format_financebench_prompt, format_tatqa_prompt
+from src.prompting.templates import (
+    format_financebench_fewshot_prompt,
+    format_financebench_prompt,
+    format_tatqa_fewshot_prompt,
+    format_tatqa_prompt,
+)
 
 DEFAULT_MODEL_ID = "Qwen/Qwen2.5-0.5B-Instruct"  # swap to meta-llama/Llama-3.1-8B-Instruct on AWS
 _SCALE_MULTIPLIERS = {
@@ -61,20 +66,50 @@ def parse_final_answer(model_output: str) -> str:
     return lines[-1] if lines else model_output.strip()
 
 
+def build_tatqa_exemplars(k: int, split: str = "train") -> list[dict]:
+    """Pick k worked examples from TAT-QA's `split` (default train, so it
+    never overlaps with the validation/test split being evaluated)."""
+    if k == 0:
+        return []
+    exemplar_dataset = load_dataset("next-tat/TAT-QA", split=split)
+    exemplars = []
+    for row in exemplar_dataset:
+        if not row["questions"]:
+            continue
+        q = row["questions"][0]
+        answer_text = ", ".join(q["answer"]) if isinstance(q["answer"], list) else str(q["answer"])
+        exemplars.append({
+            "table": row["table"]["table"],
+            "paragraphs": row["paragraphs"],
+            "question": q["question"],
+            "answer_text": answer_text,
+        })
+        if len(exemplars) == k:
+            break
+    return exemplars
 
-def run_tatqa_eval(client: HFChatModelClient, n: int, include_context: bool, split: str = "validation") -> None:
-    """TODO: loop over the first `n` TAT-QA contexts (reuse the loading    pattern from scripts/explore_datasets.py), and for EACH question in each
-    context:
-      1. Build the prompt with format_tatqa_prompt(table, paragraphs, question, include_context).
-      2. prediction = parse_final_answer(client.generate(prompt))
-      3. Score it:
-         - if answer_type is "arithmetic": use numerical_accuracy(prediction, float(answer))
-         - else (span/multi-span): answer is a list of strings -- join them
-           (" ".join(answer)) and use exact_match + f1_score against that.
-      4. Print the question, prediction, reference answer, and score(s).
-    Keep a running count so you can print an aggregate accuracy/F1 at the end.
-    """
+
+def build_financebench_exemplars(k: int, n: int) -> list[dict]:
+    """FinanceBench has only one split, so exemplars are taken from the END
+    of the dataset while evaluation uses the first `n` rows -- avoids
+    showing the model the answer to a question it's about to be tested on."""
+    if k == 0:
+        return []
+    dataset = load_dataset("PatronusAI/financebench", split="train")
+    exemplar_rows = dataset.select(range(len(dataset) - k, len(dataset)))
+    return [
+        {
+            "evidence_text": row["evidence"][0]["evidence_text"],
+            "question": row["question"],
+            "answer_text": row["answer"],
+        }
+        for row in exemplar_rows
+    ]
+
+
+def run_tatqa_eval(client: HFChatModelClient, n: int, include_context: bool, split: str = "validation", k_shot: int = 0) -> None:
     dataset = load_dataset("next-tat/TAT-QA", split=split)
+    exemplars = build_tatqa_exemplars(k_shot)
 
     total = 0
     em_correct = 0
@@ -92,7 +127,10 @@ def run_tatqa_eval(client: HFChatModelClient, n: int, include_context: bool, spl
             answer = q["answer"]
             answer_type = q["answer_type"]
 
-            prompt = format_tatqa_prompt(table, paragraphs, question, include_context)
+            if k_shot > 0:
+                prompt = format_tatqa_fewshot_prompt(exemplars, table, paragraphs, question, include_context)
+            else:
+                prompt = format_tatqa_prompt(table, paragraphs, question, include_context)
             prediction = parse_final_answer(client.generate(prompt))
 
             total += 1
@@ -119,7 +157,7 @@ def run_tatqa_eval(client: HFChatModelClient, n: int, include_context: bool, spl
                     f1_total += f1
                     print(f"Q: {question}\n  pred={prediction!r} ref={reference_text!r} em={em} f1={f1:.2f}\n")
 
-    print(f"=== TAT-QA results over {total} questions ({n} contexts) ===")
+    print(f"=== TAT-QA results over {total} questions ({n} contexts, k_shot={k_shot}) ===")
     if numeric_total:
         print(f"Numerical accuracy: {numeric_correct}/{numeric_total} = {numeric_correct/numeric_total:.2%}")
     text_total = total - numeric_total
@@ -127,23 +165,12 @@ def run_tatqa_eval(client: HFChatModelClient, n: int, include_context: bool, spl
         print(f"Exact match: {em_correct}/{text_total} = {em_correct/text_total:.2%}")
         print(f"Average F1: {f1_total/text_total:.3f}")
 
-def run_financebench_eval(client: HFChatModelClient, n: int, include_context: bool) -> None:
-    """TODO: loop over the first `n` FinanceBench rows (reuse the loading
-    pattern from scripts/explore_datasets.py), and for each row:
-      1. evidence_text = row["evidence"][0]["evidence_text"] (just use the
-         first evidence chunk for simplicity).
-      2. Build the prompt with format_financebench_prompt(evidence_text, row["question"], include_context).
-      3. prediction = parse_final_answer(client.generate(prompt))
-      4. Score with numerical_accuracy(prediction, extract_number(row["answer"]))
-         -- NOTE: row["answer"] is itself a string like '$1577.00', so you'll
-         need to run it through extract_number too (import it from src.eval.metrics)
-         to get the reference as a float.
-      5. Print the question, prediction, reference answer, and score.
-    Keep a running count so you can print an aggregate accuracy at the end.
-    """
+
+def run_financebench_eval(client: HFChatModelClient, n: int, include_context: bool, k_shot: int = 0) -> None:
     from src.eval.metrics import extract_number
 
     dataset = load_dataset("PatronusAI/financebench", split="train")
+    exemplars = build_financebench_exemplars(k_shot, n)
 
     total = 0
     correct = 0
@@ -154,7 +181,10 @@ def run_financebench_eval(client: HFChatModelClient, n: int, include_context: bo
         question = row["question"]
         reference = extract_number(row["answer"])
 
-        prompt = format_financebench_prompt(evidence_text, question, include_context)
+        if k_shot > 0:
+            prompt = format_financebench_fewshot_prompt(exemplars, evidence_text, question, include_context)
+        else:
+            prompt = format_financebench_prompt(evidence_text, question, include_context)
         prediction = parse_final_answer(client.generate(prompt))
 
         total += 1
@@ -166,9 +196,8 @@ def run_financebench_eval(client: HFChatModelClient, n: int, include_context: bo
         correct += int(is_correct)
         print(f"Q: {question}\n  pred={prediction!r} ref={row['answer']!r} correct={is_correct}\n")
 
-    print(f"=== FinanceBench results over {total} questions ===")
+    print(f"=== FinanceBench results over {total} questions (k_shot={k_shot}) ===")
     print(f"Numerical accuracy: {correct}/{total} = {correct/total:.2%}")
-
 
 def main() -> None:
     parser = argparse.ArgumentParser()
@@ -177,15 +206,19 @@ def main() -> None:
     parser.add_argument("--model_id", default=DEFAULT_MODEL_ID)
     parser.add_argument("--no_context", action="store_true", help="Closed-book contamination probe")
     parser.add_argument("--split", default="validation", help="TAT-QA split (train/validation/test). Ignored for financebench.")
+    parser.add_argument("--k_shot", type=int, default=0, help="Number of few-shot exemplars (0 = zero-shot)")
     args = parser.parse_args()
 
     client = HFChatModelClient(model_id=args.model_id)
     include_context = not args.no_context
 
     if args.dataset == "tatqa":
-        run_tatqa_eval(client, args.n, include_context, split=args.split)
+        run_tatqa_eval(client, args.n, include_context, split=args.split, k_shot=args.k_shot)
     else:
-        run_financebench_eval(client, args.n, include_context)
+        run_financebench_eval(client, args.n, include_context, k_shot=args.k_shot)
+
+
+
 
 
 if __name__ == "__main__":
