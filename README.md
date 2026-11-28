@@ -2,7 +2,12 @@
 
 This project investigates whether parameter-efficient fine-tuning and retrieval augmentation provide complementary benefits for financial LLMs by fine-tuning Llama 3 on FinQA and ConvFinQA, augmenting it with retrieval over SEC filings, and evaluating performance on TAT-QA and FinanceBench using exact match, F1 score, numerical reasoning accuracy, and hallucination rate.
 
+A secondary research question: **can a small model with fine-tuning + RAG close the gap to a larger model's baseline performance?** Two framings, in order of priority:
+1. **In-family, no extra cost** — fine-tune + RAG a smaller sibling (e.g. Llama 3.2 1B/3B Instruct) and compare against zero-shot Llama 3.1 8B Instruct (no fine-tuning, no RAG). Runs entirely on the existing AWS instance with the same pipeline.
+2. **True large-model comparison (stretch goal)** — compare against a much larger model (e.g. Llama 3.1 70B, GPT-4) via a hosted API, since it won't fit on a single A10G. Requires a new API-based `ModelClient` implementation (same interface, no changes elsewhere) and incurs API costs.
+
 - **Base model:** Llama 3.1 8B Instruct (`meta-llama/Llama-3.1-8B-Instruct`)
+- **Small model (secondary question):** Llama 3.2 1B/3B Instruct
 - **Fine-tuning data:** FinQA, ConvFinQA
 - **Retrieval corpus:** SEC filings
 - **Evaluation benchmarks:** TAT-QA, FinanceBench
@@ -38,7 +43,8 @@ reports/        # write-ups, result tables, plots
 4. **PEFT fine-tuning** — QLoRA fine-tune Llama 3 on FinQA + ConvFinQA.
 5. **Retrieval augmentation** — build a SEC-filing retrieval index (chunk + embed + vector store) and add retrieval-augmented inference on top of (a) the base model and (b) the fine-tuned model.
 6. **Evaluation matrix** — evaluate all 4 combinations (base vs fine-tuned) x (no-RAG vs RAG) on TAT-QA and FinanceBench.
-7. **Analysis & write-up** — compare results to answer the complementarity question; write final report.
+7. **Small-vs-large comparison** — repeat fine-tuning + RAG on a smaller model (Llama 3.2 1B/3B) and compare its best configuration against zero-shot Llama 3.1 8B. Stretch goal: add a true large-model reference (e.g. Llama 3.1 70B / GPT-4) via a hosted API.
+8. **Analysis & write-up** — compare results to answer the complementarity question and the small-vs-large question; write final report.
 
 ## Setup
 
