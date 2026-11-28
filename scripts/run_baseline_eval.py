@@ -19,25 +19,28 @@ from src.models.hf_chat_client import HFChatModelClient
 from src.prompting.templates import format_financebench_prompt, format_tatqa_prompt
 
 DEFAULT_MODEL_ID = "Qwen/Qwen2.5-0.5B-Instruct"  # swap to meta-llama/Llama-3.1-8B-Instruct on AWS
+_SCALE_MULTIPLIERS = {
+    "thousand": 1_000,
+    "million": 1_000_000,
+    "billion": 1_000_000_000,
+}
 
 
-def parse_final_answer(model_output: str) -> str:
-    """TODO: our prompt templates instruct the model to end with a line like
-    "Final Answer: <answer>". Extract just the <answer> part.
+def parse_scaled_number(text: str) -> float | None:
+    """Extract a number from `text` AND apply a thousand/million/billion
+    multiplier if one of those words appears in the text, so "$14.7 million"
+    and "$14,740 thousand" both resolve to the same raw value (14,700,000)."""
+    from src.eval.metrics import extract_number
 
-    Hints:
-      - Use re.search(r"Final Answer:\\s*(.+)", model_output) to find it.
-      - If found, return group(1).strip().
-      - If NOT found (model didn't follow instructions -- this WILL happen
-        sometimes with the small dev model), fall back to returning the
-        whole model_output.strip() so scoring can still attempt something.
-    """
-    match = re.search(r"final answer[^:\n]*:\s*(.+)", model_output, re.IGNORECASE)
-    if match:
-        return match.group(1).strip()
+    number = extract_number(text)
+    if number is None:
+        return None
 
-    lines = [line.strip() for line in model_output.strip().splitlines() if line.strip()]
-    return lines[-1] if lines else model_output.strip()
+    lowered = text.lower()
+    for word, multiplier in _SCALE_MULTIPLIERS.items():
+        if word in lowered:
+            return number * multiplier
+    return number
 
 def run_tatqa_eval(client: HFChatModelClient, n: int, include_context: bool, split: str = "validation") -> None:
     """TODO: loop over the first `n` TAT-QA contexts (reuse the loading    pattern from scripts/explore_datasets.py), and for EACH question in each
