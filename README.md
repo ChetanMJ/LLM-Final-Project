@@ -1,8 +1,8 @@
 # LLM-Final-Project
 
-Investigating whether **parameter-efficient fine-tuning (PEFT)** and **retrieval augmentation (RAG)** provide complementary benefits for financial LLMs.
+This project investigates whether parameter-efficient fine-tuning and retrieval augmentation provide complementary benefits for financial LLMs by fine-tuning Llama 3 on FinQA and ConvFinQA, augmenting it with retrieval over SEC filings, and evaluating performance on TAT-QA and FinanceBench using exact match, F1 score, numerical reasoning accuracy, and hallucination rate.
 
-- **Base model:** Llama 3 (8B)
+- **Base model:** Llama 3.1 8B Instruct (`meta-llama/Llama-3.1-8B-Instruct`)
 - **Fine-tuning data:** FinQA, ConvFinQA
 - **Retrieval corpus:** SEC filings
 - **Evaluation benchmarks:** TAT-QA, FinanceBench
@@ -32,7 +32,7 @@ reports/        # write-ups, result tables, plots
 
 ## Roadmap
 
-1. **Environment setup** — provision the AWS instance, install CUDA-enabled PyTorch + dependencies, request Llama 3 access on Hugging Face.
+1. **Environment setup** — provision the AWS instance, install CUDA-enabled PyTorch + dependencies, request Llama 3 access on Hugging Face. ✅ Access granted to [Meta's Llama 3.1 Models & Evals collection](https://huggingface.co/collections/meta-llama/metas-llama-31-models-and-evals) on Hugging Face.
 2. **Data acquisition** — download FinQA, ConvFinQA, TAT-QA, FinanceBench, and a sample of SEC filings (EDGAR).
 3. **Baseline** — run zero-shot/few-shot Llama 3 on TAT-QA and FinanceBench to get baseline EM/F1/numerical-accuracy/hallucination numbers.
 4. **PEFT fine-tuning** — QLoRA fine-tune Llama 3 on FinQA + ConvFinQA.
@@ -41,6 +41,16 @@ reports/        # write-ups, result tables, plots
 7. **Analysis & write-up** — compare results to answer the complementarity question; write final report.
 
 ## Setup
+
+### AWS `g5.2xlarge` (training)
+
+```bash
+bash scripts/setup_env.sh
+```
+
+Runs GPU check, creates a venv, installs `requirements.txt`, logs in to Hugging Face, and verifies access to `meta-llama/Llama-3.1-8B-Instruct`.
+
+### Local (Windows, dev only)
 
 ```powershell
 python -m venv .venv

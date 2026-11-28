@@ -1,0 +1,72 @@
+"""Zero-shot prompt templates for TAT-QA and FinanceBench.
+
+The same template serves two purposes:
+  1. Normal zero-shot baseline: question + full context -> prompt
+  2. Contamination closed-book probe: question only, context withheld
+     (pass include_context=False) -- see README/project notes on why this
+     matters before trusting baseline numbers.
+"""
+
+
+def _format_table(table: list[list[str]]) -> str:
+    """Render a TAT-QA raw 2D table as a simple pipe-separated text table."""
+    return "\n".join(" | ".join(str(cell) for cell in row) for row in table)
+
+
+def format_tatqa_prompt(
+    table: list[list[str]],
+    paragraphs: list[dict],
+    question: str,
+    include_context: bool = True,
+) -> str:
+    """Build a zero-shot prompt for a single TAT-QA question.
+
+    TODO: write the instruction text. Things to decide and include:
+      - Tell the model it's a financial QA assistant.
+      - If include_context: include the table (use _format_table) and the
+        paragraph text. If not include_context: omit them entirely (this is
+        the contamination probe -- the model must answer blind).
+      - Tell the model HOW to format its answer (e.g. "respond with only the
+        final number or words, no explanation") -- this matters a lot for
+        how easy it is to score with exact-match later.
+      - Insert `question` at the end.
+    Return the full prompt string.
+    """
+    raise NotImplementedError("Fill in: build and return the TAT-QA prompt string")
+
+
+def format_financebench_prompt(
+    evidence_text: str,
+    question: str,
+    include_context: bool = True,
+) -> str:
+    """Build a zero-shot prompt for a single FinanceBench question.
+
+    TODO: same considerations as above. Note: FinanceBench answers can be a
+    short number OR a multi-step reasoning paragraph (see `question_type` in
+    explore_datasets.py output), so you may want to instruct the model to
+    show its work but put the FINAL answer on its own clearly-marked last
+    line (e.g. "Final Answer: ...") so eval code can extract it reliably
+    regardless of answer shape.
+    """
+    raise NotImplementedError("Fill in: build and return the FinanceBench prompt string")
+
+
+if __name__ == "__main__":
+    # Quick sanity check: load one real example from each dataset and print
+    # the prompt your templates produce, with and without context.
+    from datasets import load_dataset
+
+    tatqa_row = load_dataset("next-tat/TAT-QA", split="train")[0]
+    tatqa_question = tatqa_row["questions"][0]["question"]
+    print("=== TAT-QA prompt (with context) ===")
+    print(format_tatqa_prompt(tatqa_row["table"]["table"], tatqa_row["paragraphs"], tatqa_question))
+    print("\n=== TAT-QA prompt (closed-book / contamination probe) ===")
+    print(format_tatqa_prompt(tatqa_row["table"]["table"], tatqa_row["paragraphs"], tatqa_question, include_context=False))
+
+    fb_row = load_dataset("PatronusAI/financebench", split="train")[0]
+    fb_evidence = fb_row["evidence"][0]["evidence_text"]
+    print("\n=== FinanceBench prompt (with context) ===")
+    print(format_financebench_prompt(fb_evidence, fb_row["question"]))
+    print("\n=== FinanceBench prompt (closed-book / contamination probe) ===")
+    print(format_financebench_prompt(fb_evidence, fb_row["question"], include_context=False))
