@@ -14,7 +14,7 @@ import re
 
 from datasets import load_dataset
 
-from src.eval.metrics import exact_match, f1_score, numerical_accuracy
+from src.eval.metrics import exact_match, f1_score, hallucination_flag, numerical_accuracy
 from src.models.hf_chat_client import HFChatModelClient
 from src.prompting.templates import (
     format_financebench_fewshot_prompt,
@@ -107,6 +107,13 @@ def build_financebench_exemplars(k: int, n: int) -> list[dict]:
     ]
 
 
+def _tatqa_context_text(table: list[list[str]], paragraphs: list[dict]) -> str:
+    """Flatten a TAT-QA table + paragraphs into plain text, for checking
+    whether a prediction's numbers are actually grounded in the source."""
+    table_text = " ".join(str(cell) for row in table for cell in row)
+    paragraph_text = " ".join(p["text"] for p in paragraphs)
+    return f"{table_text} {paragraph_text}"
+
 def run_tatqa_eval(client: HFChatModelClient, n: int, include_context: bool, split: str = "validation", k_shot: int = 0) -> None:
     dataset = load_dataset("next-tat/TAT-QA", split=split)
     exemplars = build_tatqa_exemplars(k_shot)
@@ -116,11 +123,13 @@ def run_tatqa_eval(client: HFChatModelClient, n: int, include_context: bool, spl
     f1_total = 0.0
     numeric_total = 0
     numeric_correct = 0
+    hallucinated_count = 0
 
     for i in range(n):
         row = dataset[i]
         table = row["table"]["table"]
         paragraphs = row["paragraphs"]
+        context_text = _tatqa_context_text(table, paragraphs)
 
         for q in row["questions"]:
             question = q["question"]
@@ -134,11 +143,14 @@ def run_tatqa_eval(client: HFChatModelClient, n: int, include_context: bool, spl
             prediction = parse_final_answer(client.generate(prompt))
 
             total += 1
+            is_hallucinated = hallucination_flag(prediction, context_text)
+            hallucinated_count += int(is_hallucinated)
+
             if answer_type == "arithmetic":
                 numeric_total += 1
                 correct = numerical_accuracy(prediction, float(answer))
                 numeric_correct += int(correct)
-                print(f"Q: {question}\n  pred={prediction!r} ref={answer!r} numeric_correct={correct}\n")
+                print(f"Q: {question}\n  pred={prediction!r} ref={answer!r} numeric_correct={correct} hallucinated={is_hallucinated}\n")
             else:
                 reference_text = " ".join(answer) if isinstance(answer, list) else str(answer)
                 pred_scaled = parse_scaled_number(prediction)
@@ -149,13 +161,13 @@ def run_tatqa_eval(client: HFChatModelClient, n: int, include_context: bool, spl
                     correct = numerical_accuracy(str(pred_scaled), ref_scaled, tolerance=0.02)
                     numeric_correct += int(correct)
                     print(f"Q: {question}\n  pred={prediction!r} ref={reference_text!r} "
-                          f"numeric_correct={correct} (scale-normalized: {pred_scaled} vs {ref_scaled})\n")
+                          f"numeric_correct={correct} (scale-normalized: {pred_scaled} vs {ref_scaled}) hallucinated={is_hallucinated}\n")
                 else:
                     em = exact_match(prediction, reference_text)
                     f1 = f1_score(prediction, reference_text)
                     em_correct += int(em)
                     f1_total += f1
-                    print(f"Q: {question}\n  pred={prediction!r} ref={reference_text!r} em={em} f1={f1:.2f}\n")
+                    print(f"Q: {question}\n  pred={prediction!r} ref={reference_text!r} em={em} f1={f1:.2f} hallucinated={is_hallucinated}\n")
 
     print(f"=== TAT-QA results over {total} questions ({n} contexts, k_shot={k_shot}) ===")
     if numeric_total:
@@ -164,7 +176,9 @@ def run_tatqa_eval(client: HFChatModelClient, n: int, include_context: bool, spl
     if text_total:
         print(f"Exact match: {em_correct}/{text_total} = {em_correct/text_total:.2%}")
         print(f"Average F1: {f1_total/text_total:.3f}")
-
+    print(f"Hallucination rate: {hallucinated_count}/{total} = {hallucinated_count/total:.2%}"
+          + (" (NOTE: closed-book run -- high rate expected/uninformative here)" if not include_context else ""))
+    
 
 def run_financebench_eval(client: HFChatModelClient, n: int, include_context: bool, k_shot: int = 0) -> None:
     from src.eval.metrics import extract_number
@@ -174,6 +188,7 @@ def run_financebench_eval(client: HFChatModelClient, n: int, include_context: bo
 
     total = 0
     correct = 0
+    hallucinated_count = 0
 
     for i in range(n):
         row = dataset[i]
@@ -188,16 +203,21 @@ def run_financebench_eval(client: HFChatModelClient, n: int, include_context: bo
         prediction = parse_final_answer(client.generate(prompt))
 
         total += 1
+        is_hallucinated = hallucination_flag(prediction, evidence_text)
+        hallucinated_count += int(is_hallucinated)
+
         if reference is None:
-            print(f"Q: {question}\n  pred={prediction!r} ref={row['answer']!r} (no number in reference, skipping score)\n")
+            print(f"Q: {question}\n  pred={prediction!r} ref={row['answer']!r} (no number in reference, skipping score) hallucinated={is_hallucinated}\n")
             continue
 
         is_correct = numerical_accuracy(prediction, reference)
         correct += int(is_correct)
-        print(f"Q: {question}\n  pred={prediction!r} ref={row['answer']!r} correct={is_correct}\n")
+        print(f"Q: {question}\n  pred={prediction!r} ref={row['answer']!r} correct={is_correct} hallucinated={is_hallucinated}\n")
 
     print(f"=== FinanceBench results over {total} questions (k_shot={k_shot}) ===")
     print(f"Numerical accuracy: {correct}/{total} = {correct/total:.2%}")
+    print(f"Hallucination rate: {hallucinated_count}/{total} = {hallucinated_count/total:.2%}"
+          + (" (NOTE: closed-book run -- high rate expected/uninformative here)" if not include_context else ""))
 
 def main() -> None:
     parser = argparse.ArgumentParser()
