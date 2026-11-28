@@ -58,3 +58,8 @@ python -m venv .venv
 pip install -r requirements.txt
 huggingface-cli login
 ```
+
+## Known metric limitations
+
+- **Hallucination rate** (`hallucination_flag` in `src/eval/metrics.py`) compares the *magnitude* of numbers cited in a prediction against numbers present in the source context, ignoring sign. This avoids false positives from accounting notation (e.g. a cash outflow shown as `(1,577)` in a table vs. a natural-language answer describing it as `"$1,577 million"`), but as a trade-off it will not catch a model that reports the correct magnitude with the wrong direction (e.g. calling a `+500` gain a `-500` loss).
+- Multi-value text answers (e.g. a reference answer containing two numbers like `"$14,740 $1,910"`) are not reliably scored by either the numeric or text-based metrics currently.

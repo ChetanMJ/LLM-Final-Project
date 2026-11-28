@@ -139,8 +139,15 @@ def hallucination_flag(prediction: str, context: str) -> bool:
     pred_numbers = extract_all(prediction)
     context_numbers = extract_all(context)
 
+    # Compare magnitudes, not signed values: accounting notation shows cash
+    # outflows as negative/parenthesized e.g. "(1,577)", but a natural-language
+    # answer describing that same fact ("capital expenditure of $1,577
+    # million") states it as a positive magnitude. See README known-limitations
+    # note for the trade-off this introduces (misses sign-flip errors).
+    context_magnitudes = {abs(ctx_num) for ctx_num in context_numbers}
+
     for num in pred_numbers:
-        if not any(abs(num - ctx_num) <= 1e-6 for ctx_num in context_numbers):
+        if not any(abs(abs(num) - ctx_mag) <= 1e-6 for ctx_mag in context_magnitudes):
             return True
     return False
 
