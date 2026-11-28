@@ -210,7 +210,8 @@ def run_financebench_eval(client: HFChatModelClient, n: int, include_context: bo
             print(f"Q: {question}\n  pred={prediction!r} ref={row['answer']!r} (no number in reference, skipping score) hallucinated={is_hallucinated}\n")
             continue
 
-        is_correct = numerical_accuracy(prediction, reference)
+        pred_scaled = parse_scaled_number(prediction)
+        is_correct = pred_scaled is not None and numerical_accuracy(str(pred_scaled), reference)
         correct += int(is_correct)
         print(f"Q: {question}\n  pred={prediction!r} ref={row['answer']!r} correct={is_correct} hallucinated={is_hallucinated}\n")
 
