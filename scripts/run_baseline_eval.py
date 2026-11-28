@@ -32,8 +32,12 @@ def parse_final_answer(model_output: str) -> str:
         sometimes with the small dev model), fall back to returning the
         whole model_output.strip() so scoring can still attempt something.
     """
-    raise NotImplementedError("Fill in: extract the 'Final Answer: ...' line, with fallback")
+    match = re.search(r"final answer[^:\n]*:\s*(.+)", model_output, re.IGNORECASE)
+    if match:
+        return match.group(1).strip()
 
+    lines = [line.strip() for line in model_output.strip().splitlines() if line.strip()]
+    return lines[-1] if lines else model_output.strip()
 
 def run_tatqa_eval(client: HFChatModelClient, n: int, include_context: bool) -> None:
     """TODO: loop over the first `n` TAT-QA contexts (reuse the loading
@@ -48,8 +52,48 @@ def run_tatqa_eval(client: HFChatModelClient, n: int, include_context: bool) -> 
       4. Print the question, prediction, reference answer, and score(s).
     Keep a running count so you can print an aggregate accuracy/F1 at the end.
     """
-    raise NotImplementedError("Fill in: loop over TAT-QA questions, generate, parse, score, aggregate")
+    dataset = load_dataset("next-tat/TAT-QA", split="train")
 
+    total = 0
+    em_correct = 0
+    f1_total = 0.0
+    numeric_total = 0
+    numeric_correct = 0
+
+    for i in range(n):
+        row = dataset[i]
+        table = row["table"]["table"]
+        paragraphs = row["paragraphs"]
+
+        for q in row["questions"]:
+            question = q["question"]
+            answer = q["answer"]
+            answer_type = q["answer_type"]
+
+            prompt = format_tatqa_prompt(table, paragraphs, question, include_context)
+            prediction = parse_final_answer(client.generate(prompt))
+
+            total += 1
+            if answer_type == "arithmetic":
+                numeric_total += 1
+                correct = numerical_accuracy(prediction, float(answer))
+                numeric_correct += int(correct)
+                print(f"Q: {question}\n  pred={prediction!r} ref={answer!r} numeric_correct={correct}\n")
+            else:
+                reference = " ".join(answer) if isinstance(answer, list) else str(answer)
+                em = exact_match(prediction, reference)
+                f1 = f1_score(prediction, reference)
+                em_correct += int(em)
+                f1_total += f1
+                print(f"Q: {question}\n  pred={prediction!r} ref={reference!r} em={em} f1={f1:.2f}\n")
+
+    print(f"=== TAT-QA results over {total} questions ({n} contexts) ===")
+    if numeric_total:
+        print(f"Numerical accuracy: {numeric_correct}/{numeric_total} = {numeric_correct/numeric_total:.2%}")
+    text_total = total - numeric_total
+    if text_total:
+        print(f"Exact match: {em_correct}/{text_total} = {em_correct/text_total:.2%}")
+        print(f"Average F1: {f1_total/text_total:.3f}")
 
 def run_financebench_eval(client: HFChatModelClient, n: int, include_context: bool) -> None:
     """TODO: loop over the first `n` FinanceBench rows (reuse the loading
@@ -65,7 +109,33 @@ def run_financebench_eval(client: HFChatModelClient, n: int, include_context: bo
       5. Print the question, prediction, reference answer, and score.
     Keep a running count so you can print an aggregate accuracy at the end.
     """
-    raise NotImplementedError("Fill in: loop over FinanceBench rows, generate, parse, score, aggregate")
+    from src.eval.metrics import extract_number
+
+    dataset = load_dataset("PatronusAI/financebench", split="train")
+
+    total = 0
+    correct = 0
+
+    for i in range(n):
+        row = dataset[i]
+        evidence_text = row["evidence"][0]["evidence_text"]
+        question = row["question"]
+        reference = extract_number(row["answer"])
+
+        prompt = format_financebench_prompt(evidence_text, question, include_context)
+        prediction = parse_final_answer(client.generate(prompt))
+
+        total += 1
+        if reference is None:
+            print(f"Q: {question}\n  pred={prediction!r} ref={row['answer']!r} (no number in reference, skipping score)\n")
+            continue
+
+        is_correct = numerical_accuracy(prediction, reference)
+        correct += int(is_correct)
+        print(f"Q: {question}\n  pred={prediction!r} ref={row['answer']!r} correct={is_correct}\n")
+
+    print(f"=== FinanceBench results over {total} questions ===")
+    print(f"Numerical accuracy: {correct}/{total} = {correct/total:.2%}")
 
 
 def main() -> None:
