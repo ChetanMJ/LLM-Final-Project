@@ -32,7 +32,24 @@ def format_tatqa_prompt(
       - Insert `question` at the end.
     Return the full prompt string.
     """
-    raise NotImplementedError("Fill in: build and return the TAT-QA prompt string")
+    instructions = (
+        "You are a financial analyst assistant. Answer the question using "
+        "numerical reasoning where needed (e.g. addition, subtraction, "
+        "percentage change). Keep your reasoning brief, then end your "
+        "response with a single line in the exact form:\n"
+        "Final Answer: <answer>\n"
+    )
+
+    if include_context:
+        paragraph_text = "\n".join(p["text"] for p in paragraphs)
+        context_block = (
+            f"Table:\n{_format_table(table)}\n\n"
+            f"Paragraphs:\n{paragraph_text}\n\n"
+        )
+    else:
+        context_block = ""
+
+    return f"{instructions}\n{context_block}Question: {question}\n"
 
 
 def format_financebench_prompt(
@@ -49,7 +66,21 @@ def format_financebench_prompt(
     line (e.g. "Final Answer: ...") so eval code can extract it reliably
     regardless of answer shape.
     """
-    raise NotImplementedError("Fill in: build and return the FinanceBench prompt string")
+    instructions = (
+        "You are a financial analyst assistant. Answer the question about a "
+        "company's public SEC filing. If the question requires a computed "
+        "metric (e.g. a ratio or percentage), show the formula and numbers "
+        "you used, then end your response with a single line in the exact "
+        "form:\n"
+        "Final Answer: <answer>\n"
+    )
+
+    if include_context:
+        context_block = f"Filing excerpt:\n{evidence_text}\n\n"
+    else:
+        context_block = ""
+
+    return f"{instructions}\n{context_block}Question: {question}\n"
 
 
 if __name__ == "__main__":
