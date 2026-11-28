@@ -28,19 +28,39 @@ _SCALE_MULTIPLIERS = {
 
 def parse_scaled_number(text: str) -> float | None:
     """Extract a number from `text` AND apply a thousand/million/billion
-    multiplier if one of those words appears in the text, so "$14.7 million"
-    and "$14,740 thousand" both resolve to the same raw value (14,700,000)."""
-    from src.eval.metrics import extract_number
+    multiplier if one appears -- but ONLY consider numbers attached to a
+    '$' or a scale word, so bare numbers like a year (e.g. "2019") aren't
+    mistaken for the actual answer."""
+    pattern = (
+        r"\$\s?-?\(?[\d,]+\.?\d*\)?(?:\s*(thousand|million|billion))?"
+        r"|-?\(?[\d,]+\.?\d*\)?\s*(thousand|million|billion)\b"
+    )
+    match = re.search(pattern, text, re.IGNORECASE)
+    if not match:
+        return None
 
-    number = extract_number(text)
+    from src.eval.metrics import extract_number
+    number = extract_number(match.group())
     if number is None:
         return None
 
-    lowered = text.lower()
+    lowered = match.group().lower()
     for word, multiplier in _SCALE_MULTIPLIERS.items():
         if word in lowered:
             return number * multiplier
     return number
+
+def parse_final_answer(model_output: str) -> str:
+    """Extract the 'Final Answer: ...' line from the model's output, with a
+    last-line fallback if the model doesn't follow that exact phrasing."""
+    match = re.search(r"final answer[^:\n]*:\s*(.+)", model_output, re.IGNORECASE)
+    if match:
+        return match.group(1).strip()
+
+    lines = [line.strip() for line in model_output.strip().splitlines() if line.strip()]
+    return lines[-1] if lines else model_output.strip()
+
+
 
 def run_tatqa_eval(client: HFChatModelClient, n: int, include_context: bool, split: str = "validation") -> None:
     """TODO: loop over the first `n` TAT-QA contexts (reuse the loading    pattern from scripts/explore_datasets.py), and for EACH question in each
@@ -82,12 +102,22 @@ def run_tatqa_eval(client: HFChatModelClient, n: int, include_context: bool, spl
                 numeric_correct += int(correct)
                 print(f"Q: {question}\n  pred={prediction!r} ref={answer!r} numeric_correct={correct}\n")
             else:
-                reference = " ".join(answer) if isinstance(answer, list) else str(answer)
-                em = exact_match(prediction, reference)
-                f1 = f1_score(prediction, reference)
-                em_correct += int(em)
-                f1_total += f1
-                print(f"Q: {question}\n  pred={prediction!r} ref={reference!r} em={em} f1={f1:.2f}\n")
+                reference_text = " ".join(answer) if isinstance(answer, list) else str(answer)
+                pred_scaled = parse_scaled_number(prediction)
+                ref_scaled = parse_scaled_number(reference_text)
+
+                if pred_scaled is not None and ref_scaled is not None:
+                    numeric_total += 1
+                    correct = numerical_accuracy(str(pred_scaled), ref_scaled, tolerance=0.02)
+                    numeric_correct += int(correct)
+                    print(f"Q: {question}\n  pred={prediction!r} ref={reference_text!r} "
+                          f"numeric_correct={correct} (scale-normalized: {pred_scaled} vs {ref_scaled})\n")
+                else:
+                    em = exact_match(prediction, reference_text)
+                    f1 = f1_score(prediction, reference_text)
+                    em_correct += int(em)
+                    f1_total += f1
+                    print(f"Q: {question}\n  pred={prediction!r} ref={reference_text!r} em={em} f1={f1:.2f}\n")
 
     print(f"=== TAT-QA results over {total} questions ({n} contexts) ===")
     if numeric_total:
