@@ -12,6 +12,7 @@ Run:
 import argparse
 import re
 
+import torch
 from datasets import load_dataset
 
 from src.eval.metrics import exact_match, f1_score, hallucination_flag, numerical_accuracy
@@ -230,7 +231,13 @@ def main() -> None:
     parser.add_argument("--k_shot", type=int, default=0, help="Number of few-shot exemplars (0 = zero-shot)")
     args = parser.parse_args()
 
-    client = HFChatModelClient(model_id=args.model_id)
+    if torch.cuda.is_available():
+        device, dtype = "cuda", torch.bfloat16
+    else:
+        device, dtype = "cpu", torch.float32
+    print(f"Using device={device}, dtype={dtype}")
+
+    client = HFChatModelClient(model_id=args.model_id, device=device, torch_dtype=dtype)
     include_context = not args.no_context
 
     if args.dataset == "tatqa":
