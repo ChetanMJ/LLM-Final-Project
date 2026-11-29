@@ -12,6 +12,7 @@ from .base import ModelClient
 
 class HFChatModelClient(ModelClient):
     def __init__(self, model_id: str, device: str = "cpu", torch_dtype: torch.dtype = torch.float32):
+        self.model_id = model_id
         self.tokenizer = AutoTokenizer.from_pretrained(model_id)
         self.model = AutoModelForCausalLM.from_pretrained(model_id, torch_dtype=torch_dtype)
         self.model.to(device)

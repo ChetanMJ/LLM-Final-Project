@@ -191,6 +191,7 @@ def run_tatqa_eval(client: HFChatModelClient, n: int, include_context: bool, spl
                 print(f"Q: {question}\n  pred={prediction!r} ref={answer!r} numeric_correct={correct} hallucinated={hallucination_display}\n")
                 if logger:
                     logger.log(dataset="tatqa", split=split, k_shot=k_shot, include_context=include_context,
+                                model_id=client.model_id,
                                 question=question, prediction=prediction, reference=answer, answer_type=answer_type,
                                 numeric_correct=correct, hallucinated=hallucination_display)
             else:
@@ -206,6 +207,7 @@ def run_tatqa_eval(client: HFChatModelClient, n: int, include_context: bool, spl
                           f"numeric_correct={correct} (scale-normalized: {pred_scaled} vs {ref_scaled}) hallucinated={hallucination_display}\n")
                     if logger:
                         logger.log(dataset="tatqa", split=split, k_shot=k_shot, include_context=include_context,
+                                    model_id=client.model_id,
                                     question=question, prediction=prediction, reference=reference_text, answer_type=answer_type,
                                     numeric_correct=correct, hallucinated=hallucination_display)
                 else:
@@ -216,6 +218,7 @@ def run_tatqa_eval(client: HFChatModelClient, n: int, include_context: bool, spl
                     print(f"Q: {question}\n  pred={prediction!r} ref={reference_text!r} em={em} f1={f1:.2f} hallucinated={hallucination_display}\n")
                     if logger:
                         logger.log(dataset="tatqa", split=split, k_shot=k_shot, include_context=include_context,
+                                    model_id=client.model_id,
                                     question=question, prediction=prediction, reference=reference_text, answer_type=answer_type,
                                     exact_match=em, f1=f1, hallucinated=hallucination_display)
 
@@ -266,6 +269,7 @@ def run_financebench_eval(client: HFChatModelClient, n: int, include_context: bo
             print(f"Q: {question}\n  pred={prediction!r} ref={row['answer']!r} (no number in reference, skipping score) hallucinated={hallucination_display}\n")
             if logger:
                 logger.log(dataset="financebench", k_shot=k_shot, include_context=include_context,
+                            model_id=client.model_id,
                             question=question, prediction=prediction, reference=row["answer"], hallucinated=hallucination_display)
             continue
 
@@ -275,6 +279,7 @@ def run_financebench_eval(client: HFChatModelClient, n: int, include_context: bo
         print(f"Q: {question}\n  pred={prediction!r} ref={row['answer']!r} correct={is_correct} hallucinated={hallucination_display}\n")
         if logger:
             logger.log(dataset="financebench", k_shot=k_shot, include_context=include_context,
+                        model_id=client.model_id,
                         question=question, prediction=prediction, reference=row["answer"],
                         numeric_correct=is_correct, hallucinated=hallucination_display)
 
