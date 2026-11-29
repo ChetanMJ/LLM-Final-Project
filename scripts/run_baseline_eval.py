@@ -10,6 +10,7 @@ Run:
     python scripts/run_baseline_eval.py --dataset tatqa --n 5 --no_context   # contamination probe
 """
 import argparse
+import csv
 import re
 
 import torch
@@ -30,6 +31,37 @@ _SCALE_MULTIPLIERS = {
     "million": 1_000_000,
     "billion": 1_000_000_000,
 }
+
+
+class ResultLogger:
+    """Writes one row per question to a CSV file, flushing after every row
+    so partial progress survives if the job is interrupted."""
+
+    FIELDS = [
+        "dataset", "split", "k_shot", "include_context", "model_id",
+        "question", "prediction", "reference", "answer_type",
+        "numeric_correct", "exact_match", "f1", "hallucinated",
+    ]
+
+    def __init__(self, path: str):
+        self.file = open(path, "w", newline="")
+        self.writer = csv.DictWriter(self.file, fieldnames=self.FIELDS)
+        self.writer.writeheader()
+
+    def log(self, **kwargs) -> None:
+        self.writer.writerow({field: kwargs.get(field, "") for field in self.FIELDS})
+        self.file.flush()
+
+    def close(self) -> None:
+        self.file.close()
+
+
+def default_csv_path(dataset: str, model_id: str, k_shot: int, include_context: bool) -> str:
+    """Auto-generate a unique filename per run config, so zero-shot/few-shot/
+    different-model runs don't silently overwrite each other's results."""
+    model_slug = model_id.split("/")[-1]
+    context_tag = "openbook" if include_context else "closedbook"
+    return f"results_{dataset}_{model_slug}_k{k_shot}_{context_tag}.csv"
 
 
 def parse_scaled_number(text: str) -> float | None:
@@ -115,7 +147,7 @@ def _tatqa_context_text(table: list[list[str]], paragraphs: list[dict]) -> str:
     paragraph_text = " ".join(p["text"] for p in paragraphs)
     return f"{table_text} {paragraph_text}"
 
-def run_tatqa_eval(client: HFChatModelClient, n: int, include_context: bool, split: str = "validation", k_shot: int = 0) -> None:
+def run_tatqa_eval(client: HFChatModelClient, n: int, include_context: bool, split: str = "validation", k_shot: int = 0, logger: ResultLogger | None = None) -> None:
     dataset = load_dataset("next-tat/TAT-QA", split=split)
     exemplars = build_tatqa_exemplars(k_shot)
 
@@ -157,6 +189,10 @@ def run_tatqa_eval(client: HFChatModelClient, n: int, include_context: bool, spl
                 correct = numerical_accuracy(prediction, float(answer))
                 numeric_correct += int(correct)
                 print(f"Q: {question}\n  pred={prediction!r} ref={answer!r} numeric_correct={correct} hallucinated={hallucination_display}\n")
+                if logger:
+                    logger.log(dataset="tatqa", split=split, k_shot=k_shot, include_context=include_context,
+                                question=question, prediction=prediction, reference=answer, answer_type=answer_type,
+                                numeric_correct=correct, hallucinated=hallucination_display)
             else:
                 reference_text = " ".join(answer) if isinstance(answer, list) else str(answer)
                 pred_scaled = parse_scaled_number(prediction)
@@ -168,12 +204,20 @@ def run_tatqa_eval(client: HFChatModelClient, n: int, include_context: bool, spl
                     numeric_correct += int(correct)
                     print(f"Q: {question}\n  pred={prediction!r} ref={reference_text!r} "
                           f"numeric_correct={correct} (scale-normalized: {pred_scaled} vs {ref_scaled}) hallucinated={hallucination_display}\n")
+                    if logger:
+                        logger.log(dataset="tatqa", split=split, k_shot=k_shot, include_context=include_context,
+                                    question=question, prediction=prediction, reference=reference_text, answer_type=answer_type,
+                                    numeric_correct=correct, hallucinated=hallucination_display)
                 else:
                     em = exact_match(prediction, reference_text)
                     f1 = f1_score(prediction, reference_text)
                     em_correct += int(em)
                     f1_total += f1
                     print(f"Q: {question}\n  pred={prediction!r} ref={reference_text!r} em={em} f1={f1:.2f} hallucinated={hallucination_display}\n")
+                    if logger:
+                        logger.log(dataset="tatqa", split=split, k_shot=k_shot, include_context=include_context,
+                                    question=question, prediction=prediction, reference=reference_text, answer_type=answer_type,
+                                    exact_match=em, f1=f1, hallucinated=hallucination_display)
 
     print(f"=== TAT-QA results over {total} questions ({n} contexts, k_shot={k_shot}) ===")
     if numeric_total:
@@ -187,7 +231,7 @@ def run_tatqa_eval(client: HFChatModelClient, n: int, include_context: bool, spl
               f"{hallucinated_count}/{hallucination_eligible_total} = {hallucinated_count/hallucination_eligible_total:.2%}")
             
 
-def run_financebench_eval(client: HFChatModelClient, n: int, include_context: bool, k_shot: int = 0) -> None:
+def run_financebench_eval(client: HFChatModelClient, n: int, include_context: bool, k_shot: int = 0, logger: ResultLogger | None = None) -> None:
     from src.eval.metrics import extract_number
 
     dataset = load_dataset("PatronusAI/financebench", split="train")
@@ -220,12 +264,19 @@ def run_financebench_eval(client: HFChatModelClient, n: int, include_context: bo
 
         if reference is None:
             print(f"Q: {question}\n  pred={prediction!r} ref={row['answer']!r} (no number in reference, skipping score) hallucinated={hallucination_display}\n")
+            if logger:
+                logger.log(dataset="financebench", k_shot=k_shot, include_context=include_context,
+                            question=question, prediction=prediction, reference=row["answer"], hallucinated=hallucination_display)
             continue
 
         pred_scaled = parse_scaled_number(prediction)
         is_correct = pred_scaled is not None and numerical_accuracy(str(pred_scaled), reference)
         correct += int(is_correct)
         print(f"Q: {question}\n  pred={prediction!r} ref={row['answer']!r} correct={is_correct} hallucinated={hallucination_display}\n")
+        if logger:
+            logger.log(dataset="financebench", k_shot=k_shot, include_context=include_context,
+                        question=question, prediction=prediction, reference=row["answer"],
+                        numeric_correct=is_correct, hallucinated=hallucination_display)
 
     print(f"=== FinanceBench results over {total} questions (k_shot={k_shot}) ===")
     print(f"Numerical accuracy: {correct}/{total} = {correct/total:.2%}")
@@ -242,6 +293,7 @@ def main() -> None:
     parser.add_argument("--no_context", action="store_true", help="Closed-book contamination probe")
     parser.add_argument("--split", default="validation", help="TAT-QA split (train/validation/test). Ignored for financebench.")
     parser.add_argument("--k_shot", type=int, default=0, help="Number of few-shot exemplars (0 = zero-shot)")
+    parser.add_argument("--output_csv", default=None, help="Override the auto-generated CSV output filename")
     args = parser.parse_args()
 
     if torch.cuda.is_available():
@@ -253,14 +305,20 @@ def main() -> None:
     client = HFChatModelClient(model_id=args.model_id, device=device, torch_dtype=dtype)
     include_context = not args.no_context
 
-    if args.dataset == "tatqa":
-        run_tatqa_eval(client, args.n, include_context, split=args.split, k_shot=args.k_shot)
-    else:
-        run_financebench_eval(client, args.n, include_context, k_shot=args.k_shot)
+    csv_path = args.output_csv or default_csv_path(args.dataset, args.model_id, args.k_shot, include_context)
+    print(f"Writing structured results to: {csv_path}")
+    logger = ResultLogger(csv_path)
+
+    try:
+        if args.dataset == "tatqa":
+            run_tatqa_eval(client, args.n, include_context, split=args.split, k_shot=args.k_shot, logger=logger)
+        else:
+            run_financebench_eval(client, args.n, include_context, k_shot=args.k_shot, logger=logger)
+    finally:
+        logger.close()
 
 
-
-
-
+if __name__ == "__main__":
+    main()
 if __name__ == "__main__":
     main()
