@@ -14,7 +14,7 @@ echo "== Project dependencies =="
 pip install -r requirements.txt
 
 echo "== Hugging Face login =="
-huggingface-cli login
+hf auth whoami || hf auth login
 
 echo "== Verifying Llama 3.1 access =="
 python scripts/verify_llama_access.py
