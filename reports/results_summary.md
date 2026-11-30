@@ -51,9 +51,22 @@ While reviewing the FinQA baseline below, found that `numerical_accuracy` (in `s
 
 This is the "before fine-tuning" near-distribution baseline — FinQA's `train` split will be used for QLoRA fine-tuning, and this held-out `test` split result will be compared against the same eval run on the fine-tuned model.
 
+## FinQA — Llama 3.1 8B Instruct — Zero-shot — Closed-book (contamination probe)
+
+- **Config:** `--dataset finqa --n 200 --model_id meta-llama/Llama-3.1-8B-Instruct --no_context` (test split, k_shot=0)
+- **Run date:** 2026-11-29
+- **CSV:** `results_finqa_Llama-3.1-8B-Instruct_k0_closedbook.csv`
+
+| Metric | Score |
+|---|---|
+| Numerical accuracy | 0.00% (0/193) |
+| Exact match | 0.00% (0/7) |
+| Average F1 | 0.000 |
+
+**Interpretation:** Same collapse pattern as TAT-QA (61.14% → 0.00% with context removed). Despite FinQA being a well-known public benchmark that could plausibly have appeared in pretraining data, the model shows no sign of having memorized its answers — it needs the actual context to answer at all. This validates the FinQA open-book baseline above as a genuine measure of reasoning ability, not recall.
+
 ## Still to run
 
-- FinQA closed-book contamination probe (`--no_context`) — checks whether the base model already memorized FinQA (a well-known public benchmark) from pretraining
 - FinQA few-shot
 - ConvFinQA zero-shot and few-shot (open-book only — no closed-book variant possible, context+question are baked together in `input`)
 - TAT-QA few-shot (open-book and closed-book)
