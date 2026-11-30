@@ -1,0 +1,1023 @@
+dataset,split,k_shot,include_context,model_id,question,raw_output,prediction,reference,answer_type,numeric_correct,exact_match,f1,hallucinated
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"erage grant date fair value of stock option awards granted</td><td>$ 17.24</td><td>$ 10.19</td><td>$ 6.15</td></tr></table> .
+Question: what was the weighted average exercise price per share in 2007?
+",60.94,60.94,60.94,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"s granted</td><td>$ 17.24</td><td>$ 10.19</td><td>$ 6.15</td></tr></table> .
+Question: what was the weighted average exercise price per share in 2007?
+Answer: 60.94
+Question: and what was it in 2005?
+",25.14,25.14,25.14,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"/table> .
+Question: what was the weighted average exercise price per share in 2007?
+Answer: 60.94
+Question: and what was it in 2005?
+Answer: 25.14
+Question: what was, then, the change over the years?
+",35.8,35.8,35.8,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"wer: 60.94
+Question: and what was it in 2005?
+Answer: 25.14
+Question: what was, then, the change over the years?
+Answer: 35.8
+Question: what was the weighted average exercise price per share in 2005?
+",25.14,25.14,25.14,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"5.8
+Question: what was the weighted average exercise price per share in 2005?
+Answer: 25.14
+Question: and how much does that change represent in relation to this 2005 weighted average exercise price?
+",1.423,1.423,1.42403,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"llion and $ 19 million as of december 31 , 2017 and 2016 , respectively. .
+Question: what was the change in the unamortized debt issuance costs associated with the senior notes between 2016 and 2017?
+",-4.0,-4.0,-4.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"Question: what was the change in the unamortized debt issuance costs associated with the senior notes between 2016 and 2017?
+Answer: -4.0
+Question: so what was the percentage change during this time?
+",-0.21053,-0.21053,-0.21053,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"es between 2016 and 2017?
+Answer: -4.0
+Question: so what was the percentage change during this time?
+Answer: -0.21053
+Question: what was the change associated with credit facilities during that time?
+",3.0,3.0,3.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"was the percentage change during this time?
+Answer: -0.21053
+Question: what was the change associated with credit facilities during that time?
+Answer: 3.0
+Question: so what was the percentage change?
+",0.3000,0.3000,0.375,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct," for the purpose of paying the deferred compensation and the deferred benefit .
+Question: what is the ratio of discretionary company contributions to total expensed amounts for savings plans in 2009?
+",0.10782,0.10782,0.10826,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"on and the deferred benefit .
+Question: what is the ratio of discretionary company contributions to total expensed amounts for savings plans in 2009?
+Answer: 0.10826
+Question: what is that times 100?
+",10.826,10.826,10.82621,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct," inputs or unobservable inputs that are corroborated by market data . level 3 : unobservable inputs that are not corroborated by market data. .
+Question: what was the equipment rents payable in 2008?
+",93.0,93.0,93.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"are corroborated by market data . level 3 : unobservable inputs that are not corroborated by market data. .
+Question: what was the equipment rents payable in 2008?
+Answer: 93.0
+Question: and in 2007?
+",103.0,103.0,103.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"ot corroborated by market data. .
+Question: what was the equipment rents payable in 2008?
+Answer: 93.0
+Question: and in 2007?
+Answer: 103.0
+Question: so what was the difference between the two years?
+",-10.0,-10.0,-10.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"he equipment rents payable in 2008?
+Answer: 93.0
+Question: and in 2007?
+Answer: 103.0
+Question: so what was the difference between the two years?
+Answer: -10.0
+Question: and the value for 2007 again?
+",103.0,103.0,103.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"er: 103.0
+Question: so what was the difference between the two years?
+Answer: -10.0
+Question: and the value for 2007 again?
+Answer: 103.0
+Question: so what was the percentage change during this time?
+",-0.0971,-0.0971,-0.09709,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"educe variability of cash flows for forecasted sales of occ between two designated strike prices. .
+Question: how much did the gallons hedged in 2018 represent in relation to the ones hedged in 2017?
+",0.25,0.25,4.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"llons hedged in 2018 represent in relation to the ones hedged in 2017?
+Answer: 4.0
+Question: and in the previous year of this period, what was the aggregate fair value of the outstanding fuel hedges?
+",37.8,37.8,37.8,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"o the ones hedged in 2017?
+Answer: 4.0
+Question: and in the previous year of this period, what was the aggregate fair value of the outstanding fuel hedges?
+Answer: 37.8
+Question: what was it in 2015?
+",2.7,2.7,2.7,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct," aggregate fair value of the outstanding fuel hedges?
+Answer: 37.8
+Question: what was it in 2015?
+Answer: 2.7
+Question: how much, then, did the 2016 fair value represent in relation to this 2015 one?
+",13.889,13.889,14.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"td><td>2014</td><td>2014</td></tr><tr><td>7</td><td>total</td><td>257</td><td>4533</td><td>1018</td></tr></table> .
+Question: what was the total african and us net undeveloped acres expiring in 2016?
+",257.0,257.0,257.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"d><td>1018</td></tr></table> .
+Question: what was the total african and us net undeveloped acres expiring in 2016?
+Answer: 257.0
+Question: what percentage of undeveloped acres were in the us in 2018?
+",0.128,0.128,0.12574,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"and capital leases during the first quarter of 2012 , which we exercised due to favorable economic terms and market conditions. .
+Question: what was the cash provided by operating activities in 2013?
+",6823.0,6823.0,6823.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"arter of 2012 , which we exercised due to favorable economic terms and market conditions. .
+Question: what was the cash provided by operating activities in 2013?
+Answer: 6823.0
+Question: and in 2012?
+",6161.0,6161.0,6161.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"ons. .
+Question: what was the cash provided by operating activities in 2013?
+Answer: 6823.0
+Question: and in 2012?
+Answer: 6161.0
+Question: so what was the difference in this value between the years?
+",662.0,662.0,662.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"ng activities in 2013?
+Answer: 6823.0
+Question: and in 2012?
+Answer: 6161.0
+Question: so what was the difference in this value between the years?
+Answer: 662.0
+Question: and the value for 2012 again?
+",6161.0,6161.0,6161.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"uestion: so what was the difference in this value between the years?
+Answer: 662.0
+Question: and the value for 2012 again?
+Answer: 6161.0
+Question: so what was the percentage change during this time?
+",0.10773,0.10773,0.10745,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,">2014</td><td>23</td></tr><tr><td>6</td><td>total</td><td>66</td><td>894</td><td>28</td><td>243</td></tr></table> .
+Question: what is the amount of oil and gas mmboe from canada divided by the total?
+",0.24722,0.24722,0.24691,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"/td><td>66</td><td>894</td><td>28</td><td>243</td></tr></table> .
+Question: what is the amount of oil and gas mmboe from canada divided by the total?
+Answer: 0.24691
+Question: what is that times 100?
+",24.691,24.691,24.69136,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"usiness . in june and july of 2009 , we entered into agreements with third parties with respect to our .
+Question: what was the total of risk and insurance brokerage services segment revenue in 2009?
+",6305.0,6305.0,6305.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct," agreements with third parties with respect to our .
+Question: what was the total of risk and insurance brokerage services segment revenue in 2009?
+Answer: 6305.0
+Question: and what was that in 2008?
+",6197.0,6197.0,6197.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct," was the total of risk and insurance brokerage services segment revenue in 2009?
+Answer: 6305.0
+Question: and what was that in 2008?
+Answer: 6197.0
+Question: what was, then, the change over the year?
+",108.0,108.0,108.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"what was that in 2008?
+Answer: 6197.0
+Question: what was, then, the change over the year?
+Answer: 108.0
+Question: and how much does this change represent in relation to the 2008 total, in percentage?
+",0.0174,0.0174,0.01743,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"></table> the stock price performance included in this graph is not necessarily indicative of future stock price performance. .
+Question: what is the change in price of the s&p 500 from 2015 to 2016?
+",-1.74,-1.74,18.77,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"graph is not necessarily indicative of future stock price performance. .
+Question: what is the change in price of the s&p 500 from 2015 to 2016?
+Answer: 18.77
+Question: what is 100000 divided by 100?
+",1000.0,1000.0,1000.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"stion: what is the change in price of the s&p 500 from 2015 to 2016?
+Answer: 18.77
+Question: what is 100000 divided by 100?
+Answer: 1000.0
+Question: what is the product of the change by the quotient?
+",1877.0,1877.0,18770.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"he repurchase of blackrock 2019s series b preferred from affiliates of merrill lynch & co. , inc . ( 201cmerrill lynch 201d ) . interest .
+Question: what is the ratio of fair value to carrying value?
+",1.073,1.073,1.07513,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"rred from affiliates of merrill lynch & co. , inc . ( 201cmerrill lynch 201d ) . interest .
+Question: what is the ratio of fair value to carrying value?
+Answer: 1.07513
+Question: what is that less 1?
+",0.07513,0.07513,0.07513,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"er increased primarily due to increases in the average market prices of natural gas and purchased power in addition to an increase in demand. .
+Question: what was the number of gas customers in 2008?
+",93000.0,93000.0,93000.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"age market prices of natural gas and purchased power in addition to an increase in demand. .
+Question: what was the number of gas customers in 2008?
+Answer: 93000.0
+Question: and what was it in 2007?
+",86000.0,86000.0,86000.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"demand. .
+Question: what was the number of gas customers in 2008?
+Answer: 93000.0
+Question: and what was it in 2007?
+Answer: 86000.0
+Question: what was, then, the change in that number over the year?
+",7000.0,7000.0,7000.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"86000.0
+Question: what was, then, the change in that number over the year?
+Answer: 7000.0
+Question: and how much does this change represent in relation to the 2007 number of customers, in percentage?
+",0.0814,0.0814,0.0814,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"discussed above , partly offset by higher operating income . diluted and basic eps of $ 3.88 decreased by 13.4% ( 13.4 % ) . excluding .
+Question: what was, in millions, the operating income in 2017?
+",11503.0,11503.0,11503.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct," income . diluted and basic eps of $ 3.88 decreased by 13.4% ( 13.4 % ) . excluding .
+Question: what was, in millions, the operating income in 2017?
+Answer: 11503.0
+Question: and what was it in 2016?
+",10815.0,10815.0,10815.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"ng .
+Question: what was, in millions, the operating income in 2017?
+Answer: 11503.0
+Question: and what was it in 2016?
+Answer: 10815.0
+Question: what was, then, the change over the year, in millions?
+",672.0,672.0,688.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"in 2016?
+Answer: 10815.0
+Question: what was, then, the change over the year, in millions?
+Answer: 688.0
+Question: and in the previous year, what was the decline in the net earnings, also in millions?
+",932.0,932.0,932.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct," millions?
+Answer: 688.0
+Question: and in the previous year, what was the decline in the net earnings, also in millions?
+Answer: 932.0
+Question: what is that as a percentage of the 2015 net earnings?
+",0.13103,0.13103,0.134,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"s, also in millions?
+Answer: 932.0
+Question: what is that as a percentage of the 2015 net earnings?
+Answer: 0.134
+Question: what, then, can be concluded to have been those 2015 earnings, in millions?
+",6959.0,6959.0,6955.22388,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"s a percentage of the 2015 net earnings?
+Answer: 0.134
+Question: what, then, can be concluded to have been those 2015 earnings, in millions?
+Answer: 6955.22388
+Question: and what is that in billions?
+",6.95523,6.95523,6.95522,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"ain usstc and pm usa smokeless products . new types of smokeless products , as well as new packaging configurations .
+Question: what was the difference in total shipment volume between 2010 and 2011?
+",-0.8,-0.8,10.2,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"mokeless products , as well as new packaging configurations .
+Question: what was the difference in total shipment volume between 2010 and 2011?
+Answer: 10.2
+Question: and the specific value for 2010?
+",724.4,724.4,724.4,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"on: what was the difference in total shipment volume between 2010 and 2011?
+Answer: 10.2
+Question: and the specific value for 2010?
+Answer: 724.4
+Question: so what was the growth rate over this time?
+",0.01413,0.01413,0.01408,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"othmans' sole holding was a 60% ( 60 % ) interest in rbh . the remaining 40% ( 40 % ) interest in rbh was owned by pmi. .
+Question: what were the total accumulated other comprehensive losses in 2015?
+",9402.0,9402.0,9402.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"rbh . the remaining 40% ( 40 % ) interest in rbh was owned by pmi. .
+Question: what were the total accumulated other comprehensive losses in 2015?
+Answer: 9402.0
+Question: and what were they in 2014?
+",6826.0,6826.0,6826.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"hat were the total accumulated other comprehensive losses in 2015?
+Answer: 9402.0
+Question: and what were they in 2014?
+Answer: 6826.0
+Question: by what amount, then, did they increase over the year?
+",2576.0,2576.0,2576.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"0
+Question: and what were they in 2014?
+Answer: 6826.0
+Question: by what amount, then, did they increase over the year?
+Answer: 2576.0
+Question: what is this increase as a percent of the 2014 losses?
+",0.3777,0.3777,0.37738,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"year?
+Answer: 2576.0
+Question: what is this increase as a percent of the 2014 losses?
+Answer: 0.37738
+Question: and over the precedent year, from 2013 to 2014, what was that increase in those losses?
+",-1353.0,-1353.0,2636.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"38
+Question: and over the precedent year, from 2013 to 2014, what was that increase in those losses?
+Answer: 2636.0
+Question: and what is this precedent year increase as a percent of the 2013 losses?
+",0.62938,0.62938,0.62912,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"es in the debt 2019s fair value attributable to the changes in interest rates . we account for swaps as fair value .
+Question: what was the total expense for repairs and maintenance incurred in 2011?
+",2.2,2.2,2200.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct," we account for swaps as fair value .
+Question: what was the total expense for repairs and maintenance incurred in 2011?
+Answer: 2200.0
+Question: and what were the accrued casualty costs during 2010?
+",325.0,325.0,325.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"t were the accrued casualty costs during 2010?
+Answer: 325.0
+Question: assuming these accrued casualty costs were completely repaired in the following year, what then becomes that 2011 total expense?
+",249.0,249.0,2525.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct," a specified time period 2014is used as a measurement of our interest-rate risk position. .
+Question: in the year of 2008, what was the variance of the foreign exchange products in the first section?
+",3.4,3.4,4.4,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"interest-rate risk position. .
+Question: in the year of 2008, what was the variance of the foreign exchange products in the first section?
+Answer: 4.4
+Question: and what was it in the second section?
+",3.7,3.7,3.3,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"f the foreign exchange products in the first section?
+Answer: 4.4
+Question: and what was it in the second section?
+Answer: 3.3
+Question: what was, then, the combined total variance for both sections?
+",7.7,7.7,7.7,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"tion: and what was it in the second section?
+Answer: 3.3
+Question: what was, then, the combined total variance for both sections?
+Answer: 7.7
+Question: and what was the average variance between them?
+",3.85,3.85,3.85,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct," and what was the average variance between them?
+Answer: 3.85
+Question: in that same year, what was the combined total for the annual average related to interest-rate products, also in both sections?
+",3.3,3.3,2.5,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"
+Question: in that same year, what was the combined total for the annual average related to interest-rate products, also in both sections?
+Answer: 2.5
+Question: and what was the average between them?
+",1.25,1.25,1.25,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"e repurchase of blackrock 2019s series b preferred from affiliates of merrill lynch & co. , inc . ( 201cmerrill lynch 201d ) . interest .
+Question: what was the amount of notes maturing in june 2022?
+",750.0,750.0,750.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"iates of merrill lynch & co. , inc . ( 201cmerrill lynch 201d ) . interest .
+Question: what was the amount of notes maturing in june 2022?
+Answer: 750.0
+Question: and the maturity amount due in 2017?
+",700.0,700.0,700.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"t .
+Question: what was the amount of notes maturing in june 2022?
+Answer: 750.0
+Question: and the maturity amount due in 2017?
+Answer: 700.0
+Question: combined, what is the total of these two values?
+",1450.0,1450.0,1450.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"022?
+Answer: 750.0
+Question: and the maturity amount due in 2017?
+Answer: 700.0
+Question: combined, what is the total of these two values?
+Answer: 1450.0
+Question: and the total long-term borrowings?
+",4950.0,4950.0,4950.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"700.0
+Question: combined, what is the total of these two values?
+Answer: 1450.0
+Question: and the total long-term borrowings?
+Answer: 4950.0
+Question: and the total portion due in the next 36 months?
+",1450.0,1450.0,0.29293,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"ault on other indebtedness or are in bankruptcy or insolvency proceedings , an acceleration of the notes' maturity dates may occur. .
+Question: what is the sum of long-term debt due in 2004 and 2005?
+",965635.0,965635.0,965635.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"lvency proceedings , an acceleration of the notes' maturity dates may occur. .
+Question: what is the sum of long-term debt due in 2004 and 2005?
+Answer: 965635.0
+Question: what is the value for 2006?
+",75896.0,75896.0,75896.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"ccur. .
+Question: what is the sum of long-term debt due in 2004 and 2005?
+Answer: 965635.0
+Question: what is the value for 2006?
+Answer: 75896.0
+Question: what is the total sum including all 3 years?
+",1415331.0,1415331.0,1041531.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct," 2004 and 2005?
+Answer: 965635.0
+Question: what is the value for 2006?
+Answer: 75896.0
+Question: what is the total sum including all 3 years?
+Answer: 1041531.0
+Question: what is that divided by 1000?
+",1.04153,1.04153,1041.531,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"ging general agent ( mga ) relating to the previous crop year ( s ) in subsequent calendar quarters and this typically results .
+Question: what was the net favorable prior period development in 2010?
+",503.0,503.0,503.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"us crop year ( s ) in subsequent calendar quarters and this typically results .
+Question: what was the net favorable prior period development in 2010?
+Answer: 503.0
+Question: and what was it in 2008?
+",814.0,814.0,814.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"ly results .
+Question: what was the net favorable prior period development in 2010?
+Answer: 503.0
+Question: and what was it in 2008?
+Answer: 814.0
+Question: what was, then, the change over the years?
+",-311.0,-311.0,-311.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"swer: 503.0
+Question: and what was it in 2008?
+Answer: 814.0
+Question: what was, then, the change over the years?
+Answer: -311.0
+Question: what was the net favorable prior period development in 2008?
+",814.0,814.0,814.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"?
+Answer: -311.0
+Question: what was the net favorable prior period development in 2008?
+Answer: 814.0
+Question: and how much does that change represent in relation to this 2008 amount, in percentage?
+",-0.382,-0.382,-0.38206,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"ce territory . billed usage decreased 1868 gwh in the industrial sector including the loss of a large industrial customer to cogeneration. .
+Question: what was the change in net revenues during 2003?
+",50.8,50.8,50.8,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"he industrial sector including the loss of a large industrial customer to cogeneration. .
+Question: what was the change in net revenues during 2003?
+Answer: 50.8
+Question: what is the percent change?
+",0.0552,0.0552,0.05504,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"2007 , $ 41 million in 2006 and $ 42.5 million in 2005. .
+Question: what is the last year in which payments to participants in the unfunded german plans are expected to be approximately $ 26 million?
+",2008.0,2008.0,2012.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"5. .
+Question: what is the last year in which payments to participants in the unfunded german plans are expected to be approximately $ 26 million?
+Answer: 2012.0
+Question: and what is the first year?
+",2008.0,2008.0,2008.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"funded german plans are expected to be approximately $ 26 million?
+Answer: 2012.0
+Question: and what is the first year?
+Answer: 2008.0
+Question: how many years, then, are comprehended in this period?
+",4.0,4.0,4.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,": 2008.0
+Question: how many years, then, are comprehended in this period?
+Answer: 4.0
+Question: and what is the total of payments to participants in the unfunded german plans for each of those years?
+",104.0,104.0,26.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"al of payments to participants in the unfunded german plans for each of those years?
+Answer: 26.0
+Question: what is, then, the total amount of those payments in all of the years combined, in million?
+",104.0,104.0,104.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"e repurchase of blackrock 2019s series b preferred from affiliates of merrill lynch & co. , inc . ( 201cmerrill lynch 201d ) . interest .
+Question: what's the portion of fair value to carrying value?
+",1.07571,1.07571,1.07513,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"o. , inc . ( 201cmerrill lynch 201d ) . interest .
+Question: what's the portion of fair value to carrying value?
+Answer: 1.07513
+Question: so what percentage higher is fair value than carrying value?
+",0.07513,0.07513,0.07513,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"air value to carrying value?
+Answer: 1.07513
+Question: so what percentage higher is fair value than carrying value?
+Answer: 0.07513
+Question: what is the fair value of all notes due in 2015 and 2017?
+",1538.0,1538.0,1538.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"ge higher is fair value than carrying value?
+Answer: 0.07513
+Question: what is the fair value of all notes due in 2015 and 2017?
+Answer: 1538.0
+Question: and including the value of notes due in 2019?
+",1632.0,1632.0,2672.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"22 maintain system energy 2019s equity capital at a minimum of 35% ( 35 % ) of its total capitalization ( excluding short- term debt ) ; .
+Question: what are the annual long-term obligations in 2014?
+",385373.0,385373.0,385373.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"um of 35% ( 35 % ) of its total capitalization ( excluding short- term debt ) ; .
+Question: what are the annual long-term obligations in 2014?
+Answer: 385373.0
+Question: what is that divided by 1000?
+",385.373,385.373,385.373,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"bt ) ; .
+Question: what are the annual long-term obligations in 2014?
+Answer: 385373.0
+Question: what is that divided by 1000?
+Answer: 385.373
+Question: what are lease obligation at entergy lousiana?
+",149.0,149.0,149.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"?
+Answer: 385373.0
+Question: what is that divided by 1000?
+Answer: 385.373
+Question: what are lease obligation at entergy lousiana?
+Answer: 149.0
+Question: what is that value over the prior quotient?
+",0.38873,0.38873,0.38664,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"he potential future events discussed on page 94 under 201ccitigroup regulatory capital ratios , 201d also affected , or could affect , citibank , n.a. .
+Question: what was the tier 2 capital in 2008?
+",36.4,36.4,37.4,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"under 201ccitigroup regulatory capital ratios , 201d also affected , or could affect , citibank , n.a. .
+Question: what was the tier 2 capital in 2008?
+Answer: 37.4
+Question: and what was it in 2007?
+",4.2,4.2,39.6,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,".a. .
+Question: what was the tier 2 capital in 2008?
+Answer: 37.4
+Question: and what was it in 2007?
+Answer: 39.6
+Question: how much, then, did the 2008 amount represent in relation to this 2007 one?
+",0.94667,0.94667,0.94444,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct," in 2007?
+Answer: 39.6
+Question: how much, then, did the 2008 amount represent in relation to this 2007 one?
+Answer: 0.94444
+Question: and in that last year of the period, what was the total capital?
+",121.6,121.6,108.4,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"en, did the 2008 amount represent in relation to this 2007 one?
+Answer: 0.94444
+Question: and in that last year of the period, what was the total capital?
+Answer: 108.4
+Question: what was it in 2007?
+",121.6,121.6,121.6,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"94444
+Question: and in that last year of the period, what was the total capital?
+Answer: 108.4
+Question: what was it in 2007?
+Answer: 121.6
+Question: by how much, then, did it increase over the year?
+",-13.2,-13.2,-13.2,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct," programs for automation control systems , materials research , and environmental control that are applicable to its products. .
+Question: what was the change in the rd&e spendings from 2013 to 2014?
+",-0.1,-0.1,0.1,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"that are applicable to its products. .
+Question: what was the change in the rd&e spendings from 2013 to 2014?
+Answer: 0.1
+Question: and what is this change as a percentage of those spendings in 2013?
+",0.00952,0.00952,0.08333,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"nswer: 0.1
+Question: and what is this change as a percentage of those spendings in 2013?
+Answer: 0.08333
+Question: in this same year, what were these spendings as a percentage of the total net sales?
+",0.018,0.018,0.18,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"spendings in 2013?
+Answer: 0.08333
+Question: in this same year, what were these spendings as a percentage of the total net sales?
+Answer: 0.18
+Question: what were, then, those net sales, in billions?
+",7.22222,7.22222,7.22222,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"scussion of the extended indian point 2 outage in the second quarter entergy corporation and subsidiaries management 2019s financial discussion and analysis .
+Question: what was the 2016 net revenue?
+",1542.0,1542.0,1542.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"cond quarter entergy corporation and subsidiaries management 2019s financial discussion and analysis .
+Question: what was the 2016 net revenue?
+Answer: 1542.0
+Question: what was the 2015 net revenue?
+",1666.0,1666.0,1666.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"9s financial discussion and analysis .
+Question: what was the 2016 net revenue?
+Answer: 1542.0
+Question: what was the 2015 net revenue?
+Answer: 1666.0
+Question: what is the 2016 less the 2015 values?
+",-124.0,-124.0,-124.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"ue?
+Answer: 1542.0
+Question: what was the 2015 net revenue?
+Answer: 1666.0
+Question: what is the 2016 less the 2015 values?
+Answer: -124.0
+Question: what is that difference divided by the 2015 value?
+",-0.07431,-0.07431,-0.07443,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"<td>-19804 ( 19804 )</td></tr><tr><td>6</td><td>net assets from discontinued operations</td><td>$ 8929</td></tr></table> .
+Question: what was the average revenue from discontinued operations in 2013?
+",503.0,503.0,503.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"assets from discontinued operations</td><td>$ 8929</td></tr></table> .
+Question: what was the average revenue from discontinued operations in 2013?
+Answer: 503.0
+Question: what was the value in 2011?
+",974.0,974.0,974.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"r></table> .
+Question: what was the average revenue from discontinued operations in 2013?
+Answer: 503.0
+Question: what was the value in 2011?
+Answer: 974.0
+Question: what is the sum of those 2 years?
+",1477.0,1477.0,1477.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"m discontinued operations in 2013?
+Answer: 503.0
+Question: what was the value in 2011?
+Answer: 974.0
+Question: what is the sum of those 2 years?
+Answer: 1477.0
+Question: what is the sum divided by 2?
+",738.5,738.5,738.5,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"expenses within the consolidated statements of operations because they did not result from charges that occurred in the normal course of business. .
+Question: what was the value of liability in 2007?
+",11.9,11.9,1.2,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct," of operations because they did not result from charges that occurred in the normal course of business. .
+Question: what was the value of liability in 2007?
+Answer: 1.2
+Question: what was it in 2003?
+",9.0,9.0,5.7,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"that occurred in the normal course of business. .
+Question: what was the value of liability in 2007?
+Answer: 1.2
+Question: what was it in 2003?
+Answer: 5.7
+Question: what is the sum of those 2 years?
+",7.9,7.9,6.9,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"he value of liability in 2007?
+Answer: 1.2
+Question: what was it in 2003?
+Answer: 5.7
+Question: what is the sum of those 2 years?
+Answer: 6.9
+Question: what is the total sum including the 2001 value?
+",16.6,16.6,12.8,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"what was it in 2003?
+Answer: 5.7
+Question: what is the sum of those 2 years?
+Answer: 6.9
+Question: what is the total sum including the 2001 value?
+Answer: 12.8
+Question: what is the average per year?
+",4.267,4.267,4.26667,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"ed balance sheets . the term of the loan is seventy years ; however , the loan may be prepaid by tv .
+Question: what is the net change in the balance of other intangible assets net from 2003 to 2004?
+",-16246.0,-16246.0,-34446.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"he loan may be prepaid by tv .
+Question: what is the net change in the balance of other intangible assets net from 2003 to 2004?
+Answer: -34446.0
+Question: what percentage change does this represent?
+",-0.03357,-0.03357,-0.03378,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"td>188.9</td></tr><tr><td>7</td><td>31-dec-2017</td><td>193.5</td><td>208.1</td><td>230.9</td></tr></table> .
+Question: what is the value of citi common stock in 2017 less an initial $100 investment?
+",93.5,93.5,93.5,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"<td>193.5</td><td>208.1</td><td>230.9</td></tr></table> .
+Question: what is the value of citi common stock in 2017 less an initial $100 investment?
+Answer: 93.5
+Question: what is that divided by 100?
+",0.935,0.935,0.935,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"of estimated potential effect in underlying unrecognized tax benefits ranging from $ 0 to approximately $ 45 million. .
+Question: what was the total gross amount of unrecognized tax benefits in 2018?
+",196152.0,196152.0,196152.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"d tax benefits ranging from $ 0 to approximately $ 45 million. .
+Question: what was the total gross amount of unrecognized tax benefits in 2018?
+Answer: 196152.0
+Question: what was the value in 2017?
+",172945.0,172945.0,172945.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"45 million. .
+Question: what was the total gross amount of unrecognized tax benefits in 2018?
+Answer: 196152.0
+Question: what was the value in 2017?
+Answer: 172945.0
+Question: what is the net change?
+",2377.0,2377.0,23207.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"t of unrecognized tax benefits in 2018?
+Answer: 196152.0
+Question: what was the value in 2017?
+Answer: 172945.0
+Question: what is the net change?
+Answer: 23207.0
+Question: what is the percent change?
+",0.13373,0.13373,0.13419,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"o . d-98 , classification and measurement of redeemable securities ( 201ceitf d-98 201d ) .
+Question: what is the total of estimated future contingent acquisition obligations payable in cash in 2009?
+",79.3,79.3,76.7,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"f redeemable securities ( 201ceitf d-98 201d ) .
+Question: what is the total of estimated future contingent acquisition obligations payable in cash in 2009?
+Answer: 76.7
+Question: what is it in 2013?
+",70.2,70.2,75.6,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,".
+Question: what is the total of estimated future contingent acquisition obligations payable in cash in 2009?
+Answer: 76.7
+Question: what is it in 2013?
+Answer: 75.6
+Question: what is the net change?
+",-1.1,-1.1,1.1,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"sition obligations payable in cash in 2009?
+Answer: 76.7
+Question: what is it in 2013?
+Answer: 75.6
+Question: what is the net change?
+Answer: 1.1
+Question: what is the net change over the 2013 value?
+",0.0145,0.0145,0.01434,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,": 76.7
+Question: what is it in 2013?
+Answer: 75.6
+Question: what is the net change?
+Answer: 1.1
+Question: what is the net change over the 2013 value?
+Answer: 0.01434
+Question: what is that times 100?
+",143.4,143.4,1.43416,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct," outstanding series b debentures were redeemed for cash. .
+Question: as of december 31, 2012, what was the remaining amount under the share repurchase program for shares of schlumberger common stock?
+",1.0E+9,1.0E+9,0.88,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"12, what was the remaining amount under the share repurchase program for shares of schlumberger common stock?
+Answer: 0.88
+Question: and in the year before, what was the average price paid per share?
+",81.15,81.15,81.15,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"hare repurchase program for shares of schlumberger common stock?
+Answer: 0.88
+Question: and in the year before, what was the average price paid per share?
+Answer: 81.15
+Question: what was it in 2010?
+",64.48,64.48,64.48,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,".88
+Question: and in the year before, what was the average price paid per share?
+Answer: 81.15
+Question: what was it in 2010?
+Answer: 64.48
+Question: by how much, then, did it increase over the year?
+",16.67,16.67,16.67,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"uestion: what was it in 2010?
+Answer: 64.48
+Question: by how much, then, did it increase over the year?
+Answer: 16.67
+Question: and how much did that increase represent in relation to the 2010 price?
+",0.25803,0.25803,0.25853,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"the stock price performance included in this graph is not necessarily indicative of future stock price performance .
+Question: what is the difference of the price of cadence design from 2007 to 2012?
+",-21.08,-21.08,-21.08,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"not necessarily indicative of future stock price performance .
+Question: what is the difference of the price of cadence design from 2007 to 2012?
+Answer: -21.08
+Question: what is that divided by 100?
+",-0.2108,-0.2108,-0.2108,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"lance sheet arrangements , including special purpose entities , other than guarantees and contractual obligations discussed below. .
+Question: what was the net change in total debt from 2014 to 2015?
+",-1.0,-1.0,-1.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"e entities , other than guarantees and contractual obligations discussed below. .
+Question: what was the net change in total debt from 2014 to 2015?
+Answer: -1.0
+Question: what was the value in 2014?
+",29.5,29.5,29.5,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"obligations discussed below. .
+Question: what was the net change in total debt from 2014 to 2015?
+Answer: -1.0
+Question: what was the value in 2014?
+Answer: 29.5
+Question: what is the percent change?
+",-0.03386,-0.03386,-0.0339,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,", the case was remanded back to the trial court , and on may 30 , 2008 , a jury returned a .
+Question: what was the percentage of sq ft of the office in alpharette, georgia not leased as of 12/31/13?
+",0.04618,0.04618,0.64961,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"fice in alpharette, georgia not leased as of 12/31/13?
+Answer: 0.64961
+Question: at the same date, what was the ratio of sq ft of the alpharetta, georgia office to the one in jersey city, new jersey?
+",2.37326,2.37326,2.37383,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"ies . these actions resulted in restructuring and asset impairment charges of $ 240 million for 2013 . table of contents .
+Question: what was the change in net revenues between 12/28/12 and 12/29/13?
+",-633.0,-633.0,-633.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct," $ 240 million for 2013 . table of contents .
+Question: what was the change in net revenues between 12/28/12 and 12/29/13?
+Answer: -633.0
+Question: so what was the percentage change during this time?
+",-0.0119,-0.0119,-0.01187,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"en 12/28/12 and 12/29/13?
+Answer: -633.0
+Question: so what was the percentage change during this time?
+Answer: -0.01187
+Question: what was the percentage of impairment charges to net revenue in 2013?
+",0.0175,0.0175,0.00455,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"e tax rate as discussed above , partly offset by higher operating income . diluted and basic eps of $ 3.88 decreased by 13.4% ( 13.4 % ) . excluding .
+Question: what was the operating income in 2017?
+",11503.0,11503.0,11503.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"gher operating income . diluted and basic eps of $ 3.88 decreased by 13.4% ( 13.4 % ) . excluding .
+Question: what was the operating income in 2017?
+Answer: 11503.0
+Question: and what was it in 2016?
+",10815.0,10815.0,10815.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct," 13.4% ( 13.4 % ) . excluding .
+Question: what was the operating income in 2017?
+Answer: 11503.0
+Question: and what was it in 2016?
+Answer: 10815.0
+Question: what was, then, the change over the year?
+",672.0,672.0,688.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"g income in 2017?
+Answer: 11503.0
+Question: and what was it in 2016?
+Answer: 10815.0
+Question: what was, then, the change over the year?
+Answer: 688.0
+Question: what was the operating income in 2016?
+",10815.0,10815.0,10815.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"er the year?
+Answer: 688.0
+Question: what was the operating income in 2016?
+Answer: 10815.0
+Question: and how much does that change represent in relation to this 2016 operating income, in percentage?
+",0.0635,0.0635,0.06362,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"s resulted in the issuance of 1.4 million shares , 1.0 million shares , and 4.7 million shares during the respective periods. .
+Question: what is the net cash from operating and investing activities?
+",-1826.0,-1826.0,3228.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"nd 4.7 million shares during the respective periods. .
+Question: what is the net cash from operating and investing activities?
+Answer: 3228.0
+Question: what is the net cash from financing activities?
+",-3363.0,-3363.0,-3363.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"tion: what is the net cash from operating and investing activities?
+Answer: 3228.0
+Question: what is the net cash from financing activities?
+Answer: -3363.0
+Question: what is the total net cash flow?
+",-135.0,-135.0,-135.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"l purchase commitments of soliris of $ 30000 to $ 35000 through 2013 . such commitments may only be cancelled in limited circumstances. .
+Question: what was the minimum annual rental payment in 2011?
+",3200.0,3200.0,3200.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"o $ 35000 through 2013 . such commitments may only be cancelled in limited circumstances. .
+Question: what was the minimum annual rental payment in 2011?
+Answer: 3200.0
+Question: what was it in 2010?
+",3160.0,3160.0,3160.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"y be cancelled in limited circumstances. .
+Question: what was the minimum annual rental payment in 2011?
+Answer: 3200.0
+Question: what was it in 2010?
+Answer: 3160.0
+Question: what is the difference?
+",40.0,40.0,40.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,": what was the minimum annual rental payment in 2011?
+Answer: 3200.0
+Question: what was it in 2010?
+Answer: 3160.0
+Question: what is the difference?
+Answer: 40.0
+Question: what is the percent change?
+",0.01266,0.01266,0.01266,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"6</td><td>$ 45</td></tr><tr><td>4</td><td>2017</td><td>$ 45</td></tr><tr><td>5</td><td>2018</td><td>$ 45</td></tr><tr><td>6</td><td>2019</td><td>$ 44</td></tr></table> .
+Question: what is 45 times 4?
+",180.0,180.0,180.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"<td>5</td><td>2018</td><td>$ 45</td></tr><tr><td>6</td><td>2019</td><td>$ 44</td></tr></table> .
+Question: what is 45 times 4?
+Answer: 180.0
+Question: what is that plus the amortization cost in 2019?
+",184.0,184.0,224.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"19</td><td>$ 44</td></tr></table> .
+Question: what is 45 times 4?
+Answer: 180.0
+Question: what is that plus the amortization cost in 2019?
+Answer: 224.0
+Question: what is the total cost divided by 5?
+",44.8,44.8,44.8,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"ncials index</td><td>100.00</td><td>112.72</td><td>98.24</td><td>124.62</td><td>167.26</td><td>191.67</td></tr></table> table of contents .
+Question: what was the value of e*trade financial on 12/14?
+",137.81,137.81,137.81,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"</td><td>167.26</td><td>191.67</td></tr></table> table of contents .
+Question: what was the value of e*trade financial on 12/14?
+Answer: 137.81
+Question: what is that less an initial $100 investment?
+",37.81,37.81,37.81,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"le of contents .
+Question: what was the value of e*trade financial on 12/14?
+Answer: 137.81
+Question: what is that less an initial $100 investment?
+Answer: 37.81
+Question: what is the percent change?
+",0.3781,0.3781,0.3781,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"ents of ( $ 45.6 ) million , $ 121.7 million , $ 258.9 million , $ 118.1 million and ( $ 4.4 ) million , respectively. .
+Question: what was the change in the average of investments from 2014 to 2015?
+",-0.036,-0.036,598.9,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"y. .
+Question: what was the change in the average of investments from 2014 to 2015?
+Answer: 598.9
+Question: and how much does this change represent in relation to that average in 2014, in percentage?
+",0.03557,0.03557,0.03558,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"14factors affecting sources of liquidity 201d and note 6 to our consolidated financial statements included in this annual report. .
+Question: what was the closing price of common stock as of 2/11/11?
+",56.73,56.73,56.73,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"d financial statements included in this annual report. .
+Question: what was the closing price of common stock as of 2/11/11?
+Answer: 56.73
+Question: and the high price for the quarter ended 12/31/10?
+",53.14,53.14,53.14,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"at was the closing price of common stock as of 2/11/11?
+Answer: 56.73
+Question: and the high price for the quarter ended 12/31/10?
+Answer: 53.14
+Question: and the difference between these two prices?
+",3.59,3.59,3.59,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"
+Question: and the high price for the quarter ended 12/31/10?
+Answer: 53.14
+Question: and the difference between these two prices?
+Answer: 3.59
+Question: so what was the growth rate during this time?
+",0.0667,0.0667,0.06756,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"e program entered into in december 2007 and funded on january 7 , 2008. .
+Question: what was the total amount of cash outflow used for shares repurchased during november 2007, in millions of dollars?
+",2.075,2.075,20743588.7,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"7 , 2008. .
+Question: what was the total amount of cash outflow used for shares repurchased during november 2007, in millions of dollars?
+Answer: 20743588.7
+Question: and how much is that in dollars?
+",20743589.0,20743589.0,20.74359,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct," of december 31 , 2018 , we had $ 2.2 billion remaining available for purchase under the 2018 program. .
+Question: what was the total number of shares purchased in november for the q4 ended 12/31/18?
+",3655945.0,3655945.0,0.47645,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct," .
+Question: what was the total number of shares purchased in november for the q4 ended 12/31/18?
+Answer: 0.47645
+Question: as of 12/18, what was the percentage of the 2018 program still outstanding?
+",0.88,0.88,0.88,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"ere were 346714 remaining shares available to be granted under the 2003 director plan. .
+Question: what was the change in the balance of the prudential insurance company of america from 2016 to 2017?
+",-2009.0,-2009.0,-1889.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct," in the balance of the prudential insurance company of america from 2016 to 2017?
+Answer: -1889.0
+Question: and how much does this change represent in relation to that balance in 2016, in percentage?
+",-0.0129,-0.0129,-0.01289,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct," that we believe market participants would use in pricing an asset or liability , including assumptions about risk when appropriate. .
+Question: what was the ratio of the 2016 hedged gallons to 2017?
+",225.0,225.0,2.25,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"ppropriate. .
+Question: what was the ratio of the 2016 hedged gallons to 2017?
+Answer: 2.25
+Question: what was the change in the aggregate fair values of outstanding fuel hedge between 2014 and 2015?
+",3.4,3.4,3.4,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"017?
+Answer: 2.25
+Question: what was the change in the aggregate fair values of outstanding fuel hedge between 2014 and 2015?
+Answer: 3.4
+Question: so what was the percentage change during this time?
+",0.099,0.099,0.09884,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"s , and transactions being hedged . management reviews the correlation and effectiveness of our derivatives on a quarterly basis. .
+Question: what was the total in raw materials and supplies in 2018?
+",506.5,506.5,506.5,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"views the correlation and effectiveness of our derivatives on a quarterly basis. .
+Question: what was the total in raw materials and supplies in 2018?
+Answer: 506.5
+Question: and what was it in 2017?
+",488.8,488.8,488.8,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"arterly basis. .
+Question: what was the total in raw materials and supplies in 2018?
+Answer: 506.5
+Question: and what was it in 2017?
+Answer: 488.8
+Question: what was, then, the change over the year?
+",17.7,17.7,17.7,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"18?
+Answer: 506.5
+Question: and what was it in 2017?
+Answer: 488.8
+Question: what was, then, the change over the year?
+Answer: 17.7
+Question: what was the total in raw materials and supplies in 2017?
+",488.8,488.8,488.8,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"e year?
+Answer: 17.7
+Question: what was the total in raw materials and supplies in 2017?
+Answer: 488.8
+Question: and how much does that change represent in relation to this 2017 total, in percentage?
+",0.00362,0.00362,0.03621,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"m 2019s treasury business , see the corporate segment discussion on pages 59 201360 of this annual report . consol idated results of operat ions .
+Question: what were investment banking fees in 2007?
+",6635.0,6635.0,6635.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"ment discussion on pages 59 201360 of this annual report . consol idated results of operat ions .
+Question: what were investment banking fees in 2007?
+Answer: 6635.0
+Question: what were they in 2006?
+",5520.0,5520.0,5520.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"perat ions .
+Question: what were investment banking fees in 2007?
+Answer: 6635.0
+Question: what were they in 2006?
+Answer: 5520.0
+Question: what is the difference of the 2007 value less that in 2006?
+",1115.0,1115.0,1115.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"635.0
+Question: what were they in 2006?
+Answer: 5520.0
+Question: what is the difference of the 2007 value less that in 2006?
+Answer: 1115.0
+Question: what is the net change divided by the 2006 value?
+",0.2023,0.2023,0.20199,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"opulation gives rise to the width of the ranges of significant unobservable inputs . 130 goldman sachs 2017 form 10-k .
+Question: what is the net change in the value of commodities from 2016 to 2017?
+",-26.0,-26.0,-26.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"ignificant unobservable inputs . 130 goldman sachs 2017 form 10-k .
+Question: what is the net change in the value of commodities from 2016 to 2017?
+Answer: -26.0
+Question: what is the percent change?
+",-0.35571,-0.35571,-0.35616,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"e 1967 . regular dividends of $ 0.0625 per share of loews common stock were paid in each calendar quarter of 2015 and 2014. .
+Question: what is the net change in loews common stock from 2013 to 2014?
+",-15.61,-15.61,-15.64,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"oews common stock were paid in each calendar quarter of 2015 and 2014. .
+Question: what is the net change in loews common stock from 2013 to 2014?
+Answer: -15.64
+Question: what is the percent change?
+",-0.124,-0.124,-0.1239,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"4 rate filings for settlement and hearing procedures . entergy corporation and subsidiaries notes to financial statements .
+Question: what was the total of payments for entergy arkansas, in millions?
+",2.0,2.0,6.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"y corporation and subsidiaries notes to financial statements .
+Question: what was the total of payments for entergy arkansas, in millions?
+Answer: 6.0
+Question: and what was it for entergy louisiana?
+",2.0,2.0,2.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"tion: what was the total of payments for entergy arkansas, in millions?
+Answer: 6.0
+Question: and what was it for entergy louisiana?
+Answer: 2.0
+Question: what was, then, the difference between them?
+",4.0,4.0,4.0,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct," it for entergy louisiana?
+Answer: 2.0
+Question: what was, then, the difference between them?
+Answer: 4.0
+Question: and what was the entergy louisiana amount as a percent of the entergy arkansas one?
+",0.33333,0.33333,0.33333,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"t of decreases in inventory values , and favorable foreign exchange , partially offset by gains on asset sales in the prior year. .
+Question: in 2013, what was the ratio of sales to operating income?
+",6815.0,6815.0,6.88702,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct,"d favorable foreign exchange , partially offset by gains on asset sales in the prior year. .
+Question: in 2013, what was the ratio of sales to operating income?
+Answer: 6.88702
+Question: and in 2012?
+",9.50022,9.50022,9.41928,arithmetic,False,,,
+convfinqa,test,0,True,meta-llama/Llama-3.1-8B-Instruct," indian point 2 outage in the second quarter entergy corporation and subsidiaries management 2019s financial discussion and analysis .
+Question: how much did net revenue change between 2015 and 2016?
+",-124.0,-124.0,124.0,arithmetic,False,,,

@@ -1,0 +1,407 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Using device=cuda, dtype=torch.bfloat16
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 4338.38it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+Writing structured results to: results_convfinqa_Llama-3.1-8B-Instruct_k0_openbook_finetuned.csv
+pred='60.94' ref='60.94' numeric_correct=False
+
+pred='25.14' ref='25.14' numeric_correct=False
+
+pred='35.8' ref='35.8' numeric_correct=False
+
+pred='25.14' ref='25.14' numeric_correct=False
+
+pred='1.423' ref='1.42403' numeric_correct=False
+
+pred='-4.0' ref='-4.0' numeric_correct=False
+
+pred='-0.21053' ref='-0.21053' numeric_correct=False
+
+pred='3.0' ref='3.0' numeric_correct=False
+
+pred='0.3000' ref='0.375' numeric_correct=False
+
+pred='0.10782' ref='0.10826' numeric_correct=False
+
+pred='10.826' ref='10.82621' numeric_correct=False
+
+pred='93.0' ref='93.0' numeric_correct=False
+
+pred='103.0' ref='103.0' numeric_correct=False
+
+pred='-10.0' ref='-10.0' numeric_correct=False
+
+pred='103.0' ref='103.0' numeric_correct=False
+
+pred='-0.0971' ref='-0.09709' numeric_correct=False
+
+pred='0.25' ref='4.0' numeric_correct=False
+
+pred='37.8' ref='37.8' numeric_correct=False
+
+pred='2.7' ref='2.7' numeric_correct=False
+
+pred='13.889' ref='14.0' numeric_correct=False
+
+pred='257.0' ref='257.0' numeric_correct=False
+
+pred='0.128' ref='0.12574' numeric_correct=False
+
+pred='6823.0' ref='6823.0' numeric_correct=False
+
+pred='6161.0' ref='6161.0' numeric_correct=False
+
+pred='662.0' ref='662.0' numeric_correct=False
+
+pred='6161.0' ref='6161.0' numeric_correct=False
+
+pred='0.10773' ref='0.10745' numeric_correct=False
+
+pred='0.24722' ref='0.24691' numeric_correct=False
+
+pred='24.691' ref='24.69136' numeric_correct=False
+
+pred='6305.0' ref='6305.0' numeric_correct=False
+
+pred='6197.0' ref='6197.0' numeric_correct=False
+
+pred='108.0' ref='108.0' numeric_correct=False
+
+pred='0.0174' ref='0.01743' numeric_correct=False
+
+pred='-1.74' ref='18.77' numeric_correct=False
+
+pred='1000.0' ref='1000.0' numeric_correct=False
+
+pred='1877.0' ref='18770.0' numeric_correct=False
+
+pred='1.073' ref='1.07513' numeric_correct=False
+
+pred='0.07513' ref='0.07513' numeric_correct=False
+
+pred='93000.0' ref='93000.0' numeric_correct=False
+
+pred='86000.0' ref='86000.0' numeric_correct=False
+
+pred='7000.0' ref='7000.0' numeric_correct=False
+
+pred='0.0814' ref='0.0814' numeric_correct=False
+
+pred='11503.0' ref='11503.0' numeric_correct=False
+
+pred='10815.0' ref='10815.0' numeric_correct=False
+
+pred='672.0' ref='688.0' numeric_correct=False
+
+pred='932.0' ref='932.0' numeric_correct=False
+
+pred='0.13103' ref='0.134' numeric_correct=False
+
+pred='6959.0' ref='6955.22388' numeric_correct=False
+
+pred='6.95523' ref='6.95522' numeric_correct=False
+
+pred='-0.8' ref='10.2' numeric_correct=False
+
+pred='724.4' ref='724.4' numeric_correct=False
+
+pred='0.01413' ref='0.01408' numeric_correct=False
+
+pred='9402.0' ref='9402.0' numeric_correct=False
+
+pred='6826.0' ref='6826.0' numeric_correct=False
+
+pred='2576.0' ref='2576.0' numeric_correct=False
+
+pred='0.3777' ref='0.37738' numeric_correct=False
+
+pred='-1353.0' ref='2636.0' numeric_correct=False
+
+pred='0.62938' ref='0.62912' numeric_correct=False
+
+pred='2.2' ref='2200.0' numeric_correct=False
+
+pred='325.0' ref='325.0' numeric_correct=False
+
+pred='249.0' ref='2525.0' numeric_correct=False
+
+pred='3.4' ref='4.4' numeric_correct=False
+
+pred='3.7' ref='3.3' numeric_correct=False
+
+pred='7.7' ref='7.7' numeric_correct=False
+
+pred='3.85' ref='3.85' numeric_correct=False
+
+pred='3.3' ref='2.5' numeric_correct=False
+
+pred='1.25' ref='1.25' numeric_correct=False
+
+pred='750.0' ref='750.0' numeric_correct=False
+
+pred='700.0' ref='700.0' numeric_correct=False
+
+pred='1450.0' ref='1450.0' numeric_correct=False
+
+pred='4950.0' ref='4950.0' numeric_correct=False
+
+pred='1450.0' ref='0.29293' numeric_correct=False
+
+pred='965635.0' ref='965635.0' numeric_correct=False
+
+pred='75896.0' ref='75896.0' numeric_correct=False
+
+pred='1415331.0' ref='1041531.0' numeric_correct=False
+
+pred='1.04153' ref='1041.531' numeric_correct=False
+
+pred='503.0' ref='503.0' numeric_correct=False
+
+pred='814.0' ref='814.0' numeric_correct=False
+
+pred='-311.0' ref='-311.0' numeric_correct=False
+
+pred='814.0' ref='814.0' numeric_correct=False
+
+pred='-0.382' ref='-0.38206' numeric_correct=False
+
+pred='50.8' ref='50.8' numeric_correct=False
+
+pred='0.0552' ref='0.05504' numeric_correct=False
+
+pred='2008.0' ref='2012.0' numeric_correct=False
+
+pred='2008.0' ref='2008.0' numeric_correct=False
+
+pred='4.0' ref='4.0' numeric_correct=False
+
+pred='104.0' ref='26.0' numeric_correct=False
+
+pred='104.0' ref='104.0' numeric_correct=False
+
+pred='1.07571' ref='1.07513' numeric_correct=False
+
+pred='0.07513' ref='0.07513' numeric_correct=False
+
+pred='1538.0' ref='1538.0' numeric_correct=False
+
+pred='1632.0' ref='2672.0' numeric_correct=False
+
+pred='385373.0' ref='385373.0' numeric_correct=False
+
+pred='385.373' ref='385.373' numeric_correct=False
+
+pred='149.0' ref='149.0' numeric_correct=False
+
+pred='0.38873' ref='0.38664' numeric_correct=False
+
+pred='36.4' ref='37.4' numeric_correct=False
+
+pred='4.2' ref='39.6' numeric_correct=False
+
+pred='0.94667' ref='0.94444' numeric_correct=False
+
+pred='121.6' ref='108.4' numeric_correct=False
+
+pred='121.6' ref='121.6' numeric_correct=False
+
+pred='-13.2' ref='-13.2' numeric_correct=False
+
+pred='-0.1' ref='0.1' numeric_correct=False
+
+pred='0.00952' ref='0.08333' numeric_correct=False
+
+pred='0.018' ref='0.18' numeric_correct=False
+
+pred='7.22222' ref='7.22222' numeric_correct=False
+
+pred='1542.0' ref='1542.0' numeric_correct=False
+
+pred='1666.0' ref='1666.0' numeric_correct=False
+
+pred='-124.0' ref='-124.0' numeric_correct=False
+
+pred='-0.07431' ref='-0.07443' numeric_correct=False
+
+pred='503.0' ref='503.0' numeric_correct=False
+
+pred='974.0' ref='974.0' numeric_correct=False
+
+pred='1477.0' ref='1477.0' numeric_correct=False
+
+pred='738.5' ref='738.5' numeric_correct=False
+
+pred='11.9' ref='1.2' numeric_correct=False
+
+pred='9.0' ref='5.7' numeric_correct=False
+
+pred='7.9' ref='6.9' numeric_correct=False
+
+pred='16.6' ref='12.8' numeric_correct=False
+
+pred='4.267' ref='4.26667' numeric_correct=False
+
+pred='-16246.0' ref='-34446.0' numeric_correct=False
+
+pred='-0.03357' ref='-0.03378' numeric_correct=False
+
+pred='93.5' ref='93.5' numeric_correct=False
+
+pred='0.935' ref='0.935' numeric_correct=False
+
+pred='196152.0' ref='196152.0' numeric_correct=False
+
+pred='172945.0' ref='172945.0' numeric_correct=False
+
+pred='2377.0' ref='23207.0' numeric_correct=False
+
+pred='0.13373' ref='0.13419' numeric_correct=False
+
+pred='79.3' ref='76.7' numeric_correct=False
+
+pred='70.2' ref='75.6' numeric_correct=False
+
+pred='-1.1' ref='1.1' numeric_correct=False
+
+pred='0.0145' ref='0.01434' numeric_correct=False
+
+pred='143.4' ref='1.43416' numeric_correct=False
+
+pred='1.0E+9' ref='0.88' numeric_correct=False
+
+pred='81.15' ref='81.15' numeric_correct=False
+
+pred='64.48' ref='64.48' numeric_correct=False
+
+pred='16.67' ref='16.67' numeric_correct=False
+
+pred='0.25803' ref='0.25853' numeric_correct=False
+
+pred='-21.08' ref='-21.08' numeric_correct=False
+
+pred='-0.2108' ref='-0.2108' numeric_correct=False
+
+pred='-1.0' ref='-1.0' numeric_correct=False
+
+pred='29.5' ref='29.5' numeric_correct=False
+
+pred='-0.03386' ref='-0.0339' numeric_correct=False
+
+pred='0.04618' ref='0.64961' numeric_correct=False
+
+pred='2.37326' ref='2.37383' numeric_correct=False
+
+pred='-633.0' ref='-633.0' numeric_correct=False
+
+pred='-0.0119' ref='-0.01187' numeric_correct=False
+
+pred='0.0175' ref='0.00455' numeric_correct=False
+
+pred='11503.0' ref='11503.0' numeric_correct=False
+
+pred='10815.0' ref='10815.0' numeric_correct=False
+
+pred='672.0' ref='688.0' numeric_correct=False
+
+pred='10815.0' ref='10815.0' numeric_correct=False
+
+pred='0.0635' ref='0.06362' numeric_correct=False
+
+pred='-1826.0' ref='3228.0' numeric_correct=False
+
+pred='-3363.0' ref='-3363.0' numeric_correct=False
+
+pred='-135.0' ref='-135.0' numeric_correct=False
+
+pred='3200.0' ref='3200.0' numeric_correct=False
+
+pred='3160.0' ref='3160.0' numeric_correct=False
+
+pred='40.0' ref='40.0' numeric_correct=False
+
+pred='0.01266' ref='0.01266' numeric_correct=False
+
+pred='180.0' ref='180.0' numeric_correct=False
+
+pred='184.0' ref='224.0' numeric_correct=False
+
+pred='44.8' ref='44.8' numeric_correct=False
+
+pred='137.81' ref='137.81' numeric_correct=False
+
+pred='37.81' ref='37.81' numeric_correct=False
+
+pred='0.3781' ref='0.3781' numeric_correct=False
+
+pred='-0.036' ref='598.9' numeric_correct=False
+
+pred='0.03557' ref='0.03558' numeric_correct=False
+
+pred='56.73' ref='56.73' numeric_correct=False
+
+pred='53.14' ref='53.14' numeric_correct=False
+
+pred='3.59' ref='3.59' numeric_correct=False
+
+pred='0.0667' ref='0.06756' numeric_correct=False
+
+pred='2.075' ref='20743588.7' numeric_correct=False
+
+pred='20743589.0' ref='20.74359' numeric_correct=False
+
+pred='3655945.0' ref='0.47645' numeric_correct=False
+
+pred='0.88' ref='0.88' numeric_correct=False
+
+pred='-2009.0' ref='-1889.0' numeric_correct=False
+
+pred='-0.0129' ref='-0.01289' numeric_correct=False
+
+pred='225.0' ref='2.25' numeric_correct=False
+
+pred='3.4' ref='3.4' numeric_correct=False
+
+pred='0.099' ref='0.09884' numeric_correct=False
+
+pred='506.5' ref='506.5' numeric_correct=False
+
+pred='488.8' ref='488.8' numeric_correct=False
+
+pred='17.7' ref='17.7' numeric_correct=False
+
+pred='488.8' ref='488.8' numeric_correct=False
+
+pred='0.00362' ref='0.03621' numeric_correct=False
+
+pred='6635.0' ref='6635.0' numeric_correct=False
+
+pred='5520.0' ref='5520.0' numeric_correct=False
+
+pred='1115.0' ref='1115.0' numeric_correct=False
+
+pred='0.2023' ref='0.20199' numeric_correct=False
+
+pred='-26.0' ref='-26.0' numeric_correct=False
+
+pred='-0.35571' ref='-0.35616' numeric_correct=False
+
+pred='-15.61' ref='-15.64' numeric_correct=False
+
+pred='-0.124' ref='-0.1239' numeric_correct=False
+
+pred='2.0' ref='6.0' numeric_correct=False
+
+pred='2.0' ref='2.0' numeric_correct=False
+
+pred='4.0' ref='4.0' numeric_correct=False
+
+pred='0.33333' ref='0.33333' numeric_correct=False
+
+pred='6815.0' ref='6.88702' numeric_correct=False
+
+pred='9.50022' ref='9.41928' numeric_correct=False
+
+pred='-124.0' ref='124.0' numeric_correct=False
+
+=== ConvFinQA results over 200 questions (k_shot=0) ===
+Numerical accuracy: 147/200 = 73.50%

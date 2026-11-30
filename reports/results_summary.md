@@ -152,9 +152,35 @@ This reinforces the FinQA finding: the regression is a real behavioral effect of
 
 3. **This substantially helped text/categorical answers in the zero-shot case** (exact match 28.57%→71.43%, F1 0.286→0.714) — likely because yes/no and short categorical answers don't benefit from reasoning the same way, and the model's new terse, direct-answer style maps cleanly onto exact-match scoring. Note this reversed in the few-shot case (85.71%→57.14%) — the regression mechanism documented above interacts with this too, and isn't yet disentangled from the fine-tuning effect for few-shot specifically.
 
-4. **Inference efficiency improved dramatically as a side effect.** Generating ~10 characters instead of ~509 means far fewer tokens per response, directly reducing inference latency/cost — a practical deployment benefit, even though it's the same root cause (loss of CoT) that hurt numerical accuracy. This is a real trade-off worth highlighting in the final report: QLoRA fine-tuning (with this training data format) buys speed and improves non-arithmetic answer accuracy, at the cost of arithmetic reasoning accuracy.
+4. **Inference efficiency improved dramatically as a side effect.** Generating ~10 characters instead of ~509 means far fewer tokens per response, directly reducing inference latency/cost — a practical deployment benefit, even though it's the same root cause (loss of CoT) that hurt numerical accuracy. This is a real trade-off worth highlighting in the final report: QLoRA fine-tuning (with this training data format) buys speed and improves non-arithmetic answer accuracy, at the cost of arithmetic reasoning accuracy — **on FinQA specifically**. See the ConvFinQA results below, where this same behavioral shift has the *opposite* effect on numerical accuracy.
+
+## ConvFinQA — Llama 3.1 8B Instruct + QLoRA adapter — Zero-shot — Open-book (before vs. after fine-tuning)
+
+- **Config:** `--dataset convfinqa --n 200 --model_id meta-llama/Llama-3.1-8B-Instruct --adapter_path outputs/qlora-llama3.1-8b-finqa`
+- **Run date:** 2026-11-30
+- **CSV:** `results_convfinqa_Llama-3.1-8B-Instruct_k0_openbook_finetuned.csv`
+
+| Metric | Before (base) | After (fine-tuned) |
+|---|---|---|
+| Numerical accuracy | 56.00% (112/200) | **73.50% (147/200)** |
+
+## ConvFinQA — Llama 3.1 8B Instruct + QLoRA adapter — Few-shot (k=2) — Open-book (before vs. after fine-tuning)
+
+- **Config:** `--dataset convfinqa --n 200 --k_shot 2 --model_id meta-llama/Llama-3.1-8B-Instruct --adapter_path outputs/qlora-llama3.1-8b-finqa`
+- **Run date:** 2026-11-30
+- **CSV:** `results_convfinqa_Llama-3.1-8B-Instruct_k2_openbook_finetuned.csv`
+
+| Metric | Before (base) | After (fine-tuned) |
+|---|---|---|
+| Numerical accuracy | 44.00% (88/200) | **72.00% (144/200)** |
+
+### Key finding: fine-tuning's effect on numerical accuracy is task-dependent (confirmed via `raw_output` inspection)
+
+Unlike FinQA, **ConvFinQA's numerical accuracy substantially *improved* after fine-tuning** (56.00%→73.50% zero-shot, 44.00%→72.00% few-shot) — the opposite direction from FinQA, despite the exact same behavioral shift (average raw output length dropped from 437→6 characters, same loss of visible reasoning). Inspecting the bare post-fine-tuning outputs shows they are now **mostly exactly correct** (e.g. `60.94` vs ref `60.94`, `25.14` vs ref `25.14`, `-4.0` vs ref `-4.0`), not just "close."
+
+**Plausible explanation**: ConvFinQA's conversational format means many of its questions are simple follow-ups referencing values already computed or stated earlier in the same conversation (visible in the `input` field's baked-in history) — closer to **retrieval/extraction** than the from-scratch multi-step arithmetic FinQA's single-shot questions often require. Direct, terse answering may suit that retrieval-style task well, while it removes a genuine reasoning aid FinQA's harder computations benefit from. This suggests QLoRA fine-tuning's net effect on numerical reasoning **depends on the underlying task structure**, not just the training data format — a nuanced, genuine finding for the project's "complementarity" research question, not a single uniform "fine-tuning helps/hurts" story.
 
 ## Still to run
 
-- ConvFinQA zero-shot and few-shot evaluation of the fine-tuned model
+- Experiment: can the fine-tuned model still be coaxed into chain-of-thought via a more forceful prompt instruction? (in progress)
 - TAT-QA zero-shot/few-shot and FinanceBench zero-shot/few-shot — both "before" (base model, not yet run for TAT-QA few-shot/FinanceBench at all) and "after" (fine-tuned model)
