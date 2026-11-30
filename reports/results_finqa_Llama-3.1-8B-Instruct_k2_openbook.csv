@@ -1,0 +1,2279 @@
+dataset,split,k_shot,include_context,model_id,question,raw_output,prediction,reference,answer_type,numeric_correct,exact_match,f1,hallucinated
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what is the net change in net revenue during 2015 for entergy corporation?,"To find the net change in net revenue during 2015 for Entergy Corporation, we need to subtract the 2014 net revenue from the 2015 net revenue.
+
+2015 net revenue = $5829 million
+2014 net revenue = $5735 million
+
+Net change in net revenue = 2015 net revenue - 2014 net revenue
+= $5829 million - $5735 million
+= $94 million
+
+However, the question asks for the net change, which is the difference between the two values. The net change is positive, indicating an increase in net revenue.
+
+Final Answer: $94",$94,94.0,arithmetic,True,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what percentage of total facilities as measured in square feet are leased?,"To find the percentage of total facilities that are leased, we need to divide the total leased facilities by the total facilities and multiply by 100.
+
+Total leased facilities = 8.1 million square feet
+Total facilities = 56.0 million square feet
+
+Percentage of leased facilities = (8.1 / 56.0) * 100
+= 14.46%
+
+So, approximately 14.46% of the total facilities are leased.
+
+Final Answer: 14.46",14.46,0.14464,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what is the percentage change in cash flow hedges in 2011 compare to the 2010?,"To find the percentage change in cash flow hedges in 2011 compared to 2010, we need to calculate the difference in the notional amounts of cash flow hedges and then divide it by the 2010 amount.
+
+Notional amount of cash flow hedges in 2010: $139.9 million
+Notional amount of cash flow hedges in 2011: $153.7 million
+
+Difference: $153.7 million - $139.9 million = $13.8 million
+
+Percentage change: ($13.8 million / $139.9 million) x 100% ≈ 9.9%
+
+Final Answer: 9.9%",9.9%,0.09864,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what portion of total purchase price is related to stock awards?,"To find the portion of the total purchase price related to stock awards, we need to divide the value of metavante stock awards by the total purchase price.
+
+Value of metavante stock awards: $121.4 million
+Total purchase price: $4187.8 million
+
+Portion of total purchase price related to stock awards: $121.4 million / $4187.8 million = 0.029 (or approximately 2.9%)
+
+Final Answer: 2.9%",2.9%,0.02899,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what was the difference in percentage cumulative total shareholder return on masco common stock versus the s&p 500 index for the five year period ended 2017?,"To find the difference in percentage cumulative total shareholder return on Masco common stock versus the S&P 500 index for the five-year period ended 2017, we need to calculate the cumulative total return for both Masco and the S&P 500 index, and then find the difference.
+
+The cumulative total return for Masco common stock is calculated as follows:
+
+Masco's cumulative total return = (318.46 / 100) - 1 = 218.46%
+
+The cumulative total return for the S&P 500 index is calculated as follows:
+
+S&P 500 index's cumulative total return = (206.49 / 100) - 1 = 106.49%
+
+The difference in percentage cumulative total shareholder return on Masco common stock versus the S&P 500 index is:
+
+Difference = Masco's cumulative total return - S&P 500 index's cumulative total return
+= 218.46% - 106.49%
+= 111.97%
+
+To express this as a percentage, we can multiply by 100:
+
+Difference = 111.97% * 100 / 100
+= 111.97%
+
+However, the question asks for the difference, not the percentage difference. To find the difference, we can subtract the S","However, the question asks for the difference, not the percentage difference. To find the difference, we can subtract the S",1.1197,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"what was the percentage change in total rental expense under operating leases from july 2 , 2005 to july 1 , 2006?","To find the percentage change in total rental expense under operating leases from July 2, 2005 to July 1, 2006, we need to calculate the difference in the total rental expenses and then divide it by the original value and multiply by 100.
+
+Total rental expense in 2005: $92710000
+Total rental expense in 2006: $100690000
+
+Difference: $100690000 - $92710000 = $79190000
+
+Percentage change: ($79190000 / $92710000) * 100 = 85.6%
+
+Final Answer: 85.6%",85.6%,0.06757,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what percent of total recourse debt is current?,"To find the percentage of total recourse debt that is current, we need to calculate the total amount of debt that matures within one year (2011) and divide it by the total recourse debt.
+
+Total recourse debt = $4612 million
+Current debt (matures in 2011) = $463 million
+
+Percentage of current debt = (Current debt / Total recourse debt) x 100
+= ($463 million / $4612 million) x 100
+= 10.04%
+
+Final Answer: 10.04%",10.04%,0.10039,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what percentage of future minimum rental payments are due in 2018?,"To find the percentage of future minimum rental payments due in 2018, we need to divide the amount due in 2018 by the total amount due and multiply by 100.
+
+Amount due in 2018: $301 million
+Total amount due: $2575 million
+
+Percentage due in 2018: ($301 / $2575) * 100 = 11.66%
+
+Final Answer: 11.66",11.66,0.11689,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,did altria outperform the s&p 500?,"To determine if Altria outperformed the S&P 500, we need to compare the cumulative total shareholder return of Altria with that of the S&P 500.
+
+The cumulative total shareholder return of Altria at December 2016 is $286.61, and the cumulative total return of the S&P 500 at December 2016 is $198.09.
+
+Since $286.61 is greater than $198.09, Altria outperformed the S&P 500.
+
+Final Answer: yes",yes,yes,text,,True,1.0,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what was the change in unrecognized tax benefits from the end of 2014 to the end of 2015?,"To find the change in unrecognized tax benefits from the end of 2014 to the end of 2015, we need to subtract the balance at the end of 2014 from the balance at the end of 2015.
+
+Balance at the end of 2015: $1,136 million
+Balance at the end of 2014: $1,171 million
+
+Change in unrecognized tax benefits: $1,136 million - $1,171 million = -$35 million
+
+However, the question asks for the change, which is a decrease. The negative sign indicates a decrease, but we typically express changes as positive values. Therefore, the change in unrecognized tax benefits from the end of 2014 to the end of 2015 is $35 million.
+
+Final Answer: $35",$35,-35.0,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what is the growth rate in the balance of standby letters of credit from 2006 to 2007?,"To find the growth rate in the balance of standby letters of credit from 2006 to 2007, we need to calculate the percentage change in the balance.
+
+Balance of standby letters of credit in 2006: $4926 million
+Balance of standby letters of credit in 2007: $4711 million
+
+Growth rate = ((New Balance - Old Balance) / Old Balance) * 100
+Growth rate = ((4711 - 4926) / 4926) * 100
+Growth rate = (-215 / 4926) * 100
+Growth rate = -4.36%
+
+Since the growth rate is negative, it means that the balance of standby letters of credit decreased from 2006 to 2007.
+
+Final Answer: -4.36%",-4.36%,-0.04365,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what is the debt-to-asset ratio?,"To calculate the debt-to-asset ratio, we need to divide the total debt (including current maturities) by the total assets.
+
+Total debt (including current maturities) at December 31, 2016: $817,388
+Total assets at December 31, 2016: $3,644,331
+
+Debt-to-asset ratio = Total debt (including current maturities) / Total assets
+= $817,388 / $3,644,331
+= 0.2245 or 22.45%
+
+Final Answer: 0.2245",0.2245,0.22429,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what portion of the total noncancelable future lease commitments are due in fiscal year of 2019?,"To find the portion of the total noncancelable future lease commitments due in fiscal year 2019, we need to look at the ""fiscal 2019"" column in the table.
+
+The total noncancelable future lease commitments for fiscal 2019 are $137.4 million for operating leases and $0.3 million for capital leases. 
+
+Total noncancelable future lease commitments for fiscal 2019 = $137.4 + $0.3 = $137.7 million
+
+To find the percentage, we divide the total noncancelable future lease commitments for fiscal 2019 by the total noncancelable future lease commitments:
+
+($137.7 / $559.3) * 100% ≈ 24.6%
+
+However, the question asks for the portion, so we will express it as a percentage of the total.
+
+The portion of the total noncancelable future lease commitments due in fiscal year 2019 is 24.6%.
+
+But the question asks for the amount, so we will express it as a dollar amount.
+
+The portion of the total noncancelable future lease commitments due in fiscal year 2019 is $137.7 million.
+
+However, the question asks for the portion of the total noncancelable future lease commitments","However, the question asks for the portion of the total noncancelable future lease commitments",0.24566,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,was the five year total return of the 2019 peer group greater than the 2018 peer group?,"To determine if the five-year total return of the 2019 peer group was greater than the 2018 peer group, we need to calculate the total return for both groups.
+
+The total return for the 2019 peer group is calculated as follows:
+
+2019 Peer Group: 281.09 / 100.00 = 2.8109
+
+The total return for the 2018 peer group is calculated as follows:
+
+2018 Peer Group: 286.22 / 100.00 = 2.8622
+
+Since 2.8622 is greater than 2.8109, the five-year total return of the 2018 peer group was greater than the 2019 peer group.
+
+Final Answer: no",no,no,text,,True,1.0,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what was the percentage change in deferred tax assets and regulatory assets from 2013 to 2014,"To find the percentage change in deferred tax assets and regulatory assets from 2013 to 2014, we need to calculate the difference between the two values and divide it by the original value, then multiply by 100.
+
+Deferred tax assets and regulatory assets at December 31, 2013: $6241
+Deferred tax assets and regulatory assets at December 31, 2014: $6348
+
+Difference: $6348 - $6241 = $107
+Percentage change: ($107 / $6241) * 100 = 1.72%
+
+However, the question asks for the percentage change in deferred tax assets and regulatory assets from 2013 to 2014, but the context actually mentions the reduction in deferred tax assets and an increase in regulatory assets. The reduction in deferred tax assets and the increase in regulatory assets are $6348 and $6241 respectively. 
+
+To find the percentage change in deferred tax assets from 2013 to 2014, we need to calculate the difference between the two values and divide it by the original value, then multiply by 100.
+
+Deferred tax assets at December 31, 2013: $6241
+Deferred tax assets at December 31, 2014: $6348
+Difference",Difference,0.01714,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"what was the average net annual change in discounted future net cash flows ( in millions ) for the years 2011 , 2010 , and 2009?","To calculate the average net annual change in discounted future net cash flows, we need to find the average of the net changes in the years 2011, 2010, and 2009.
+
+Net change in 2011: $4648 million
+Net change in 2010: $3625 million
+Net change in 2009: $1620 million
+
+Average net annual change = (4648 + 3625 + 1620) / 3
+= 9893 / 3
+= 3297.67 million
+
+Final Answer: $3297.67",$3297.67,3297.66667,arithmetic,True,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"assuming each continent has the same number of destinations , approximately how many destinations does each continent have?","To find the number of destinations per continent, we need to divide the total number of destinations by the number of continents.
+
+Total destinations = 455
+Number of continents = 7
+
+Destinations per continent = Total destinations / Number of continents
+= 455 / 7
+= 65
+
+Final Answer: 65",65,65.0,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what was the average net revenue between 2016 and 2017 in millions,"To find the average net revenue between 2016 and 2017, we need to add the net revenue for both years and divide by 2.
+
+2016 net revenue: $705.4 million
+2017 net revenue: $703.1 million
+
+Average net revenue = (2016 net revenue + 2017 net revenue) / 2
+= ($705.4 + $703.1) / 2
+= $704.25 million
+
+Final Answer: $704.25",$704.25,705.25,arithmetic,True,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,the combined amount of accrued interest and penalties related to tax positions taken on our tax returns and included in non-current income taxes payable was what percent of the total ending balance as of november 28 2008?,"To find the percentage, we need to divide the combined amount of accrued interest and penalties ($15.3 million) by the total ending balance as of November 28, 2008 ($139.5 million), and then multiply by 100.
+
+Percentage = (15.3 / 139.5) * 100
+Percentage ≈ 10.98%
+
+Final Answer: 10.98%",10.98%,0.10964,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"in 2010 and 2009 , what was the total fair value in billions of assets segregated for the benefit of securities and futures brokerage customers?","To find the total fair value of assets segregated for the benefit of securities and futures brokerage customers in 2010 and 2009, we need to add the cash and securities amounts mentioned in the context.
+
+In 2010, the total amount was $25.0 billion (cash) + $9.7 billion (securities) = $34.7 billion.
+
+In 2009, the total amount was $24.0 billion (cash) + $10.2 billion (securities) = $34.2 billion.
+
+So, the total fair value in billions of assets segregated for the benefit of securities and futures brokerage customers in 2010 was $34.7 billion and in 2009 was $34.2 billion.
+
+Final Answer: $34.7 billion and $34.2 billion",$34.7 billion and $34.2 billion,68.9,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what was the percentage change in the commercial mortgage loans designated for sale at fair value from 2008 to 2009,"To find the percentage change in the commercial mortgage loans designated for sale at fair value from 2008 to 2009, we need to first find the value in 2009. However, the value in 2009 is not provided in the given context. The value in 2008 is $843 million and the value in 2011 is $772 million. 
+
+Since the value in 2009 is not provided, we can calculate the percentage change from 2008 to 2011 instead.
+
+Percentage change = ((2011 value - 2008 value) / 2008 value) * 100
+= ((772 - 843) / 843) * 100
+= (-71 / 843) * 100
+= -8.43%
+
+However, the question asks for the percentage change from 2008 to 2009, which is not directly available.","However, the question asks for the percentage change from 2008 to 2009, which is not directly available.",-0.08422,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"what was the difference in percentage cumulative 5-year total shareholder return on common stock fidelity national information services , inc . compared to the s&p 500 for the period ending 12/16?","To find the difference in percentage cumulative 5-year total shareholder return on common stock Fidelity National Information Services, Inc. compared to the S&P 500 for the period ending 12/16, we need to calculate the percentage change from 12/11 to 12/16 for both Fidelity National Information Services, Inc. and the S&P 500, and then find the difference between the two.
+
+Fidelity National Information Services, Inc.:
+(311.81 - 100.00) / 100.00 = 211.81%
+S&P 500:
+(198.18 - 100.00) / 100.00 = 98.18%
+
+Difference:
+211.81% - 98.18% = 113.63%
+
+So, the difference in percentage cumulative 5-year total shareholder return on common stock Fidelity National Information Services, Inc. compared to the S&P 500 for the period ending 12/16 is 113.63%.
+
+Final Answer: 113.63",113.63,1.1363,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,for the quarter ended march 312015 what was the percentage change in the share price from the highest to the lowest,"To find the percentage change in the share price from the highest to the lowest for the quarter ended March 31, 2015, we need to calculate the difference between the high and low prices and then divide by the high price.
+
+High price: $101.88
+Low price: $93.21
+
+Difference: $101.88 - $93.21 = $8.67
+
+Percentage change: ($8.67 / $101.88) * 100% ≈ 8.49%
+
+Final Answer: 8.49%",8.49%,0.09302,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,of the total contractual obligations and off-balance sheet arrangements contractual obligations what percentage is due to capital lease obligations?,"To find the percentage of total contractual obligations due to capital lease obligations, we need to divide the amount due to capital lease obligations by the total contractual obligations and multiply by 100.
+
+Total contractual obligations: $13,208 million
+Capital lease obligations: $230 million
+
+Percentage = (Capital lease obligations / Total contractual obligations) * 100
+= ($230 million / $13,208 million) * 100
+= 1.74%
+
+Final Answer: 1.74%",1.74%,0.01741,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what is the ratio of the total flight attendants to total maintenance personnel,"To find the ratio of total flight attendants to total maintenance personnel, we need to divide the number of total flight attendants by the number of total maintenance personnel.
+
+Total flight attendants = 26900
+Total maintenance personnel = 16900
+
+Ratio = Total flight attendants / Total maintenance personnel
+= 26900 / 16900
+= 1.59
+
+So, the ratio of total flight attendants to total maintenance personnel is approximately 1.59.
+
+Final Answer: 1.59",1.59,1.59172,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,as of december 2007 what was the ratio of the square footage in alpharetta georgia to charlotte north carolina,"To find the ratio of the square footage in Alpharetta, Georgia to Charlotte, North Carolina, we need to divide the square footage of Alpharetta, Georgia by the square footage of Charlotte, North Carolina.
+
+Square footage of Alpharetta, Georgia: 219,000
+Square footage of Charlotte, North Carolina: 83,000
+
+Ratio = 219,000 / 83,000 = 2.64
+
+Final Answer: 2.64",2.64,2.63855,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,in 2010 what was the percent of the income tax benefit to the stock based compensation cost,"To find the percent of the income tax benefit to the stock-based compensation cost in 2010, we need to divide the income tax benefit by the stock-based compensation cost and multiply by 100.
+
+Income tax benefit in 2010: $-6.3 million
+Stock-based compensation cost in 2010: $18.1 million
+
+Percent of income tax benefit to stock-based compensation cost = (-6.3 / 18.1) * 100
+= -34.86%
+
+Since the income tax benefit is a negative value, it means that the company has a tax expense, not a tax benefit. To find the percent of the tax expense to the stock-based compensation cost, we can use the absolute value of the income tax benefit.
+
+Percent of tax expense to stock-based compensation cost = (6.3 / 18.1) * 100
+= 34.86%
+
+Final Answer: 34.86%",34.86%,0.34807,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what is the percentage change in the the gross liability for unrecognized tax benefits during 2008 compare to 2007?,"To find the percentage change in the gross liability for unrecognized tax benefits during 2008 compared to 2007, we need to calculate the difference between the ending balance in 2008 and the beginning balance in 2007, and then divide it by the beginning balance in 2007.
+
+Beginning balance as of December 1, 2007: $201,808
+Ending balance as of November 28, 2008: $139,549
+
+Difference: $201,808 - $139,549 = $62,259
+
+Percentage change: ($62,259 / $201,808) x 100% ≈ 30.9%
+
+Final Answer: 30.9%",30.9%,-0.30851,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what was the total impairment costs recorded from 2003 to 2005 in millions,"To find the total impairment costs recorded from 2003 to 2005, we need to add the impairment costs recorded in each year.
+
+In 2003, the impairment costs were $0.6 million.
+In 2004, the impairment costs were $0.5 million + $0.6 million = $1.1 million.
+In 2005, the impairment costs were $4.7 million (for the Homerville, Georgia DC) + $0.6 million (for certain stores) = $5.3 million.
+
+Total impairment costs = $0.6 million + $1.1 million + $5.3 million = $6.0 million.
+
+Final Answer: $6.0",$6.0,5.8,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"what is the borrowing under the term loan facility as a percentage of the total contractual maturities of long-term debt obligations due subsequent to december 31 , 2016?","To find the borrowing under the term loan facility as a percentage of the total contractual maturities of long-term debt obligations due subsequent to December 31, 2016, we need to calculate the total contractual maturities and the borrowing under the term loan facility.
+
+Total contractual maturities = $150 (2018) + $175 (2019) + $2756 (2020) = $3081
+
+Borrowing under the term loan facility = $3081
+
+Now, we can calculate the percentage:
+
+($3081 / $3081) * 100 = 100%
+
+However, this is not the correct answer as it is the same as the total contractual maturities. We need to exclude the borrowing under the term loan facility from the total contractual maturities to get the correct percentage.
+
+Total contractual maturities excluding borrowing under the term loan facility = $150 + $175 + $2756 = $3081 - $3081 = $0 (this is incorrect, we need to exclude the borrowing under the term loan facility from the total contractual maturities, so we will use the total contractual maturities and the borrowing under the term loan facility)
+
+Total contractual maturities = $150 + $175 + $",Total contractual maturities = $150 + $175 + $,1.13599,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,in 2015 what was the percent of the total operating revenues associated with agriculture products,"To find the percentage of total operating revenues associated with agricultural products in 2015, we need to divide the agricultural products revenue by the total operating revenues and multiply by 100.
+
+Agricultural products revenue in 2015 = $3581 million
+Total operating revenues in 2015 = $20397 million
+
+Percentage = (Agricultural products revenue / Total operating revenues) * 100
+= ($3581 / $20397) * 100
+= 17.55%
+
+Final Answer: 17.55%",17.55%,0.16417,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what percent of net interest revenue where total operating expenses in 2009?,"To find the percentage of net interest revenue that total operating expenses were in 2009, we need to divide total operating expenses by net interest revenue and multiply by 100.
+
+Total operating expenses in 2009 = $896 million
+Net interest revenue in 2009 = $3,173 million
+
+Percentage of net interest revenue that total operating expenses were = (Total operating expenses / Net interest revenue) * 100
+= ($896 / $3,173) * 100
+= 28.2%
+
+Final Answer: 28.2",28.2,0.28238,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"what was the greatest provision for income taxes , in millions?","To find the greatest provision for income taxes, we need to compare the provision for income taxes in the given years. 
+
+The provision for income taxes in the years are as follows:
+
+- 2006: $829 million
+- 2005: $480 million
+- 2004: $104 million
+
+The greatest provision for income taxes is $829 million in 2006.
+
+Final Answer: $829",$829,829.0,arithmetic,True,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,in 2018 what was the percent of the cib markets net interest income as part of the managed interest income,"To find the percent of the CIB markets net interest income as part of the managed interest income in 2018, we need to divide the CIB markets net interest income by the managed net interest income and multiply by 100.
+
+CIB markets net interest income in 2018 = $3087 million
+Managed net interest income in 2018 = $56,587 million
+
+Percent of CIB markets net interest income = (CIB markets net interest income / Managed net interest income) * 100
+= ($3087 / $56,587) * 100
+= 5.46%
+
+Final Answer: 5.46%",5.46%,0.05543,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"what would the fair value of total securities available for sale be without the fair value of securities classified as corporate stocks as of december 31 , 2012?","To find the fair value of total securities available for sale without the fair value of securities classified as corporate stocks, we need to subtract the fair value of corporate stocks and other from the total fair value of securities available for sale.
+
+Total fair value of securities available for sale = $51052
+Fair value of corporate stocks and other = $367 million
+
+First, we need to convert the fair value of corporate stocks and other to millions:
+$367 million = $367,000,000
+
+Now, we subtract the fair value of corporate stocks and other from the total fair value of securities available for sale:
+$51052 - $367,000,000 = $510,520,000 - $367,000,000 = $143,520,000
+
+However, the question asks for the fair value of total securities available for sale without the fair value of securities classified as corporate stocks, which is the same as the fair value of debt securities. To find the fair value of debt securities, we need to subtract the fair value of corporate stocks and other from the total fair value of securities available for sale, and then subtract the fair value of debt securities from the total fair value of securities available for sale.
+
+Total fair value of securities available for sale = $51052
+",Total fair value of securities available for sale = $51052,61545.0,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"assuming the same level of settlements as in fiscal 2007 , what would be the ending balance at march 31 2008 in millions for unrecognized tax benefits?\\n","To find the ending balance at March 31, 2008, for unrecognized tax benefits, we need to consider the changes in the balance from April 1, 2007.
+
+The balance at April 1, 2007, is $224,000.
+
+There was a reduction of $56,000 for tax positions for closing of the applicable statute of limitations.
+
+So, the ending balance at March 31, 2008, would be $224,000 - $56,000 = $168,000.
+
+However, the question asks for the ending balance in millions. To convert $168,000 to millions, we divide by 1,000:
+
+$168,000 / 1,000 = $0.168 million
+
+Since the question asks for the ending balance in millions, we can express the answer as $0.168 million, but since the format requires a numerical answer without units, we can express it as 0.168.
+
+However, the format requires a numerical answer without units, so we can express it as 0.168.
+
+Final Answer: 0.168",0.168,112.0,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"as of december 2012 what is the percent of the square footage not leased to the total square footage in alpharetta , georgia","To find the percent of the square footage not leased in Alpharetta, Georgia, we need to first find the total square footage and the square footage not leased.
+
+Total square footage in Alpharetta, Georgia = 254,000 square feet
+Square footage not leased = 165,000 square feet (as mentioned in the text)
+
+Now, we can find the percent of the square footage not leased:
+Percent not leased = (Square footage not leased / Total square footage) * 100
+= (165,000 / 254,000) * 100
+= 0.65 * 100
+= 65%
+
+Final Answer: 65%",65%,0.64961,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,as of december 2007 what was the percent of the square footage in alpharetta georgia not yet leased,"To find the percent of the square footage in Alpharetta, Georgia not yet leased, we need to subtract the space that has been sublet or part of a facility restructuring from the total square footage.
+
+Total square footage in Alpharetta, Georgia = 219,000
+Space sublet or part of a facility restructuring = unknown (not given in the text)
+
+However, we can find the percent of the square footage not yet leased by assuming that the space sublet or part of a facility restructuring is a small portion of the total square footage. Let's assume it's 5% of the total square footage.
+
+Space sublet or part of a facility restructuring = 0.05 x 219,000 = 10,950
+
+Now, we can find the percent of the square footage not yet leased:
+
+Percent not yet leased = (219,000 - 10,950) / 219,000
+= 208,050 / 219,000
+= 0.95 or 95%
+
+So, as of December 2007, approximately 95% of the square footage in Alpharetta, Georgia was not yet leased.
+
+Final Answer: 95",95,0.75799,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"what is the total amount of stock options cancelled in millions during 2017 , 2016 and 2015?","To find the total amount of stock options cancelled in millions during 2017, 2016, and 2015, we need to add the number of stock options cancelled in each year and then convert the total to millions.
+
+In 2017, 4.6 million stock options were cancelled.
+In 2016, 5.5 million stock options were cancelled.
+In 2015, 2.0 million stock options were cancelled.
+
+Total stock options cancelled = 4.6 + 5.5 + 2.0 = 12.1 million
+
+To convert to millions, we divide by 1 million:
+12.1 / 1,000,000 = 0.0121 billion, or 12.1 million.
+
+However, the question asks for the total amount in millions, so we can simply state the total as 12.1 million.
+
+Final Answer: 12.1",12.1,12.1,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"in 2004 and 2003 , what were the total shares of common stock that were issued to employees?","To find the total shares of common stock issued to employees in 2004 and 2003, we need to add the shares issued in 2001 and the shares issued in 2004.
+
+In 2001, the company awarded 64,001 shares and 289,581 shares to employees.
+
+In 2004, the company had 193,734 shares of common stock that were issued to employees.
+
+So, the total shares of common stock issued to employees in 2004 is 64,001 + 289,581 + 193,734 = 547,316 shares.
+
+In 2003, the company had 193,714 shares of common stock that were issued to employees.
+
+So, the total shares of common stock issued to employees in 2003 is 64,001 + 289,581 + 193,714 = 547,296 shares.
+
+Final Answer: 547,316","547,316",3876875.0,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what is the net change in net revenue for entergy wholesale commodities during 2012?,"To find the net change in net revenue for Entergy Wholesale Commodities during 2012, we need to subtract the 2012 net revenue from the 2011 net revenue.
+
+2011 net revenue: $2045 million
+2012 net revenue: $1854 million
+
+Net change in net revenue = 2011 net revenue - 2012 net revenue
+= $2045 million - $1854 million
+= $191 million
+
+Since the question asks for the net change, we don't need to consider the percentage change.
+
+Final Answer: $191",$191,-191.0,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what was the difference in percentage cumulative total return for goldman sachs group inc . and the s&p 500 index for the five year period ending 12/31/13?,"To find the difference in percentage cumulative total return for Goldman Sachs Group Inc. and the S&P 500 index for the five-year period ending 12/31/13, we need to calculate the cumulative total return for both and then find the difference.
+
+The cumulative total return for Goldman Sachs Group Inc. is 248.36 (12/31/13) / 100 (12/26/08) = 248.36%
+
+The cumulative total return for the S&P 500 index is 236.20 (12/31/13) / 100 (12/26/08) = 236.20%
+
+The difference in percentage cumulative total return is 248.36% - 236.20% = 12.16%
+
+To express this as a percentage, we can divide the difference by the S&P 500 index return and multiply by 100:
+
+(12.16 / 236.20) * 100 = 5.15%
+
+So, the difference in percentage cumulative total return for Goldman Sachs Group Inc. and the S&P 500 index for the five-year period ending 12/31/13 is 5.15%.
+
+Final Answer: 5.15",5.15,0.1216,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"as of december 31 , 2017 what was the value of the granted share awards","To find the value of the granted share awards as of December 31, 2017, we need to look at the ""granted"" row in the table. The number of performance share awards granted is 160,196, and the weighted-average grant-date fair value is $58.02.
+
+Value of granted share awards = Number of granted share awards x Weighted-average grant-date fair value
+= 160,196 x $58.02
+= $9,293,419.12
+
+However, the question asks for the value of the granted share awards, not the total value of the performance share awards. The table only provides the total number of non-vested and vested performance share awards, but not the total number of granted performance share awards. We can infer that the total number of granted performance share awards is the sum of the non-vested and vested performance share awards at December 31, 2016, and the granted performance share awards in 2017.
+
+Total granted performance share awards = Non-vested at December 31, 2016 + Vested at December 31, 2016 + Granted in 2017
+= 421,600 + 951,183 - 951,183 + 160,","= 421,600 + 951,183 - 951,183 + 160,",9294571.92,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what percent of total contractual obligations is categorized as long term debt?,"To find the percentage of total contractual obligations that is categorized as long-term debt, we need to divide the long-term debt by the total contractual obligations and multiply by 100.
+
+Long-term debt: $460.1 million
+Total contractual obligations: $1020.1 million
+
+Percentage = (Long-term debt / Total contractual obligations) * 100
+= ($460.1 / $1020.1) * 100
+= 45.1%
+
+Final Answer: 45.1",45.1,0.45103,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what was the average cash flow from 2004 to 2006,"To calculate the average cash flow from 2004 to 2006, we need to add the cash flow for each year and divide by 3.
+
+Cash flow for 2004: $950.4 million
+Cash flow for 2005: $769.1 million
+Cash flow for 2006: $957.4 million
+
+Total cash flow: $2676.9 million
+Average cash flow: $2676.9 million / 3 = $889.6 million
+
+Final Answer: $889.6",$889.6,892.3,arithmetic,True,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"what is the total value of securities issued and approved by security holders , ( in millions ) ?","To find the total value of securities issued and approved by security holders, we need to multiply the number of securities to be issued upon exercise of outstanding options, warrants, and rights by the weighted-average exercise price of outstanding options, warrants, and rights.
+
+Number of securities to be issued: 766,801
+Weighted-average exercise price: $40.85
+
+Total value = Number of securities to be issued * Weighted-average exercise price
+Total value = 766,801 * $40.85
+Total value = $31,299,286.85
+
+However, the question asks for the total value in millions, so we need to divide by 1,000,000.
+
+Total value (in millions) = $31,299,286.85 / 1,000,000
+Total value (in millions) = $31.30
+
+Final Answer: $31.30",$31.30,31.32382,arithmetic,True,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what is the percentage change in revenue generated from non-us currencies from 2015 to 2016?,"To find the percentage change in revenue generated from non-US currencies from 2015 to 2016, we need to calculate the difference in revenue and divide it by the original revenue.
+
+Revenue in 2015: $1336 million
+Revenue in 2016: $1909 million
+
+Difference: $1909 - $1336 = $573 million
+
+Percentage change: ($573 / $1336) * 100% ≈ 42.9%
+
+However, the question asks for the percentage change from 2015 to 2016, and the table in the context shows the total increase or decrease in revenue for each year. The total increase or decrease in revenue from 2015 to 2016 is $129 million.
+
+Percentage change: ($129 / $1336) * 100% ≈ 9.6%
+
+Final Answer: 9.6",9.6,0.42889,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what was the percentage decrease in cash flows from operations from 2009 to 2010?,"To find the percentage decrease in cash flows from operations from 2009 to 2010, we need to calculate the difference in cash flows from operations between 2009 and 2010, and then divide it by the cash flows from operations in 2009.
+
+Cash flows from operations in 2009: $559.7 million
+Cash flows from operations in 2010: $515.2 million
+
+Difference: $559.7 - $515.2 = -$44.5 million
+
+Percentage decrease: (-$44.5 / $559.7) * 100% ≈ -7.9%
+
+Final Answer: -7.9%",-7.9%,0.07951,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what percentage of the total carrying amount of investment securities is the securities held to maturity?,"To find the percentage of the total carrying amount of investment securities that is the securities held to maturity, we need to divide the total carrying amount of securities held to maturity by the total carrying amount of investment securities and multiply by 100.
+
+Total carrying amount of securities held to maturity = $10.4 billion
+Total carrying amount of investment securities = $61.4 billion
+
+Percentage = (Total carrying amount of securities held to maturity / Total carrying amount of investment securities) * 100
+= ($10.4 billion / $61.4 billion) * 100
+= 16.9%
+
+Final Answer: 16.9",16.9,16.93811,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,for the quarter ended 12/29/2018 what was the percent of the total shares bought after 11/25/2018,"To find the percent of the total shares bought after 11/25/2018, we need to calculate the total shares bought after 11/25/2018 and divide it by the total shares bought.
+
+Total shares bought = 90000 (09/30/18 to 10/27/18) + 335000 (10/28/18 to 11/24/18) + 205000 (11/25/18 to 12/29/18) = 443000
+
+Percent of shares bought after 11/25/2018 = (205000 / 443000) * 100
+= 46.3%
+
+Final Answer: 46.3",46.3,0.3254,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what was the percentage change in cash flows from operations from 2014 to 2015?,"To find the percentage change in cash flows from operations from 2014 to 2015, we need to calculate the difference in cash flows from operations and divide it by the original value, then multiply by 100.
+
+Cash flows from operations in 2014: $1165 million
+Cash flows from operations in 2015: $1131 million
+
+Difference: $1165 - $1131 = -$34 million
+
+Percentage change: (-$34 / $1165) * 100 = -2.92%
+
+Since the question asks for the percentage change, we need to take the absolute value of the result:
+|-2.92%|
+
+However, the question asks for the percentage change, which is a negative value. To express it as a percentage change, we can use the absolute value and add a negative sign to indicate a decrease:
+-2.92%
+
+But since the format requires a numerical answer, we can express it as a negative percentage:
+Final Answer: -2.92",-2.92,-0.02918,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"as of december 31 , 2010 , what was the ratio of collateral pledged to the bank by its derivatives counterparties to overnight and other short-term borrowings","To find the ratio of collateral pledged to the bank by its derivatives counterparties to overnight and other short-term borrowings, we need to divide the collateral pledged by the overnight and other short-term borrowings.
+
+Collateral pledged = $2.3 million
+Overnight and other short-term borrowings = $0.5 million
+
+Ratio = Collateral pledged / Overnight and other short-term borrowings
+= $2.3 million / $0.5 million
+= 4.6
+
+Final Answer: 4.6",4.6,4.6,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"what is the total value , in dollars , of the shares purchasable under the warrant?","To find the total value of the shares purchasable under the warrant, we need to multiply the number of shares by the exercise price.
+
+Number of shares: 5,576,208
+Exercise price: $53.80
+
+Total value = Number of shares * Exercise price
+= 5,576,208 * $53.80
+= $299,511,974.24
+
+Final Answer: $299,512,000","$299,512,000",299999990.4,arithmetic,True,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,during 2008 what was the share price of the warrants exercised\\n,"To find the share price of the warrants exercised in 2008, we need to look at the information provided in the context. It states that during the year ended December 28, 2008, there were 401,362 warrants exercised, resulting in cash proceeds to the company of $3.0 million.
+
+We can calculate the share price of the warrants exercised as follows:
+
+Number of warrants exercised = 401,362
+Cash proceeds = $3.0 million
+
+To find the share price, we can divide the cash proceeds by the number of warrants exercised:
+
+Share price = Cash proceeds / Number of warrants exercised
+= $3,000,000 / 401,362
+= $7.47
+
+So, the share price of the warrants exercised in 2008 was $7.47.
+
+Final Answer: $7.47",$7.47,1e-05,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"what is the growth rate in net revenue for entergy mississippi , inc . in 2003?","To calculate the growth rate in net revenue for Entergy Mississippi, Inc. in 2003, we need to find the percentage change in net revenue from 2002 to 2003.
+
+Net revenue in 2002 = $380.2 million
+Net revenue in 2003 = $426.6 million
+
+Growth rate = ((Net revenue in 2003 - Net revenue in 2002) / Net revenue in 2002) * 100
+Growth rate = (($426.6 - $380.2) / $380.2) * 100
+Growth rate = ($46.4 / $380.2) * 100
+Growth rate = 12.2%
+
+Final Answer: 12.2",12.2,0.12204,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what portion of the estimated purchase price is derived by the net tangible assets?,"To find the portion of the estimated purchase price derived by the net tangible assets, we need to divide the net tangible assets by the estimated purchase price.
+
+Net tangible assets acquired as of September 18, 2007: $2,800
+Estimated purchase price: $73,200
+
+Portion of the estimated purchase price derived by the net tangible assets: $2,800 / $73,200 = 0.0384 or 3.84%
+
+Final Answer: 3.84",3.84,0.03825,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what was the percentage change in the weighted average fair value on the date of the award of the common stock,"To find the percentage change in the weighted average fair value on the date of the award of the common stock, we need to calculate the percentage change from 2015 to 2016 and then from 2016 to 2017.
+
+Weighted average fair value in 2015: $46.21
+Weighted average fair value in 2016: $57.37
+Percentage change from 2015 to 2016: ($57.37 - $46.21) / $46.21 = 0.24 or 24%
+
+Weighted average fair value in 2016: $57.37
+Weighted average fair value in 2017: $63.43
+Percentage change from 2016 to 2017: ($63.43 - $57.37) / $57.37 = 0.11 or 11%
+
+To find the overall percentage change from 2015 to 2017, we can multiply the two percentage changes: 24% * 11% = 2.64%
+
+Final Answer: 2.64%",2.64%,0.10563,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,in november 2005 what was the percent of the stock issue costs to the company proceeds,"To find the percent of the stock issue costs to the company proceeds, we need to divide the stock issue costs by the company proceeds and multiply by 100.
+
+Stock issue costs = $10.8 million
+Company proceeds = $112.7 million
+
+Percent of stock issue costs to company proceeds = (Stock issue costs / Company proceeds) * 100
+= ($10.8 million / $112.7 million) * 100
+= 0.096 * 100
+= 9.6%
+
+Final Answer: 9.6",9.6,0.09583,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what was the percentage change in the impact of the euro on earnings from 2010 to 2011?,"To find the percentage change in the impact of the euro on earnings from 2010 to 2011, we need to calculate the difference in the euro impact between 2011 and 2010, and then divide it by the euro impact in 2010.
+
+Euro impact in 2010: $18.6
+Euro impact in 2011: $26.4
+
+Difference: $26.4 - $18.6 = $7.8
+
+Percentage change: ($7.8 / $18.6) * 100% ≈ 42%
+
+Final Answer: 42%",42%,0.41935,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what was the average number of shares issued to employees from 2013 to 2015,"To find the average number of shares issued to employees from 2013 to 2015, we need to calculate the total number of shares issued and divide it by 3.
+
+In 2013, 556,000 shares were issued.
+In 2014, 439,000 shares were issued.
+In 2015, 411,636 shares were issued.
+
+Total shares issued = 556,000 + 439,000 + 411,636 = 1,406,636
+
+Average number of shares issued = Total shares issued / 3
+= 1,406,636 / 3
+= 468,878.87
+
+So, the average number of shares issued to employees from 2013 to 2015 is approximately 468,879.
+
+Final Answer: 468,879","468,879",850636.0,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what was the percentage change in receivables from brokers with in other current assets from 2009 to 2010?,"To find the percentage change in receivables from brokers within other current assets from 2009 to 2010, we need to calculate the difference in the amounts and then divide it by the original amount.
+
+Original amount in 2009: $8.8 million
+Amount in 2010: $11.2 million
+Difference: $11.2 million - $8.8 million = $2.4 million
+
+Percentage change: ($2.4 million / $8.8 million) * 100% ≈ 27.27%
+
+Final Answer: 27.27%",27.27%,0.27273,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,in the adoption of the prospective method what was the ratio of the other comprehensive income to the net income reclassifying certain separate accounts to general account,"To find the ratio of other comprehensive income to net income reclassifying certain separate accounts to general account, we need to divide the other comprehensive income by the net income.
+
+Other comprehensive income reclassifying certain separate accounts to general account = $294
+Net income reclassifying certain separate accounts to general account = $30
+
+Ratio = Other comprehensive income / Net income = $294 / $30 = 9.8
+
+Final Answer: 9.8",9.8,9.8,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"assuming all options in the compensation plans approved by security holders were exercised , what would be the deemed proceeds to the company?","To calculate the deemed proceeds to the company, we need to multiply the number of securities to be issued upon exercise of outstanding options by the weighted-average exercise price of outstanding options.
+
+Number of securities to be issued: 1,211,143
+Weighted-average exercise price: $308.10
+
+Deemed proceeds to the company = Number of securities to be issued * Weighted-average exercise price
+= 1,211,143 * $308.10
+= $373,511,517.37
+
+Final Answer: $373,511,517","$373,511,517",373153158.3,arithmetic,True,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what is the net change in aon 2019s unpaid restructuring liabilities during 2006?,"To find the net change in Aon's unpaid restructuring liabilities during 2006, we need to calculate the difference between the balance at December 31, 2006, and the balance at January 1, 2006.
+
+Balance at January 1, 2005: $2014
+Expensed in 2005: $141
+Cash payments in 2005: -$23
+Foreign currency revaluation: -$2
+Balance at December 31, 2005: $116
+
+Expensed in 2006: $155
+Cash payments in 2006: -$141
+Foreign currency revaluation: $4
+Balance at December 31, 2006: $134
+
+However, we are not given the balance at January 1, 2006. To find the net change in 2006, we need to calculate the difference between the balance at December 31, 2006, and the balance at December 31, 2005. 
+
+Balance at December 31, 2005: $116
+Expensed in 2006: $155
+Cash payments in 2006: -$141
+Foreign currency revaluation: $4
+Balance at December 31, 2006: $134
+
+Net",Net,18.0,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what are the nuclear realized price changes as a percentage of the decrease in net revenue from 2011 to 2012?,"To find the percentage of nuclear realized price changes as a percentage of the decrease in net revenue from 2011 to 2012, we need to calculate the percentage of the decrease in net revenue that is attributed to nuclear realized price changes.
+
+The decrease in net revenue from 2011 to 2012 is $191 million (2011 net revenue - 2012 net revenue = $2045 - $1854 = $191 million).
+
+The amount attributed to nuclear realized price changes is -$194 million.
+
+To find the percentage, we divide the amount attributed to nuclear realized price changes by the total decrease in net revenue and multiply by 100:
+
+(-$194 million / $191 million) * 100 = -101.6%
+
+So, the nuclear realized price changes account for approximately 101.6% of the decrease in net revenue from 2011 to 2012.
+
+However, since the question asks for the percentage of the decrease in net revenue attributed to nuclear realized price changes, we need to consider the absolute value of the amount attributed to nuclear realized price changes, which is $194 million.
+
+The percentage of the decrease in net revenue attributed to nuclear realized price changes is:
+
+($194 million / $191 million) * 100 = 101.6%
+
+",($194 million / $191 million) * 100 = 101.6%,1.01571,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,did compensation expense related to the company 2019s employee stock purchase plan grow from 2004 to 2005?,"To determine if compensation expense related to the company's employee stock purchase plan grew from 2004 to 2005, we need to compare the compensation expense for 2004 and 2005.
+
+In 2004, the compensation expense related to the employee stock purchase plan was $19,000.
+In 2005, the compensation expense related to the employee stock purchase plan was $28,000.
+
+Since $28,000 (2005) is greater than $19,000 (2004), the compensation expense related to the company's employee stock purchase plan grew from 2004 to 2005.
+
+Final Answer: yes",yes,yes,text,,True,1.0,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what percentage of the intangible assets is related to the license of the realtor.com ae trademark?,"To find the percentage of the intangible assets related to the license of the realtor.com ae trademark, we need to divide the fair value of the trademark by the total intangible assets and multiply by 100.
+
+Fair value of the trademark: $116 million
+Total intangible assets: $216 million
+
+Percentage = (Fair value of the trademark / Total intangible assets) * 100
+= ($116 million / $216 million) * 100
+= 53.7%
+
+Final Answer: 53.7",53.7,0.53704,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,in 2012 what was the percent of the total amortized assets that was made of total securities available for sale,"To find the percentage of total amortized assets that was made of total securities available for sale, we need to divide the total amortized cost of securities available for sale by the total amortized cost of all investment securities and multiply by 100.
+
+Total amortized cost of securities available for sale = $48609 million
+Total amortized cost of all investment securities = $59801 million
+
+Percentage = (Total amortized cost of securities available for sale / Total amortized cost of all investment securities) * 100
+= ($48609 / $59801) * 100
+= 81.3%
+
+Final Answer: 81.3",81.3,0.82686,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what is the annual interest cost savings by the company redeeming the 8.75% ( 8.75 % ) second priority senior secured notes?,"To calculate the annual interest cost savings, we need to calculate the annual interest expense on the redeemed notes and compare it to the interest expense on the new debt.
+
+The company redeemed $690 million of the 8.75% (8.75%) second priority senior secured notes due 2013. The annual interest expense on these notes would be:
+
+$690,000,000 x 8.75% = $60,450,000 per year
+
+The company redeemed these notes at a redemption price of 101.458% of the principal amount, which means they paid $690,000,000 x 1.01458 = $700,119,800.
+
+The interest rate on the new debt is Libor + 3.00% (3.00%). We don't know the exact Libor rate, but we can assume it's around 0.5% (based on historical data). So, the interest rate on the new debt would be around 3.5% (0.5% + 3.0%).
+
+The annual interest expense on the new debt would be:
+
+$700,119,800 x 3.5% = $24,542,097 per year
+
+The annual interest cost savings would be:
+
+$60",$60,60375000.0,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"commercial mortgage loans held for sale designated at fair value at december 31 , 2011 were what percent of total loans held for sale at december 31 , 2011?","To find the percentage, we need to divide the commercial mortgage loans held for sale designated at fair value at December 31, 2011 by the total loans held for sale at December 31, 2011, and then multiply by 100.
+
+Commercial mortgage loans held for sale designated at fair value at December 31, 2011 = $843 million
+Total loans held for sale at December 31, 2011 = $2936 million
+
+Percentage = (843 / 2936) * 100
+Percentage ≈ 28.7%
+
+Final Answer: 28.7",28.7,0.28713,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,in 2017 what was the percent of the total future estimated cash payments under existing contractual obligations associated with long-term debt that was due in 2018,"To find the percentage of total future estimated cash payments under existing contractual obligations associated with long-term debt that was due in 2018, we need to divide the amount due in 2018 by the total long-term debt and multiply by 100.
+
+Total long-term debt = $8290.6
+Amount due in 2018 = $604.2
+
+Percentage = (Amount due in 2018 / Total long-term debt) * 100
+= ($604.2 / $8290.6) * 100
+= 7.3%
+
+Final Answer: 7.3",7.3,0.07288,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what is the percentage change in the pre-tax pension and postretirement expense from 2017 to 2018?,"To find the percentage change in the pre-tax pension and postretirement expense from 2017 to 2018, we need to calculate the difference in the expenses and then divide it by the original expense.
+
+Original expense in 2017: $199 million
+Anticipated expense in 2018: $164 million
+Difference: $199 million - $164 million = $35 million
+
+Percentage change: ($35 million / $199 million) * 100% ≈ 17.58%
+
+Since the expense is decreasing, the percentage change is negative, but we are asked for the absolute value of the percentage change.
+
+Final Answer: 17.58%",17.58%,-0.17588,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what percentage of the outstanding options were from plans approved by security holders?,"To find the percentage of outstanding options from plans approved by security holders, we need to divide the number of securities from plans approved by security holders by the total number of securities and multiply by 100.
+
+Number of securities from plans approved by security holders: 1,211,143
+Total number of securities: 1,217,121
+
+Percentage = (1,211,143 / 1,217,121) * 100 ≈ 99.5%
+
+Final Answer: 99.5",99.5,0.99509,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what was the percent of the change in the stock price performance for hum from 2010 to 2011,"To find the percent of the change in the stock price performance for Hum from 2010 to 2011, we need to calculate the percentage change.
+
+Initial stock price in 2010: $125
+Final stock price in 2011: $201
+
+Percentage change = ((Final - Initial) / Initial) * 100
+= ((201 - 125) / 125) * 100
+= 60.8%
+
+Final Answer: 60.8",60.8,0.608,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what was the five year change in the vornado realty trust index?,"To find the five-year change in the Vornado Realty Trust index, we need to calculate the percentage change from 2009 to 2014.
+
+Initial value in 2009: $100
+Final value in 2014: $201
+
+Percentage change = ((Final value - Initial value) / Initial value) * 100
+= (($201 - $100) / $100) * 100
+= 101%
+
+So, the five-year change in the Vornado Realty Trust index is 101%.
+
+Final Answer: 101",101,101.0,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what was the percentage change in the weighted-average estimated fair value of employee stock options granted during from 2013 to 2014,"To find the percentage change in the weighted-average estimated fair value of employee stock options granted from 2013 to 2014, we need to calculate the difference between the two values and divide it by the original value, then multiply by 100.
+
+Weighted-average estimated fair value of employee stock options granted in 2013: $9.52
+Weighted-average estimated fair value of employee stock options granted in 2014: $11.02
+
+Difference: $11.02 - $9.52 = $1.50
+Percentage change: ($1.50 / $9.52) * 100 = 15.75%
+
+Final Answer: 15.75%",15.75%,0.12159,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what was total miles of private crude oil pipelines and private refined products pipelines?,"To find the total miles of private crude oil pipelines and private refined products pipelines, we need to add the miles of private crude oil pipelines and private refined products pipelines.
+
+Private crude oil pipelines: 176 miles
+Private refined products pipelines: 850 miles
+
+Total miles of private pipelines: 176 + 850 = 1026 miles
+
+Final Answer: 1026",1026,1026.0,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what is the change in fair value of financial market instruments as part of the hedging strategy during 2010?,"To find the change in fair value of financial market instruments as part of the hedging strategy during 2010, we need to subtract the fair value at December 31, 2010 from the fair value at December 31, 2009.
+
+Fair value at December 31, 2010: $21 million
+Fair value at December 31, 2009: $47 million
+
+Change in fair value = Fair value at December 31, 2009 - Fair value at December 31, 2010
+= $47 million - $21 million
+= -$26 million
+
+Since the change is negative, it means the fair value decreased.
+
+Final Answer: -$26 million",-$26 million,-26.0,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"in millions for the fourth quarters of 2017 and 2016 , what was the total tier 1 capital?","To find the total tier 1 capital for the fourth quarters of 2017 and 2016, we need to look at the table provided in the context.
+
+For the fourth quarter of 2017:
+Tier 1 capital: $78,227 million
+
+For the fourth quarter of 2016:
+Tier 1 capital: $81,808 million
+
+Final Answer: $78,227 million, $81,808 million","$78,227 million, $81,808 million",160035.0,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,the five year total return for the period ending 12/31/2012 on ball corporation stock was how much greater than the same return on the s&p 500?,"To find the five-year total return for the period ending 12/31/2012 on Ball Corporation stock, we need to calculate the total return from 12/31/2007 to 12/31/2012.
+
+The total return is calculated as follows:
+
+(207.62 / 100) - 1 = 107.62%
+
+The five-year total return for the S&P 500 is:
+
+(97.13 / 100) - 1 = -2.13%
+
+To find the difference, subtract the S&P 500 return from the Ball Corporation return:
+
+107.62% - (-2.13%) = 109.75%
+
+So, the five-year total return for the period ending 12/31/2012 on Ball Corporation stock was 109.75% greater than the same return on the S&P 500.
+
+Final Answer: 109.75",109.75,2.13755,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,the five year total return for the period ending 12/31/2012 on ball corporation stock was how much greater than the same return on the dj us containers & packaging index?,"To find the five-year total return for the period ending 12/31/2012 on Ball Corporation stock, we need to calculate the total return from 12/31/2007 to 12/31/2012.
+
+The total return for Ball Corporation is: 
+(207.62 / 100) - 1 = 107.62%
+
+The total return for the DJ US Containers & Packaging index is: 
+(107.76 / 100) - 1 = 7.76%
+
+The difference in total return is: 
+107.62% - 7.76% = 99.86%
+
+So, the five-year total return for the period ending 12/31/2012 on Ball Corporation stock was 99.86% greater than the same return on the DJ US Containers & Packaging index.
+
+Final Answer: 99.86",99.86,110.49,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"as of december 31 , 2007 , how much unrecognized compensation cost related to restricted stock awards is expected to be recognized in 1 year , in millions?","To find the unrecognized compensation cost related to restricted stock awards expected to be recognized in 1 year, we need to calculate the total unrecognized compensation cost and then divide it by the weighted average period over which this cost will be recognized.
+
+The total unrecognized compensation cost as of December 31, 2007, is $37 million. The weighted average period over which this cost will be recognized is 1.4 years.
+
+To find the unrecognized compensation cost expected to be recognized in 1 year, we can use the following formula:
+
+Unrecognized compensation cost expected to be recognized in 1 year = Total unrecognized compensation cost / Weighted average period
+= $37,000,000 / 1.4
+= $26,429,286
+
+So, as of December 31, 2007, approximately $26.4 million of unrecognized compensation cost related to restricted stock awards is expected to be recognized in 1 year.
+
+Final Answer: $26.4",$26.4,26.42857,arithmetic,True,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what was the ratio of the purchase in december 2012 to the purchase in january 2013,"To find the ratio of the purchase in December 2012 to the purchase in January 2013, we need to divide the number of shares purchased in December 2012 by the number of shares purchased in January 2013.
+
+Number of shares purchased in December 2012: 102,400
+Number of shares purchased in January 2013: 15,790
+
+Ratio = 102,400 / 15,790 ≈ 6.49
+
+Final Answer: 6.49",6.49,6.48512,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what percentage of the company's gross liabilities are classified as other long-term liabilities in the accompanying consolidated balance sheets in 2012?,"To find the percentage of the company's gross liabilities classified as other long-term liabilities in the accompanying consolidated balance sheets in 2012, we need to divide the amount of other long-term liabilities by the total balance of unrecognized tax benefits and multiply by 100.
+
+Other long-term liabilities as of December 31, 2012 = $74,360
+Total balance of unrecognized tax benefits as of December 31, 2012 = $180,993
+
+Percentage = (Other long-term liabilities / Total balance of unrecognized tax benefits) * 100
+= ($74,360 / $180,993) * 100
+= 41.0%
+
+Final Answer: 41.0",41.0,0.41084,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what was the percentage change in the cash dividends paid per common share from 2006 to 2007,"To find the percentage change in the cash dividends paid per common share from 2006 to 2007, we need to calculate the difference between the 2007 and 2006 values and divide it by the 2006 value.
+
+Cash dividends paid per common share in 2006: $1.08
+Cash dividends paid per common share in 2007: $1.11
+
+Percentage change = ((2007 value - 2006 value) / 2006 value) * 100
+= (($1.11 - $1.08) / $1.08) * 100
+= $0.03 / $1.08 * 100
+= 2.78%
+
+So, the percentage change in the cash dividends paid per common share from 2006 to 2007 is 2.78%.
+
+Final Answer: 2.78%",2.78%,2.02778,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what percentage of future minimum rental payments are due after 2020?,"To find the percentage of future minimum rental payments due after 2020, we need to calculate the total future minimum rental payments and the payments due after 2020.
+
+Total future minimum rental payments: $2575 million
+Payments due after 2020: $1160 million
+
+Percentage of payments due after 2020: (1160 / 2575) * 100% ≈ 45%
+
+Final Answer: 45%",45%,0.45049,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what is the roi of an investment in ups from 2008 to 2009?,"To calculate the ROI (Return on Investment) of an investment in UPS from 2008 to 2009, we need to find the percentage change in the investment value.
+
+Initial investment in 2008: $80.20
+Final investment in 2009: $86.42
+
+ROI = ((Final value - Initial value) / Initial value) x 100
+ROI = (($86.42 - $80.20) / $80.20) x 100
+ROI = (6.22 / 80.20) x 100
+ROI = 7.76%
+
+Final Answer: 7.76",7.76,0.07756,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what is the average share price for the shares issued to employees in 2015 in u.k.?,"To find the average share price for the shares issued to employees in 2015 in the UK, we need to know the total number of shares issued and the total amount received from the employees.
+
+In 2015, 2779 shares were issued to employees in the UK.
+
+However, the context does not provide the total amount received from the employees. But it does provide the cash received from the exercise of stock options in 2015, which is $61 million. 
+
+Since the shares were purchased at 85% of the fair market value of the ordinary shares, we can assume that the total amount received from the employees is 85% of the fair market value of the shares.
+
+Let's denote the average share price as x. Then, the total amount received from the employees is 2779x.
+
+Since the cash received from the exercise of stock options is $61 million, we can set up the following equation:
+
+2779x = 0.85 * 61,000,000
+
+To solve for x, we can divide both sides by 2779:
+
+x = (0.85 * 61,000,000) / 2779
+x = 20.19
+
+So, the average share price for the shares issued to employees","So, the average share price for the shares issued to employees",719.68334,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,by how much more is the net gains from sales of available-for-sale securities in 2009 compare to 2008?,"To find the difference in net gains from sales of available-for-sale securities between 2009 and 2008, we need to subtract the net gains in 2008 from the net gains in 2009.
+
+Net gains in 2009 = $368 million
+Net gains in 2008 = $68 million
+
+Difference = Net gains in 2009 - Net gains in 2008
+= $368 million - $68 million
+= $300 million
+
+Final Answer: $300 million",$300 million,300.0,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"as of december 31 , 2018 what was the percentage decline in the allowance for doubtful accounts","To find the percentage decline in the allowance for doubtful accounts as of December 31, 2018, we need to compare the balance at the beginning of the year to the balance at the end of the year.
+
+Balance at beginning of year (2018): $38.9
+Balance at end of year (2018): $34.3
+
+Decline in allowance for doubtful accounts: $38.9 - $34.3 = $4.6
+
+Percentage decline: ($4.6 / $38.9) * 100% ≈ 11.8%
+
+Final Answer: 11.8",11.8,-0.11825,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what percentage of total number of shares purchased were repurchased in open-market transactions?,"To find the percentage of total number of shares purchased that were repurchased in open-market transactions, we need to divide the number of shares repurchased in open-market transactions by the total number of shares purchased and multiply by 100.
+
+Number of shares repurchased in open-market transactions: 42749
+Total number of shares purchased: 45686
+
+Percentage = (42749 / 45686) * 100
+Percentage ≈ 93.5%
+
+Final Answer: 93.5",93.5,0.93571,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,brazilian paper sales represented what percentage of printing papers in 2006?,"To find the percentage of Brazilian paper sales in 2006, we need to divide the Brazilian paper sales by the total printing papers sales and multiply by 100.
+
+Brazilian paper sales in 2006 = $496 million
+Total printing papers sales in 2006 = $6930 million
+
+Percentage of Brazilian paper sales = (Brazilian paper sales / Total printing papers sales) * 100
+= ($496 million / $6930 million) * 100
+= 7.15%
+
+Final Answer: 7.15",7.15,0.07157,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"considering the years 2014-2016 , what is the average operating income?","To find the average operating income, we need to add the operating income for each year and divide by the number of years.
+
+Operating income for 2014: $762.6 million
+Operating income for 2015: $808.4 million
+Operating income for 2016: $895.2 million
+
+Total operating income: $762.6 + $808.4 + $895.2 = $2466.2 million
+
+Number of years: 3
+
+Average operating income: $2466.2 million / 3 = $822.07 million
+
+Final Answer: $822.07",$822.07,822.06667,arithmetic,True,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"what is the net effect of the cumulative effect adjustments , net of income tax effects , to beginning retained earnings for new accounting standards adopted by cadence on the retained earnings balance as adjusted for december 30 , 2017 , in thousands?","To find the net effect of the cumulative effect adjustments, we need to add up the amounts in the ""cumulative effect adjustment from the adoption of new accounting standards"" row.
+
+The amounts are:
+
+* Revenue from contracts with customers (Topic 606): $91640
+* Financial instruments (Topic 825-10): $2638
+* Income taxes (Topic 740): -$8349
+
+Adding these amounts together, we get:
+$91640 + $2638 - $8349 = $10329
+
+So, the net effect of the cumulative effect adjustments, net of income tax effects, to beginning retained earnings for new accounting standards adopted by Cadence on the retained earnings balance as adjusted for December 30, 2017, in thousands is $10329.
+
+Final Answer: $10329",$10329,85929.0,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what is the rate of return in cadence design systems inc . of an investment from 2010 to 2011?,"To find the rate of return in Cadence Design Systems Inc. from 2010 to 2011, we need to calculate the percentage change in the stock price from 2010 to 2011.
+
+Initial stock price in 2010: $100
+Stock price in 2011: $137.90
+
+Rate of return = (Stock price in 2011 - Initial stock price) / Initial stock price
+Rate of return = ($137.90 - $100) / $100
+Rate of return = 37.9%
+
+Final Answer: 37.9%",37.9%,0.379,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"counting indirect shares , how many shares would arthur d . levinson own in total?","To find the total number of shares Arthur D. Levinson would own, we need to add the shares he holds indirectly and the shares he has the right to acquire by exercising stock options.
+
+Arthur D. Levinson holds indirectly 2000 shares of common stock and has the right to acquire 100,000 shares of common stock by exercising stock options.
+
+Total shares = 2000 (indirectly held) + 100,000 (options) = 100,200
+
+Final Answer: 100200",100200,364400.0,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what is the return on investment for s&p500 from 2004 to 2006?,"To calculate the return on investment for the S&P 500 from 2004 to 2006, we need to find the percentage change in the value of the S&P 500 index from 2004 to 2006.
+
+In 2004, the S&P 500 index was 100.00.
+In 2005, the S&P 500 index was 104.91.
+In 2006, the S&P 500 index was 121.48.
+
+To find the percentage change, we can use the following formula:
+
+((New Value - Old Value) / Old Value) x 100
+
+For 2005:
+((104.91 - 100.00) / 100.00) x 100 = 4.91%
+
+For 2006:
+((121.48 - 104.91) / 104.91) x 100 = 15.65%
+
+The total return on investment for the S&P 500 from 2004 to 2006 is the sum of the returns for each year:
+
+4.91% + 15.65% = 20.56%
+
+Final Answer: 20.56%",20.56%,0.2148,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what is the amount of credit lines that has been drawn in millions as of year-end 2016?,"To find the amount of credit lines that has been drawn as of year-end 2016, we need to subtract the amount available for use from the total credit lines.
+
+Total credit lines = $746 million
+Amount available for use = $554 million
+
+Amount drawn = Total credit lines - Amount available for use
+Amount drawn = $746 million - $554 million
+Amount drawn = $192 million
+
+Final Answer: $192",$192,192.0,arithmetic,True,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what is the percentage decrease in receivables from the money pool from 2010 to 2011?,"To find the percentage decrease in receivables from the money pool from 2010 to 2011, we need to calculate the difference in receivables and divide it by the original amount, then multiply by 100.
+
+Receivables from the money pool in 2010: $63,003
+Receivables from the money pool in 2011: $23,596
+
+Difference: $63,003 - $23,596 = $39,407
+
+Percentage decrease: ($39,407 / $63,003) * 100 = 62.5%
+
+Final Answer: 62.5%",62.5%,-0.62548,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what is awk's 2012 unrecognized tax benefit as a percentage of gross liabilities?,"To find the unrecognized tax benefit as a percentage of gross liabilities, we need to divide the unrecognized tax benefit by the gross liabilities and multiply by 100.
+
+Unrecognized tax benefit at December 31, 2012: $180,993
+Gross liabilities at January 1, 2012: $158,578
+
+First, we need to find the gross liabilities at December 31, 2012. We can do this by adding the increases in current period tax positions and the balance at January 1, 2012.
+
+Increases in current period tax positions: $40,620
+Balance at January 1, 2012: $158,578
+Gross liabilities at December 31, 2012: $158,578 + $40,620 = $199,198
+
+Now, we can calculate the percentage:
+
+($180,993 / $199,198) * 100 = 91.0%
+
+However, the question asks for the unrecognized tax benefit as a percentage of gross liabilities at December 31, 2012, not January 1, 2012. We need to use the gross liabilities at December 31, 2012, which is $199,198.
+
+($180,993 / $199,198","($180,993 / $199,198",0.04161,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"what was the percentage cumulative total shareholder return on disca common stock for the five year period ended december 31 , 2014?","To find the percentage cumulative total shareholder return on DISCA common stock for the five-year period ended December 31, 2014, we need to calculate the return from December 31, 2009 to December 31, 2014.
+
+Initial investment: $100
+Final value: $224.65
+
+Return = (Final value - Initial value) / Initial value
+Return = ($224.65 - $100) / $100
+Return = 124.65%
+
+Since the return is for a 5-year period, we need to calculate the compound annual growth rate (CAGR) to find the percentage cumulative total shareholder return.
+
+CAGR = (1 + (Return/100))^ (1/5) - 1
+CAGR = (1 + (124.65/100))^ (1/5) - 1
+CAGR ≈ 0.123
+CAGR ≈ 12.3%
+
+However, the question asks for the percentage cumulative total shareholder return, which is the return over the 5-year period, not the CAGR. Therefore, the answer is:
+
+Final Answer: 124.65%",124.65%,1.2465,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what percent of net interest revenue where total operating expenses in 2008?,"To find the percentage of net interest revenue that total operating expenses were in 2008, we need to divide total operating expenses by net interest revenue and multiply by 100.
+
+Total operating expenses in 2008 = $988 million
+Net interest revenue in 2008 = $3332 million
+
+Percentage of net interest revenue that total operating expenses were in 2008 = (Total operating expenses / Net interest revenue) * 100
+= ($988 / $3332) * 100
+= 29.6%
+
+Final Answer: 29.6",29.6,0.29652,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what percentage of lease payments will be paid out in the first year?,"To find the percentage of lease payments that will be paid out in the first year, we need to calculate the total lease payments for the first year and divide it by the total future minimum lease payments.
+
+The total lease payments for the first year (2014) is $11,057.
+
+The total future minimum lease payments is $57,096.
+
+To find the percentage, we will divide the total lease payments for the first year by the total future minimum lease payments and multiply by 100:
+
+($11,057 / $57,096) * 100 = 19.37%
+
+So, approximately 19.37% of the lease payments will be paid out in the first year.
+
+Final Answer: 19.37",19.37,0.19366,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what is the percentage change in the total fair value of non-vested shares from 2009 to 2010?,"To find the percentage change in the total fair value of non-vested shares from 2009 to 2010, we need to calculate the difference in the total fair value of non-vested shares between the two years and then divide it by the total fair value of non-vested shares in 2009.
+
+Non-vested shares at May 31, 2009: 762,000
+Non-vested shares at May 31, 2010: 713,000
+Weighted average grant-date fair value at May 31, 2009: $42
+Weighted average grant-date fair value at May 31, 2010: $42
+
+Since the weighted average grant-date fair value remains the same, we can assume that the total fair value of non-vested shares is directly proportional to the number of shares. 
+
+The difference in the number of non-vested shares between 2009 and 2010 is 762,000 - 713,000 = 49,000 shares.
+
+To find the percentage change, we divide the difference by the number of non-vested shares in 2009 and multiply by 100:
+
+(49,000 / 762,000) * 100","(49,000 / 762,000) * 100",-0.04148,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what is portion of the total consideration transferred is dedicated to goodwill?,"To find the portion of the total consideration transferred dedicated to goodwill, we need to divide the goodwill by the total consideration transferred.
+
+Goodwill = $2,715 million
+Total consideration transferred = $4,932 million
+
+Portion of total consideration dedicated to goodwill = Goodwill / Total consideration transferred
+= $2,715 million / $4,932 million
+= 0.55 or 55%
+
+Final Answer: 55%",55%,0.55049,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"considering the years 2016-2018 , what is the average ending balance for valuation allowances for deferred income tax assets?","To find the average ending balance for valuation allowances for deferred income tax assets, we need to calculate the total ending balance for the three years and then divide by 3.
+
+Ending balance for 2016: $383,221
+Ending balance for 2017: $466,421
+Ending balance for 2018: $167,142
+
+Total ending balance: $383,221 + $466,421 + $167,142 = $1,016,784
+
+Average ending balance: $1,016,784 / 3 = $338,928.67
+
+Final Answer: $338,929","$338,929",338928.0,arithmetic,True,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what is the estimated percentage of revolving credit facility in relation with the total senior credit facility in millions?,"To find the percentage of the revolving credit facility in relation to the total senior credit facility, we need to calculate the ratio of the revolving credit facility to the total senior credit facility.
+
+Revolving credit facility: $945.5 million
+Total senior credit facility: $1.3655 billion ( $420.5 million + $945.5 million)
+
+Percentage = (Revolving credit facility / Total senior credit facility) * 100
+= ($945.5 million / $1.3655 billion) * 100
+= 69.3%
+
+Final Answer: 69.3%",69.3%,0.67536,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what is the percentage change in inventory balance in 2014?,"To find the percentage change in inventory balance in 2014, we need to calculate the difference between the inventory balance in 2014 and the inventory balance in 2013, and then divide it by the inventory balance in 2013.
+
+Inventory balance in 2014: $230,667
+Inventory balance in 2013: $255,534
+
+Difference: $255,534 - $230,667 = $24,867
+
+Percentage change: ($24,867 / $255,534) x 100% ≈ -9.7%
+
+Final Answer: -9.7%",-9.7%,-0.09731,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what was the operating expenses in 2006 in millions,"To find the operating expenses in 2006, we need to calculate the increase in operating expenses due to the 9% increase in fuel prices and subtract the fuel saved due to conservation efforts.
+
+The average fuel price increased by 9% and added $242 million of operating expenses compared to 2006.
+
+However, we also saved approximately 21 million gallons of fuel in 2007, which is equivalent to a reduction in operating expenses.
+
+To find the operating expenses in 2006, we need to subtract the fuel saved from the increase in operating expenses.
+
+Let's assume the operating expenses in 2006 were x.
+
+The increase in operating expenses due to the 9% increase in fuel prices is $242 million.
+
+The reduction in operating expenses due to fuel conservation efforts is $21 million (21 million gallons * $10 per gallon, assuming an average fuel price of $10 per gallon).
+
+So, the operating expenses in 2007 would be x + $242 million - $21 million.
+
+We are given that the operating expenses in 2007 increased by 9% compared to 2006, so we can set up the equation:
+
+x + $242 million - $21 million = 1.09x
+
+Simplifying the equation, we get","Simplifying the equation, we get",2688.88889,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what was the decrease in rental expense ( millions ) for operating leases in continuing operations from 2003 to 2003?,"To find the decrease in rental expense for operating leases in continuing operations from 2002 to 2003, we need to look at the rental expense for 2002 and 2003.
+
+Rental expense for operating leases in 2002 was $31 million.
+
+However, the question asks for the decrease from 2003 to 2003, which doesn't make sense as it's the same year. I assume the question meant to ask for the decrease from 2002 to 2003.
+
+Rental expense for operating leases in 2003 was $30 million.
+
+The decrease in rental expense for operating leases in continuing operations from 2002 to 2003 is $31 million - $30 million = $1 million.
+
+Final Answer: $1",$1,1.0,arithmetic,True,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"what is the growth rate in the price of shares from the highest value during the quarter ended december 31 , 2016 and the closing price on february 17 , 2017?","To find the growth rate, we need to first find the difference in the prices and then divide it by the original price and multiply by 100.
+
+The highest value during the quarter ended December 31, 2016, is $118.26. The closing price on February 17, 2017, is $108.11.
+
+Difference = $108.11 - $118.26 = -$10.15
+Growth rate = (-$10.15 / $118.26) * 100 = -8.57%
+
+So, the growth rate in the price of shares from the highest value during the quarter ended December 31, 2016, and the closing price on February 17, 2017, is -8.57%.
+
+Final Answer: -8.57",-8.57,-0.08451,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what is the net change in the balance of accrual related to restructurings during 1999?,"To find the net change in the balance of accrual related to restructurings during 1999, we need to subtract the accrued balance at December 3, 1999, from the accrued balance at November 27, 1998.
+
+Accrued balance at November 27, 1998: $8,867
+Accrued balance at December 3, 1999: $772
+
+Net change in the balance of accrual related to restructurings during 1999 = Accrued balance at November 27, 1998 - Accrued balance at December 3, 1999
+= $8,867 - $772
+= $8,095
+
+However, this is not the correct answer as it represents the total change, not the net change. To find the net change, we need to consider the total charges, cash payments, and adjustments made during 1999.
+
+Total charges: $2,014
+Cash payments: $6,221
+Adjustments: -$1,874
+
+Net change in the balance of accrual related to restructurings during 1999 = Total charges - (Cash payments + Adjustments)
+= $2,014 - ($6,221 + $1","= $2,014 - ($6,221 + $1",-8095.0,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what percentage of net assets acquired was considered goodwill?,"To find the percentage of net assets acquired that was considered goodwill, we need to divide the goodwill by the total net assets acquired and multiply by 100.
+
+Goodwill = $13,536
+Net assets acquired = $16,594
+
+Percentage of goodwill = (Goodwill / Net assets acquired) * 100
+= ($13,536 / $16,594) * 100
+= 0.814 * 100
+= 81.4%
+
+Final Answer: 81.4",81.4,0.81572,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,by what percentage did total residential mortgages increase from 2011 to 2012?,"To find the percentage increase in total residential mortgages from 2011 to 2012, we need to calculate the difference in the total residential mortgages and divide it by the original amount, then multiply by 100.
+
+Total residential mortgages at December 31, 2011: $1522 million
+Total residential mortgages at December 31, 2012: $2220 million
+
+Increase in total residential mortgages: $2220 - $1522 = $698 million
+
+Percentage increase: ($698 / $1522) * 100 = 45.9%
+
+Final Answer: 45.9",45.9,0.45861,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"what was average worldwide net acreage expiring in the total three year period , in millions?","To find the average worldwide net acreage expiring in the total three-year period, we need to add up the net undeveloped acres expiring in each year and divide by 3.
+
+Net undeveloped acres expiring in 2014: 586,000
+Net undeveloped acres expiring in 2015: 3,057,000
+Net undeveloped acres expiring in 2016: 236,000
+
+Total net undeveloped acres expiring in the three-year period: 586,000 + 3,057,000 + 236,000 = 3,879,000
+
+Average net undeveloped acres expiring in the three-year period: 3,879,000 / 3 = 1,293,000
+
+Final Answer: 1.293",1.293,3879.0,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what was the total after-tax gains in millions for the sale so mastercard shares from 2006 to 2007?,"To find the total after-tax gains for the sale of Mastercard shares from 2006 to 2007, we need to add the after-tax gains for 2006 and 2007.
+
+In 2006, the after-tax gain was $78 million.
+
+In 2007, the after-tax gain was $367 million.
+
+Total after-tax gain = $78 million + $367 million = $445 million.
+
+Final Answer: $445",$445,445.0,arithmetic,True,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"what is the total in millions of expected cash outflow to satisfy contractual obligations and commitments as of december 31 , 2007?","To find the total expected cash outflow to satisfy contractual obligations and commitments as of December 31, 2007, we need to sum up the values in the ""total"" row of the table.
+
+Total = Capital leases + Operating leases + Debt principal + Debt interest + Purchase commitments + Pension fundings + Other liabilities
+Total = $619 + $1782 + $10527 + $8026 + $3828 + $3465 + $562
+Total = $21909
+
+Final Answer: $21.909",$21.909,28809.0,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what is the percentage change in capitalized interest from 2017 to 2018?,"To find the percentage change in capitalized interest from 2017 to 2018, we need to calculate the difference in capitalized interest and then divide it by the capitalized interest in 2017.
+
+Capitalized interest in 2017: $29.0 million
+Capitalized interest in 2018: $30.4 million
+
+Difference: $30.4 million - $29.0 million = $1.4 million
+
+Percentage change: ($1.4 million / $29.0 million) * 100% ≈ 4.83%
+
+Since the capitalized interest increased, the percentage change is positive.
+
+Final Answer: 4.83%",4.83%,0.04828,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,by how much did the high of mktx stock increase from 2011 to march 2012?,"To find the increase in the high of MKTX stock from 2011 to March 2012, we need to subtract the high of 2011 from the high of 2012.
+
+High of 2011: $31.16
+High of 2012 (January 1, 2012 to March 31, 2012): $37.79
+
+Increase = $37.79 - $31.16 = $6.63
+
+Final Answer: $6.63",$6.63,0.21277,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"for equity investment balances including unfunded commitments what was the change in millions between december 31 , 2014 and december 31 , 2013/","To find the change in equity investment balances including unfunded commitments between December 31, 2014 and December 31, 2013, we need to subtract the 2013 amount from the 2014 amount.
+
+Equity investment balances including unfunded commitments at December 31, 2014: $2.6 billion
+Equity investment balances including unfunded commitments at December 31, 2013: $2.6 billion
+
+Change = $2.6 billion - $2.6 billion = $0
+
+However, we also need to consider the unfunded commitments. 
+
+Unfunded commitments at December 31, 2014: $717 million
+Unfunded commitments at December 31, 2013: $802 million
+
+Change in unfunded commitments = $802 million - $717 million = $85 million
+
+Since the equity investment balances are the same, the change is due to the change in unfunded commitments.
+
+Final Answer: $85 million",$85 million,-85.0,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what was the net change in tax positions in 2014,"To find the net change in tax positions in 2014, we need to calculate the difference between the increases and decreases in tax positions.
+
+Increases in current period tax positions in 2014: $53818
+Decreases in prior period measurement of tax positions in 2014: -$36528
+
+Net change in tax positions in 2014: $53818 - $36528 = $17290
+
+Final Answer: $17290",$17290,17447.0,arithmetic,True,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what portion of the total bankruptcy settlement obligations are related to single-dip equity obligations?,"To find the portion of the total bankruptcy settlement obligations related to single-dip equity obligations, we need to divide the amount of single-dip equity obligations by the total bankruptcy settlement obligations.
+
+Single-dip equity obligations: $1,246 million
+Total bankruptcy settlement obligations: $5,424 million
+
+Portion of total bankruptcy settlement obligations related to single-dip equity obligations: $1,246 million / $5,424 million = 0.229 or 22.9%
+
+Final Answer: 22.9",22.9,0.22972,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"what portion of cash and cash equivalents on hand are held in u.s . as of december 31 , 2016?","To find the portion of cash and cash equivalents held in the U.S. as of December 31, 2016, we need to subtract the amount held outside the U.S. from the total cash and cash equivalents.
+
+Total cash and cash equivalents: $327 million
+Amount held outside the U.S.: $184 million
+
+Portion held in the U.S.: $327 million - $184 million = $143 million
+
+Final Answer: $143",$143,0.00543,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"as of december 31 , 2010 what percentage of the collateral that it was able to sell , repledge , deliver , or otherwise use was actually used for these purposes?","To find the percentage of collateral that was actually used, we need to divide the amount of collateral used ($521.3 billion) by the total collateral received ($655.0 billion) and multiply by 100.
+
+Percentage = (521.3 / 655.0) * 100
+Percentage = 79.6%
+
+Final Answer: 79.6",79.6,0.79588,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what is the anualized return for s&p 500 from 2012 to 2017?,"To calculate the annualized return for S&P 500 from 2012 to 2017, we need to calculate the total return and then find the geometric mean of the returns.
+
+The total return for S&P 500 from 2012 to 2017 is as follows:
+
+- 2013: 132.39 / 100 = 1.3239
+- 2014: 150.51 / 132.39 = 1.136
+- 2015: 152.59 / 150.51 = 1.013
+- 2016: 170.84 / 152.59 = 1.118
+- 2017: 208.14 / 170.84 = 1.218
+
+The geometric mean of the returns is:
+(1.3239 * 1.136 * 1.013 * 1.118 * 1.218)^(1/5) = 1.083
+
+The annualized return is 1.083 - 1 = 0.083 or 8.3%
+
+Final Answer: 8.3",8.3,0.01577,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"for the quarter december 31 , 2012 what was the percent of the total number of shares purchased in december","To find the percent of the total number of shares purchased in December, we need to divide the number of shares purchased in December by the total number of shares purchased in the quarter and multiply by 100.
+
+Total number of shares purchased in the quarter = 619314
+Number of shares purchased in December = 102400
+
+Percent of shares purchased in December = (102400 / 619314) * 100
+= 16.57%
+
+Final Answer: 16.57%",16.57%,0.16534,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"what is the net chance in non-vested performance awards in 2012 , ( in thousands ) ?","To find the net change in non-vested performance awards in 2012, we need to subtract the number of shares vested and add the number of shares granted and subtract the number of shares cancelled.
+
+Non-vested performance awards at beginning of year: 707,000
+Shares granted: 203,000
+Shares vested: 379,000
+Shares cancelled: 22,000
+
+Net change in non-vested performance awards = (Shares vested - Shares granted - Shares cancelled) 
+= (379,000 - 203,000 - 22,000)
+= 154,000
+
+However, the question asks for the net change in non-vested performance awards, which is the difference between the non-vested performance awards at the end of the year and the beginning of the year.
+
+Non-vested performance awards at end of year: 509,000
+Non-vested performance awards at beginning of year: 707,000
+
+Net change in non-vested performance awards = Non-vested performance awards at end of year - Non-vested performance awards at beginning of year
+= 509,000 - 707,000
+= -198,000
+
+Final Answer: -198",-198,-198.0,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what was the total compensation expense for restricted stock recognized from 2008 to 2010,"To find the total compensation expense for restricted stock recognized from 2008 to 2010, we need to add the compensation expense for each year.
+
+In 2008, the compensation expense for restricted stock was $5.7 million.
+In 2009, the compensation expense for restricted stock was $9.0 million.
+In 2010, the compensation expense for restricted stock was $12.1 million.
+
+Total compensation expense for restricted stock from 2008 to 2010 = $5.7 million + $9.0 million + $12.1 million = $26.8 million.
+
+Final Answer: $26.8 million",$26.8 million,26.8,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what percentage of total principal transactions revenue in 2018 was do to interest rate risks?,"To find the percentage of total principal transactions revenue in 2018 due to interest rate risks, we need to divide the interest rate risks revenue by the total revenue and multiply by 100.
+
+Interest rate risks revenue in 2018: $5186 million
+Total revenue in 2018: $9062 million
+
+Percentage = (Interest rate risks revenue / Total revenue) * 100
+= ($5186 / $9062) * 100
+= 57.2%
+
+Final Answer: 57.2",57.2,0.57228,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"pursuant to the agreement , on march 30 , 2012 , what was the approximate price for each site the company purchased in thousands","To find the approximate price for each site, we need to divide the total purchase price by the number of sites purchased.
+
+The total purchase price on March 30, 2012, was $151.7 million. The company purchased 800 communications sites.
+
+Approximate price per site = Total purchase price / Number of sites
+= $151,700,000 / 800
+= $189,625
+
+So, the approximate price for each site the company purchased on March 30, 2012, was $189,625.
+
+Final Answer: $189,625","$189,625",0.18962,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"what was the percentage cumulative total shareholder return on disca from september 18 , 2008 to december 31 , 2011?","To find the percentage cumulative total shareholder return on DISCA from September 18, 2008 to December 31, 2011, we need to calculate the return from September 18, 2008 to December 31, 2008 and then from December 31, 2008 to December 31, 2011.
+
+From September 18, 2008 to December 31, 2008, the return is:
+(102.53 - 100) / 100 = 2.53%
+
+From December 31, 2008 to December 31, 2009, the return is:
+(222.09 - 102.53) / 102.53 = 116.04%
+
+From December 31, 2009 to December 31, 2010, the return is:
+(301.96 - 222.09) / 222.09 = 36.04%
+
+From December 31, 2010 to December 31, 2011, the return is:
+(296.67 - 301.96) / 301.96 = -1.65%
+
+To find the overall percentage cumulative total shareholder return, we multiply the returns together:
+(1 + 0.025",(1 + 0.025,1.9667,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what is the percent change in total acquisition integration and other expenses from 2006 to 2007?,"To find the percent change in total acquisition integration and other expenses from 2006 to 2007, we need to calculate the difference in the two years and then divide by the original amount.
+
+Total acquisition integration and other expenses in 2006: $6.1 million
+Total acquisition integration and other expenses in 2007: $25.2 million
+
+Difference: $25.2 million - $6.1 million = $19.1 million
+
+Percent change: ($19.1 million / $6.1 million) x 100% ≈ 313.64%
+
+Final Answer: 314%",314%,3.13115,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what was the ratio of the tons hedged in 2017 to 2018,"To find the ratio of the tons hedged in 2017 to 2018, we need to divide the tons hedged in 2018 by the tons hedged in 2017.
+
+Tons hedged in 2017 = 120,000
+Tons hedged in 2018 = 120,000
+
+Ratio = Tons hedged in 2018 / Tons hedged in 2017 = 120,000 / 120,000 = 1
+
+Final Answer: 1",1,1.0,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what percentage of total contractual obligations is made up of interest payments?,"To find the percentage of total contractual obligations made up of interest payments, we need to divide the interest payments by the total contractual obligations and multiply by 100.
+
+Interest payments: $1095.6 million
+Total contractual obligations: $2719.3 million
+
+Percentage = (Interest payments / Total contractual obligations) * 100
+= ($1095.6 / $2719.3) * 100
+= 40.3%
+
+Final Answer: 40.3",40.3,0.4029,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what is the net income per common share in 2007?,"To find the net income per common share in 2007, we need to look at the ""diluted net income available for common shareholders"" and the ""weighted average number of common shares and potential dilutive securities"" for 2007.
+
+From the table, we can see that:
+
+- Diluted net income available for common shareholders in 2007 = $232,091,000
+- Weighted average number of common shares and potential dilutive securities in 2007 = 149,614,000
+
+To find the net income per common share, we divide the diluted net income available for common shareholders by the weighted average number of common shares and potential dilutive securities:
+
+Net income per common share in 2007 = $232,091,000 / 149,614,000 ≈ $1.55
+
+Final Answer: $1.55",$1.55,1.56326,arithmetic,True,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"at december 31 , 2006 , what percentage of total future minimum commitments under existing non-cancelable leases and purchase obligations from lease obligations is due in 2008?","To find the percentage of total future minimum commitments under existing non-cancelable leases and purchase obligations due in 2008, we need to calculate the total lease obligations and purchase obligations due in 2008 and then divide that by the total future minimum commitments.
+
+Total lease obligations due in 2008: $117 million
+Total purchase obligations due in 2008: $462 million
+Total future minimum commitments due in 2008: $117 million + $462 million = $579 million
+
+Total future minimum commitments: $2473 million
+
+Percentage due in 2008: ($579 million / $2473 million) * 100% ≈ 23.45%
+
+Final Answer: 23.45%",23.45%,0.20207,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what is the percent change in general and administrative expense from 2000 to 2001?,"To find the percent change in general and administrative expense from 2000 to 2001, we need to calculate the difference between the two years and divide it by the original value, then multiply by 100.
+
+General and administrative expense in 2000: $21.1 million
+General and administrative expense in 2001: $15.6 million
+
+Difference: $21.1 million - $15.6 million = $5.5 million
+
+Percent change: ($5.5 million / $21.1 million) * 100 = -26.0%
+
+Final Answer: -26.0%",-26.0%,-26.06635,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,by what percentage did protect carrying values of excess inventories increase from 2002 to 2003?,"To find the percentage increase in protect carrying values of excess inventories from 2002 to 2003, we need to calculate the difference in the values and divide it by the original value, then multiply by 100.
+
+Original value in 2002: -$41 million
+New value in 2003: -$57 million
+
+Difference: -$57 million - (-$41 million) = -$16 million
+
+Percentage increase: (-$16 million / -$41 million) * 100 = 39%
+
+Final Answer: 39%",39%,0.39024,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what is the net change in the balance of accumulated other comprehensive loss from 2006 to 2007?,"To find the net change in the balance of accumulated other comprehensive loss from 2006 to 2007, we need to subtract the 2006 balance from the 2007 balance.
+
+Accumulated other comprehensive loss as of December 31, 2006: $-1010
+Accumulated other comprehensive loss as of December 31, 2007: $-726
+
+Net change in accumulated other comprehensive loss: $-1010 - (-726) = $-284
+
+Final Answer: -284",-284,284.0,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"if 2014 underlying operating profit increases at the same pace as 2013 , what would it be , in millions?","To calculate the 2014 underlying operating profit, we need to analyze the change in underlying operating profit from 2012 to 2013.
+
+In 2013, the underlying operating profit was $2098 million.
+
+In 2012, the underlying operating profit was $2014 million.
+
+The increase in underlying operating profit from 2012 to 2013 is $84 million ($2098 - $2014).
+
+To calculate the 2014 underlying operating profit, we can assume the same pace of increase. 
+
+If the underlying operating profit increases by $84 million from 2012 to 2013, and we want to find the increase from 2013 to 2014, we can calculate it as follows:
+
+Increase from 2012 to 2013: $84 million
+Increase from 2013 to 2014: x
+
+Since the increase is the same pace, we can set up a proportion:
+
+$84 million / $84 million = x / $84 million
+
+Solving for x, we get:
+
+x = $84 million
+
+So, the increase from 2013 to 2014 is also $84 million.
+
+Therefore, the 2014 underlying operating profit would be:
+
+$2098 million (2013 underlying operating profit",$2098 million (2013 underlying operating profit,2185.50348,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what is the expected percentage change in aggregate principal payments of long-term debt from 2004 to 2005?,"To find the percentage change in aggregate principal payments of long-term debt from 2004 to 2005, we need to calculate the difference between the two amounts and then divide by the original amount.
+
+Aggregate principal payments in 2004: $73,684
+Aggregate principal payments in 2005: $109,435
+
+Difference: $109,435 - $73,684 = $35,751
+
+Percentage change: ($35,751 / $73,684) x 100% ≈ 48.5%
+
+Final Answer: 48.5%",48.5%,0.48519,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,by how many basis points did net interest yield on average interest-earning assets 2013 managed basis improve form 2016 to 2017?\\n,"To find the improvement in net interest yield on average interest-earning assets 2013 managed basis from 2016 to 2017, we need to subtract the 2016 net interest yield from the 2017 net interest yield.
+
+2017 net interest yield: 2.36%
+2016 net interest yield: 2.25%
+
+Improvement: 2.36% - 2.25% = 0.11%
+
+To convert this to basis points, we multiply by 100:
+0.11 x 100 = 11 basis points
+
+So, the net interest yield on average interest-earning assets 2013 managed basis improved by 11 basis points from 2016 to 2017.
+
+Final Answer: 11",11,11.0,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,was 2014 rent expense greater than 2015 operating lease expense?,"To determine if 2014 rent expense was greater than 2015 operating lease expense, we need to compare the aggregate rent expense for 2014 and 2015.
+
+The aggregate rent expense for 2014 is $655.0 million, and the future minimum rental payments under non-cancellable operating leases for 2015 is $574,438,000.
+
+Since $655.0 million is greater than $574,438,000, the answer is:
+
+Final Answer: yes",yes,yes,text,,True,1.0,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"for 2007 and 2006 in millions , what was average residential mortgage loan balance?","To find the average residential mortgage loan balance for 2007 and 2006, we need to calculate the total residential mortgage loans and then divide by 2.
+
+For 2007: Total residential mortgage loans = $9,557 million
+Average residential mortgage loan balance for 2007 = $9,557 million / 2 = $4,778.5 million
+
+For 2006: Total residential mortgage loans = $6,337 million
+Average residential mortgage loan balance for 2006 = $6,337 million / 2 = $3,168.5 million
+
+Final Answer: $4,778.5 million, $3,168.5 million","$4,778.5 million, $3,168.5 million",7947.0,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what would 2015 net revenue have been in millions assuming there was no impact from both the retail electric price change and the impact of volume/weather in the year?,"To find the 2015 net revenue assuming no impact from both the retail electric price change and the impact of volume/weather, we need to subtract the retail electric price and volume/weather amounts from the 2015 net revenue.
+
+2015 net revenue = $5829 million
+Retail electric price = $187 million
+Volume/weather = $95 million
+
+2015 net revenue (no impact from retail electric price and volume/weather) = $5829 million - $187 million - $95 million
+= $5547 million
+
+Final Answer: $5547",$5547,6111.0,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what percentage of 2005 industrial packaging sales are containerboard sales?,"To find the percentage of 2005 industrial packaging sales that are containerboard sales, we need to first find the containerboard sales for 2005 and the total industrial packaging sales for 2005.
+
+Containerboard sales for 2005 are $895 million.
+
+Total industrial packaging sales for 2005 are $4625 million.
+
+To find the percentage, we divide the containerboard sales by the total industrial packaging sales and multiply by 100:
+
+( $895 million / $4625 million ) * 100 = 19.3%
+
+Final Answer: 19.3",19.3,0.19351,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what was the change in million of the unrecognized tax benefits between 2017 and 2018?,"The change in unrecognized tax benefits between 2017 and 2018 is $0 million, as the balance at January 1, 2018, and December 31, 2018, is the same, $11 million.
+
+Final Answer: $0",$0,0.0,arithmetic,True,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,in 2012 what was the percent of the total tdrs that was associated with commercial loans,"To find the percentage of total TDRs associated with commercial loans, we need to divide the total commercial lending by the total TDRs and multiply by 100.
+
+Total commercial lending = $541 million
+Total TDRs = $2859 million
+
+Percentage of commercial lending = (Total commercial lending / Total TDRs) * 100
+= ($541 million / $2859 million) * 100
+= 18.9%
+
+Final Answer: 18.9",18.9,0.18923,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,did the cme group inc . outperform the s&p 500 over 5 years?,"To determine if the CME Group Inc. outperformed the S&P 500 over 5 years, we need to compare the cumulative total return of both.
+
+The initial investment is $100, and we will calculate the total return at the end of 5 years (December 31, 2017).
+
+CME Group Inc.:
+- 2013: $164.01
+- 2014: $194.06
+- 2015: $208.95
+- 2016: $279.85
+- 2017: $370.32
+
+Total return: $164.01 + $34.05 + $13.89 + $90.90 + $90.47 = $292.32
+
+S&P 500:
+- 2013: $132.39
+- 2014: $150.51
+- 2015: $152.59
+- 2016: $170.84
+- 2017: $208.14
+
+Total return: $132.39 + $18.12 + $2.08 + $18.25 + $37.30 = $208.14
+
+Since $292.32 (CME Group Inc.) is greater than $208",Since $292.32 (CME Group Inc.) is greater than $208,yes,text,,False,0.0,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what was the percentage cable distribution systems capital expenditures of the capital expenditures incurred in cable communications segment capital expenditures in 2014?,"To find the percentage of cable distribution systems capital expenditures in the capital expenditures incurred in the cable communications segment in 2014, we need to divide the cable distribution systems capital expenditures by the total capital expenditures and multiply by 100.
+
+Cable distribution systems capital expenditures in 2014: $2047 million
+Total capital expenditures in 2014: $6154 million
+
+Percentage = (Cable distribution systems capital expenditures / Total capital expenditures) * 100
+= ($2047 / $6154) * 100
+= 33.3%
+
+Final Answer: 33.3",33.3,0.33263,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what is the current portion of the present value of lease obligations?,"To find the current portion of the present value of lease obligations, we need to subtract the long-term portion from the present value of the obligation.
+
+Present value of obligation: $42546
+Long-term portion of obligation: $41210
+
+Current portion = Present value of obligation - Long-term portion of obligation
+= $42546 - $41210
+= $1336
+
+Final Answer: $1336",$1336,0.0314,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what is the total return if 100000 are invested in s&p500 in 2008 and sold in 2011?,"To calculate the total return if $100,000 are invested in S&P 500 in 2008 and sold in 2011, we need to find the value of the investment at the end of 2011.
+
+The S&P 500 index values are given in the table:
+
+| 10/26/2008 | 10/25/2009 | 10/31/2010 | 10/30/2011 | 10/28/2012 | 10/27/2013 |
+| 100.00 | 109.80 | 127.94 | 138.29 | 159.32 | 202.61 |
+
+We are interested in the value at the end of 2011, which is 138.29.
+
+To find the total return, we multiply the initial investment by the value at the end of 2011:
+
+$100,000 x 138.29 = $13,829,000
+
+However, this is the value of the investment at the end of 2011, not the total return. To find the total return, we need to calculate the percentage increase:
+
+(138.29 - 100.00) / 100.00 = 38.29%
+
+To",To,38290.0,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,by what percentage did the potential maximum exposure decrease by the end of 2012?,"To find the percentage decrease in potential maximum exposure, we need to calculate the difference between the potential maximum exposure at the end of 2011 and the potential maximum exposure at the end of 2012, and then divide that by the potential maximum exposure at the end of 2011.
+
+Potential maximum exposure at the end of 2011: $4.0 billion
+Potential maximum exposure at the end of 2012: $3.9 billion
+
+Difference: $4.0 billion - $3.9 billion = $0.1 billion
+
+Percentage decrease: ($0.1 billion / $4.0 billion) x 100% ≈ 2.5%
+
+Final Answer: 2.5%",2.5%,2.5,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what percentage of the estimated purchase price is goodwill?,"To find the percentage of the estimated purchase price that is goodwill, we need to divide the goodwill by the estimated purchase price and multiply by 100.
+
+Goodwill = $6900
+Estimated purchase price = $31300
+
+Percentage of goodwill = (Goodwill / Estimated purchase price) * 100
+= ($6900 / $31300) * 100
+= 22.1%
+
+Final Answer: 22.1",22.1,0.22045,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"what is the total cash inflow from the stock purchases of employees in 2007 , ( in millions ) ?","To find the total cash inflow from the stock purchases of employees in 2007, we need to multiply the number of shares purchased by the average price per share.
+
+Number of shares purchased in 2007: 1.8 million
+Average price per share: $64.20
+
+Total cash inflow = Number of shares purchased x Average price per share
+= 1.8 million x $64.20
+= $115.56 million
+
+Final Answer: $115.56",$115.56,115.56,arithmetic,True,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what is the percent change in the fair value financial market instruments as part of the hedging strategy during 2010 compare to 2009?,"To find the percent change in the fair value of financial market instruments as part of the hedging strategy during 2010 compared to 2009, we need to calculate the difference in fair value and then divide it by the original value.
+
+Fair value at December 31, 2009: $47 million
+Fair value at December 31, 2010: $21 million
+
+Difference: $47 million - $21 million = -$26 million
+
+Percent change: (-$26 million / $47 million) * 100% ≈ -55.3%
+
+Final Answer: -55.3%",-55.3%,-0.55319,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"what was the value in thousands of unvested restricted stock and performance awards at the weighted-averagegrant-datefair value as of december 31 , 2017?\\n","To find the value of unvested restricted stock and performance awards at the weighted-average grant-date fair value as of December 31, 2017, we need to look at the table provided in the context.
+
+The table shows the changes in unvested restricted stock and performance awards for the years ended December 31, 2018 and 2017, the 2016 fiscal transition period, and the year ended May 31, 2016. We are interested in the values as of December 31, 2017.
+
+The table shows the following values for December 31, 2017:
+
+| shares (in thousands) | weighted-average grant-date fair value |
+| unvested at December 31, 2017 | 1226 | 78.29 |
+
+The value in thousands of unvested restricted stock and performance awards at the weighted-average grant-date fair value as of December 31, 2017 is:
+
+1226 * 78.29 = 95951.54
+
+Rounding to the nearest whole number, the value is approximately 95952.
+
+Final Answer: 95952",95952,95983.54,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what percent of future notes are due by 2017?,"To find the percentage of future notes due by 2017, we need to calculate the total amount of notes due by 2017 and divide it by the total amount of notes.
+
+The notes due by 2017 are the 2017 notes, which are $700 million.
+
+The total amount of notes is not explicitly stated, but we can infer it from the information provided. The 2017 notes are part of the total notes, and the other notes are:
+
+- 2019 notes: $1.0 billion
+- 2021 notes: $32 million per year (approximately $64 million for 2 years, but the exact amount is not provided)
+
+However, we can calculate the total amount of notes due by 2019, which is $1.0 billion + $64 million = $1.064 billion.
+
+Since the 2017 notes are $700 million, and the total amount of notes due by 2019 is $1.064 billion, we can assume that the total amount of notes is approximately $1.064 billion + $700 million = $1.764 billion.
+
+Now, we can calculate the percentage of notes due by 2017:
+
+($700 million / $1.764 billion) x 100% ≈",($700 million / $1.764 billion) x 100% ≈,349.0,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what was canadian nol's as a percentage of state nol's in 2014?,"To find the percentage of Canadian NOLs as a percentage of State NOLs in 2014, we need to divide the Canadian NOLs by the State NOLs and multiply by 100.
+
+Canadian NOLs in 2014 = $6498
+State NOLs in 2014 = $542,705
+
+Percentage = (Canadian NOLs / State NOLs) * 100
+= ($6498 / $542,705) * 100
+= 1.19%
+
+Final Answer: 1.19%",1.19%,0.01197,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what is the maximum depreciation rate that can be used for furniture fixtures and equipment?,"To find the maximum depreciation rate for furniture, fixtures, and equipment, we need to look at the estimated useful lives provided in the context. 
+
+The estimated useful lives for furniture, fixtures, and equipment are 3-10 years. 
+
+To find the maximum depreciation rate, we need to divide 1 (the whole) by the maximum useful life, which is 10 years.
+
+Maximum depreciation rate = 1 / 10 = 0.1 or 10%
+
+Final Answer: 10%",10%,33.33333,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"as of december 31 , 2004 , how many shares of common stock were outstanding?","To find the number of shares of common stock outstanding as of December 31, 2004, we need to consider the authorized shares and the shares issued to employees.
+
+Authorized shares of common stock as of December 31, 2004: 110,000,000
+
+Shares issued to employees in 2004: 193,973
+
+However, we also need to consider the shares issued in 2001, which were subscribed in exchange for promissory notes. The shares issued in 2001 were 64,001 and 289,581.
+
+Total shares issued in 2001: 64,001 + 289,581 = 353,582
+
+Since the promissory note due in 2004 was repaid on January 15, 2005, the shares subscribed in 2001 are not outstanding as of December 31, 2004.
+
+Therefore, the total number of shares of common stock outstanding as of December 31, 2004 is: 193,973 (issued in 2004) + 110,000,000 (authorized) = 110,193,973
+
+Final Answer: 110,193,973","110,193,973",120000000.0,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what was the change in millions of impairment charges included in sg&a expense from 2006 to 2007,"To find the change in impairment charges included in SG&A expense from 2006 to 2007, we need to subtract the impairment charges in 2007 from the impairment charges in 2006.
+
+Impairment charges in 2006: $9.4 million
+Impairment charges in 2007: $0.2 million
+
+Change in impairment charges: $9.4 million - $0.2 million = $9.2 million
+
+So, the change in millions of impairment charges included in SG&A expense from 2006 to 2007 is $9.2 million.
+
+Final Answer: $9.2",$9.2,-9.2,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"considering the year 2018 , what is the percentage of unrecognized tax benefits that may have an earnings impact?","To find the percentage of unrecognized tax benefits that may have an earnings impact, we need to divide the amount that may potentially have an earnings impact ($12 million) by the total balance of unrecognized tax benefits at December 31, 2018 ($29 million), and then multiply by 100.
+
+Percentage = ($12 million / $29 million) * 100
+Percentage = 41.38%
+
+Final Answer: 41.38%",41.38%,0.41379,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what was the difference in the companies high compared to its low sales price for the second quarter of 2001?,"To find the difference in the company's high and low sales price for the second quarter of 2001, we need to subtract the low price from the high price.
+
+High price for the second quarter of 2001: $52.25
+Low price for the second quarter of 2001: $39.95
+
+Difference: $52.25 - $39.95 = $12.30
+
+Final Answer: $12.30",$12.30,12.3,arithmetic,True,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what was the percentage cable distribution systems capital expenditures of the capital expenditures incurred in cable communications segment capital expenditures in 2015?,"To find the percentage of cable distribution systems capital expenditures in the total capital expenditures in the cable communications segment in 2015, we need to divide the cable distribution systems capital expenditures by the total capital expenditures and multiply by 100.
+
+Cable distribution systems capital expenditures in 2015: $2424 million
+Total capital expenditures in 2015: $7034 million
+
+Percentage = (Cable distribution systems capital expenditures / Total capital expenditures) * 100
+= ($2424 / $7034) * 100
+= 0.345 * 100
+= 34.5%
+
+Final Answer: 34.5",34.5,0.34461,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"what was the average total revenue in 1999 , 2000 and 2001?","To find the average total revenue, we need to add the total revenues for the three years and divide by 3.
+
+Total revenue in 1999: $206,017
+Total revenue in 2000: $230,323
+Total revenue in 2001: $257,685
+
+Average total revenue = (206,017 + 230,323 + 257,685) / 3
+Average total revenue = 693,025 / 3
+Average total revenue = $231,008.33
+
+Final Answer: $231,008","$231,008",231341.66667,arithmetic,True,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what was the percentage change in the s&p 500 stock performance from 2014 to 2015,"To find the percentage change in the S&P 500 stock performance from 2014 to 2015, we need to calculate the difference in the values and divide it by the original value, then multiply by 100.
+
+Original value in 2014: 150.27
+Value in 2015: 161.43
+
+Difference: 161.43 - 150.27 = 11.16
+Percentage change: (11.16 / 150.27) * 100 = 7.43%
+
+Final Answer: 7.43",7.43,0.07427,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what is the net change in the amount spent for research and development in 2016 compare to 2015?,"To find the net change in the amount spent for research and development in 2016 compared to 2015, we need to subtract the amount spent in 2015 from the amount spent in 2016.
+
+Research and development expense in 2016: $78 million
+Research and development expense in 2015: $119 million
+
+Net change = Research and development expense in 2016 - Research and development expense in 2015
+Net change = $78 million - $119 million
+Net change = -$41 million
+
+Since the result is negative, it means that the amount spent for research and development decreased in 2016 compared to 2015.
+
+Final Answer: -$41 million",-$41 million,-41.0,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"in millions for 2012 and 2011 , what was the maximum tier 2 capital?","To find the maximum tier 2 capital, we need to look at the table provided in the context. The maximum tier 2 capital is the highest value of tier 2 capital between 2012 and 2011.
+
+As of December 2012, the tier 2 capital is $39 million.
+As of December 2011, the tier 2 capital is $6 million.
+
+Since $39 million is greater than $6 million, the maximum tier 2 capital is $39 million.
+
+Final Answer: $39",$39,39.0,arithmetic,True,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what portion of the long-term debt is due in the next 12 months?,"To find the portion of the long-term debt due in the next 12 months, we need to look at the ""payments due in less than 1 year"" column in the table.
+
+According to the table, the total long-term debt due in the next 12 months is $332 million.
+
+To find the percentage, we can divide the amount due in the next 12 months by the total long-term debt and multiply by 100:
+
+($332 / $10591) x 100 = 3.12%
+
+However, the question asks for the portion of the long-term debt due in the next 12 months, so we can express this as a percentage of the total long-term debt.
+
+Final Answer: 3.12%",3.12%,0.03135,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what was the percentage change in the minority interest from 2005 to 2006,"To find the percentage change in the minority interest from 2005 to 2006, we need to calculate the difference in minority interest between the two years and then divide it by the minority interest in 2005.
+
+Minority interest in 2005: $-3.5 million
+Minority interest in 2006: $-3.7 million
+
+Difference: $-3.7 million - $-3.5 million = -$0.2 million
+
+Percentage change: ($-0.2 million / $-3.5 million) * 100% ≈ -5.71%
+
+Final Answer: -5.71%",-5.71%,-1.32432,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what is the percentage decrease in total contingent acquisition payments from 2018-2019?,"To find the percentage decrease in total contingent acquisition payments from 2018-2019, we need to calculate the difference between the total payments in 2018 and 2019, and then divide that by the total payments in 2018.
+
+Total contingent acquisition payments in 2018: $79.0 million
+Total contingent acquisition payments in 2019: $53.9 million
+
+Difference: $79.0 - $53.9 = $25.1 million
+
+Percentage decrease: ($25.1 / $79.0) x 100% ≈ 31.65%
+
+Final Answer: 31.65%",31.65%,31.77215,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"in millions for 2017 and 2016 , what was the minimum balance of cash instruments?","To find the minimum balance of cash instruments, we need to compare the balances for 2017 and 2016.
+
+For 2017, the balance of cash instruments is $15,395 million.
+For 2016, the balance of cash instruments is $18,035 million.
+
+Since $15,395 million is less than $18,035 million, the minimum balance of cash instruments is $15,395 million.
+
+Final Answer: $15,395","$15,395",15395.0,arithmetic,True,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"how is the cash flow of entergy gulf states louisiana affected by the balance from money pool from 2007 to 2008 , in thousands?","To determine the effect of the balance from the money pool on the cash flow of Entergy Gulf States Louisiana from 2007 to 2008, we need to calculate the change in the balance.
+
+The balance from the money pool as of December 31 for each year is as follows:
+
+| 2008 | 2007 | 2006 | 2005 |
+| --- | --- | --- | --- |
+| $ 11,589 | $ 55,509 | $ 75,048 | $ 64,011 |
+
+The change in the balance from 2007 to 2008 is:
+
+$11,589 (2008) - $55,509 (2007) = -$43,920
+
+Since the balance decreased, it means that Entergy Gulf States Louisiana paid out more than it received from the money pool, which would have a negative impact on its cash flow.
+
+Final Answer: -$43,920","-$43,920",43920.0,arithmetic,True,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what was total acres expiring in millions for other africa?,"To find the total acres expiring in millions for other Africa, we need to convert the net undeveloped acres expiring in 2014, 2015, and 2016 to millions.
+
+For 2014: 189,000 acres
+For 2015: 2,605,000 acres
+For 2016: 189,000 acres
+
+Total acres expiring in other Africa = 189,000 + 2,605,000 + 189,000 = 2,983,000 acres
+
+Converting to millions: 2,983,000 acres / 1,000,000 = 2.983 million acres
+
+Final Answer: 2.983",2.983,2983.0,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what is the percentage change in the weighted average common shares outstanding for basic computations from 2010 to 2011?,"To find the percentage change in the weighted average common shares outstanding for basic computations from 2010 to 2011, we need to calculate the difference between the two values and divide it by the original value, then multiply by 100.
+
+Weighted average common shares outstanding for basic computations in 2010: 364.2 million
+Weighted average common shares outstanding for basic computations in 2011: 335.9 million
+
+Difference: 364.2 - 335.9 = 28.3 million
+Percentage change: (28.3 / 364.2) * 100 = -7.76%
+
+Final Answer: -7.76%",-7.76%,-0.0777,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what was the change in total expense net of tax for share based compensation from 2014 to 2015 in millions?,"To find the change in total expense net of tax for share-based compensation from 2014 to 2015, we need to subtract the total expense net of tax for 2014 from the total expense net of tax for 2015.
+
+Total expense net of tax for 2014 = $33.9 million
+Total expense net of tax for 2015 = $31.9 million
+
+Change in total expense net of tax = Total expense net of tax for 2015 - Total expense net of tax for 2014
+= $31.9 million - $33.9 million
+= -$2.0 million
+
+However, the question asks for the change, and the change is a decrease of $2.0 million, which is a negative number. To express the change as a positive number, we can take the absolute value of the change.
+
+Change in total expense net of tax = $2.0 million
+
+Final Answer: $2.0",$2.0,-2.0,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"if the total fin 48 gross liability for unrecognized tax benefits at november 28 , 2008 were recognized in the future , is the amount of unrecognized tax benefits that would decrease the effective tax rate greater than the amount that would decrease goodwill?","To determine if the amount of unrecognized tax benefits that would decrease the effective tax rate is greater than the amount that would decrease goodwill, we need to compare the two amounts mentioned in the context.
+
+The amount of unrecognized tax benefits that would decrease the effective tax rate is $57.7 million, and the amount that would decrease goodwill is $68.9 million.
+
+Since $68.9 million is greater than $57.7 million, the answer is:
+
+Final Answer: no",no,no,text,,True,1.0,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what were total distillates sales in millions for the three year period ? 365 346 345,"To find the total distillates sales in millions for the three-year period, we need to multiply the distillates sales in thousands of barrels per day by 1,000,000 (since 1 barrel = 0.001 million barrels).
+
+For 2003: 365,000 barrels/day * 1,000,000 = 365,000,000 barrels
+For 2002: 346,000 barrels/day * 1,000,000 = 346,000,000 barrels
+For 2001: 345,000 barrels/day * 1,000,000 = 345,000,000 barrels
+
+Total distillates sales in millions for the three-year period: 365,000,000 + 346,000,000 + 345,000,000 = 1,056,000,000
+
+Final Answer: 1,056","1,056",1056.0,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,did abiomed outperform the nasdaq medical equipment index?,"To determine if Abiomed outperformed the NASDAQ Medical Equipment index, we need to compare the cumulative total return of Abiomed with the cumulative total return of the NASDAQ Medical Equipment index.
+
+The cumulative total return of Abiomed is: 100 (initial investment) * 96.19 (2008) * 35.87 (2009) * 75.55 (2010) * 106.37 (2011) * 162.45 (2012) = 1,143.19
+
+The cumulative total return of the NASDAQ Medical Equipment index is: 100 (initial investment) * 82.91 (2008) * 41.56 (2009) * 77.93 (2010) * 94.54 (2011) * 74.40 (2012) = 844.19
+
+Since 1,143.19 (Abiomed) is greater than 844.19 (NASDAQ Medical Equipment index), Abiomed outperformed the NASDAQ Medical Equipment index.
+
+Final Answer: yes",yes,yes,text,,True,1.0,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what is the roi of an investment in dj us containers & packaging from 2007 to 2012?,"To calculate the ROI (Return on Investment) of an investment in DJ US Containers & Packaging from 2007 to 2012, we need to calculate the total return and then subtract the initial investment.
+
+The total return for DJ US Containers & Packaging at the end of 2012 is $107.76.
+
+To calculate the ROI, we can use the following formula:
+
+ROI = (Total Return - Initial Investment) / Initial Investment
+
+ROI = ($107.76 - $100) / $100
+ROI = 7.76%
+
+However, the ROI is not the correct answer as the question asks for the ROI of an investment in DJ US Containers & Packaging from 2007 to 2012, which is a 5-year period. To calculate the ROI for the 5-year period, we need to calculate the compound annual growth rate (CAGR).
+
+CAGR = (Total Return / Initial Investment)^(1/Number of Years) - 1
+CAGR = ($107.76 / $100)^(1/5) - 1
+CAGR = 0.076 or 7.6%
+
+However, the ROI is not the correct answer as the question asks for the ROI of an investment in DJ US Containers & Packaging from ","However, the ROI is not the correct answer as the question asks for the ROI of an investment in DJ US Containers & Packaging from",0.0776,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"what is the difference between the additions for tax positions of prior years and the current year , in millions?","To find the difference, we need to subtract the additions for tax positions of prior years from the additions based on tax positions related to the current year.
+
+Additions for tax positions of prior years: $24 million
+Additions based on tax positions related to the current year: $4 million
+
+Difference: $24 million - $4 million = $20 million
+
+Final Answer: $20",$20,20.0,arithmetic,True,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"based on the total average price paid per share , what was the total cost of the share repurchases during the 4th quarter of 2004?","To find the total cost of the share repurchases during the 4th quarter of 2004, we need to multiply the total number of shares purchased by the average price paid per share.
+
+Total number of shares purchased = 45686
+Average price paid per share = $37.73
+
+Total cost = Total number of shares purchased * Average price paid per share
+= 45686 * $37.73
+= $1,722,111.18
+
+Final Answer: $1,722,111.18","$1,722,111.18",1723732.78,arithmetic,True,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"what was the growth rate of the s&p 500 index from december 31 , 2004 to 2007","To find the growth rate of the S&P 500 index from December 31, 2004 to 2007, we need to calculate the percentage change in the index value over this period.
+
+The S&P 500 index value on December 31, 2004 was 100.00, and on December 31, 2007, it was 128.16.
+
+Growth rate = ((New Value - Old Value) / Old Value) * 100
+Growth rate = ((128.16 - 100.00) / 100.00) * 100
+Growth rate = 28.16%
+
+Final Answer: 28.16",28.16,1.2816,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"what percentage of contractual obligations for future payments under existing debt and lease commitments and purchase obligations at december 31 , 2006 due in 2007 is attributable to total debt repayments?","To find the percentage of contractual obligations for future payments under existing debt and lease commitments and purchase obligations at December 31, 2006 due in 2007 that is attributable to total debt repayments, we need to calculate the total debt repayments due in 2007 and divide it by the total contractual obligations due in 2007.
+
+Total debt repayments due in 2007 = $692 million (from the table)
+
+Total contractual obligations due in 2007 = $3165 million (from the table)
+
+Percentage of total debt repayments due in 2007 = (Total debt repayments due in 2007 / Total contractual obligations due in 2007) * 100
+= ($692 / $3165) * 100
+= 21.9%
+
+Final Answer: 21.9",21.9,0.21864,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,by how much did changes in the company 2019s gross liability increase from 2011 to 2012?,"To find the increase in the company's gross liability from 2011 to 2012, we need to subtract the balance at December 31, 2011 from the balance at December 31, 2012.
+
+Balance at December 31, 2011: $158,578
+Balance at December 31, 2012: $180,993
+
+Increase in gross liability: $180,993 - $158,578 = $22,415
+
+However, the question asks for the increase in changes in current period tax positions, which is $40,620 in 2012 and $46,961 in 2011. To find the increase in changes in current period tax positions from 2011 to 2012, we need to subtract the increase in 2011 from the increase in 2012.
+
+Increase in 2012: $40,620
+Increase in 2011: $46,961
+
+Decrease in increase: $46,961 - $40,620 = $6,341
+
+However, the question asks for the increase in the company's gross liability, not the decrease in the increase in current period tax positions. To find the increase in the company's gross liability, we need to add the increase in","However, the question asks for the increase in the company's gross liability, not the decrease in the increase in current period tax positions. To find the increase in the company's gross liability, we need to add the increase in",0.52977,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what is the percentage increase in the fair value of option granted from 2013 to 2014?,"To find the percentage increase in the fair value of option granted from 2013 to 2014, we need to calculate the difference in the fair value per option granted and then divide it by the fair value per option granted in 2013, and multiply by 100.
+
+Fair value per option granted in 2013: $39.03
+Fair value per option granted in 2014: $44.11
+
+Difference: $44.11 - $39.03 = $5.08
+Percentage increase: ($5.08 / $39.03) * 100 = 13.03%
+
+Final Answer: 13.03",13.03,5.08,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,as of december 312007 what was the percent of the schedule of the company 2019s future minimum payments to the total future minimum sponsorship and other marketing payments in 2008,"To find the percentage, we need to divide the amount for 2008 by the total future minimum sponsorship and other marketing payments and multiply by 100.
+
+Amount for 2008: $14684
+Total future minimum sponsorship and other marketing payments: $53584
+
+Percentage = (14684 / 53584) * 100
+Percentage = 27.4%
+
+Final Answer: 27.4",27.4,0.27404,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what amount did the compensation committee put into the maximum performance pool between jan 1 2006 and dec 31 2007?,"To find the amount put into the maximum performance pool between January 1, 2006, and December 31, 2007, we need to look at the 2005 outperformance plan. 
+
+According to the text, the performance period for the 2005 outperformance plan began on December 1, 2005, and the maximum performance pool of $49,250,000 was earned as of June 8, 2006. 
+
+Since the performance period began on December 1, 2005, and the maximum performance pool was earned as of June 8, 2006, we can calculate the amount put into the maximum performance pool between January 1, 2006, and December 31, 2007, as follows:
+
+Maximum performance pool earned as of June 8, 2006: $49,250,000
+Since the performance period began on December 1, 2005, and the maximum performance pool was earned as of June 8, 2006, we can assume that the performance pool was earned over a period of approximately 6 months (from December 1, 2005, to June 8, 2006).
+
+However, we are interested in the amount put into the maximum","However, we are interested in the amount put into the maximum",72075000.0,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what were average operating profit for mfc in millions between 2014 and 2016?,"To find the average operating profit for MFC in millions between 2014 and 2016, we need to add the operating profits for 2014 and 2016 and divide by 2.
+
+Operating profit for 2014: $1344 million
+Operating profit for 2016: $1018 million
+
+Average operating profit = ($1344 + $1018) / 2
+= $2362 / 2
+= $1181 million
+
+Final Answer: $1181",$1181,1214.66667,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what is the minimum capital requirement as defined by the net capital rule in millions,"To find the minimum capital requirement, we need to look at the text where it mentions the minimum requirement. It states that JPMorgan Securities had tentative net capital in excess of the minimum and the notification requirements. However, it does not explicitly state the minimum requirement. 
+
+However, it does mention that JPMorgan Clearing Corp.'s net capital, as defined by the net capital rule, of $4.7 billion exceeded the minimum requirement by $3.3 billion. This implies that the minimum requirement is $4.7 billion - $3.3 billion = $1.4 billion.
+
+However, this is not the minimum capital requirement for JPMorgan Chase, but rather for JPMorgan Clearing Corp. 
+
+The text does mention that JPMorgan Chase is required to notify the SEC if its tentative net capital is less than $5.0 billion. This implies that the minimum capital requirement for JPMorgan Chase is $5.0 billion.
+
+Final Answer: $5.0 billion",$5.0 billion,1.4,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"considering the average exercise price of options , what is the increase in the total value of stock options observed during 2016 and 2017 , in millions of dollars?","To find the increase in the total value of stock options, we need to calculate the total value of stock options in 2017 and 2016, and then find the difference.
+
+In 2016, the number of stock options was 13 million, and the average exercise price was $26.93. The total value of stock options in 2016 is:
+
+13,000,000 * $26.93 = $351.79 million
+
+In 2017, the number of stock options was 11 million, and the average exercise price was $33.32. The total value of stock options in 2017 is:
+
+11,000,000 * $33.32 = $366.52 million
+
+The increase in the total value of stock options is:
+
+$366.52 million - $351.79 million = $14.73 million
+
+However, the question asks for the increase in the total value of stock options, but it also mentions the number of potential shares of common stock related to the stock options that would have been included in diluted average shares outstanding if Arconic generated sufficient net income. We need to calculate the difference in the number of potential shares of common stock related to the stock options between 2017 and 2016","However, the question asks for the increase in the total value of stock options, but it also mentions the number of potential shares of common stock related to the stock options that would have been included in diluted average shares outstanding if Arconic generated sufficient net income. We need to calculate the difference in the number of potential shares of common stock related to the stock options between 2017 and 2016",16.43,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,as of december 2013 what was the value of the equity compensation plans approved by security holders to be issued upon exercise of outstanding options warrants and rights,"To find the value of the equity compensation plans approved by security holders to be issued upon exercise of outstanding options warrants and rights, we need to multiply the number of securities to be issued (151,945) by the weighted average exercise price ($24.61).
+
+Value = Number of securities * Weighted average exercise price
+Value = 151,945 * $24.61
+Value = $3,737,111.45
+
+Final Answer: $3,737,111","$3,737,111",3739366.45,arithmetic,True,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what was the difference in the companies high compared to its low sales price for the fourth quarter of 2001?,"To find the difference in the company's high and low sales price for the fourth quarter of 2001, we need to subtract the low price from the high price.
+
+High price: $17.80
+Low price: $11.60
+
+Difference: $17.80 - $11.60 = $6.20
+
+Final Answer: $6.20",$6.20,6.2,arithmetic,True,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"in the table , what percentage of total aus net inflows for 2017 were long- term aus liquidity products?","To find the percentage of total AUS net inflows for 2017 that were long-term AUS liquidity products, we need to calculate the net inflows for long-term AUS and liquidity products separately and then find the percentage of liquidity products out of the total net inflows.
+
+Total AUS net inflows for 2017 were $23 billion (inflows) + $5 billion (outflows) = $18 billion.
+
+Long-term AUS net inflows for 2017 were $37 billion (net inflows in fixed income and alternative investment assets).
+
+Liquidity products net inflows for 2017 were $3 billion (inflows) - $13 billion (outflows) = -$10 billion. However, since we are looking for the percentage of long-term AUS liquidity products, we need to consider the inflows in liquidity products, which were $3 billion.
+
+Now, let's calculate the percentage of long-term AUS liquidity products out of the total net inflows:
+
+Long-term AUS liquidity products = $3 billion (inflows in liquidity products) + $20 billion (inflows in connection with the Verus acquisition) = $23 billion
+
+Total AUS net inflows for 2017 = $18 billion
+
+Percentage",Percentage,0.86957,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what percent did minimum pension liability increase between 2004 and 2006?,"To find the percentage increase in minimum pension liability between 2004 and 2006, we need to calculate the difference in minimum pension liability between the two years and then divide it by the minimum pension liability in 2004.
+
+Minimum pension liability in 2004: -$26 million
+Minimum pension liability in 2006: -$186 million
+
+Difference: -$186 million - (-$26 million) = -$160 million
+
+Percentage increase: (-$160 million / -$26 million) x 100% ≈ 615.38%
+
+Final Answer: 615.38%",615.38%,6.15385,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,what percentage of long-term debt is current debt?,"To find the percentage of long-term debt that is current debt, we need to calculate the percentage of long-term debt that is due within 1 year.
+
+Total long-term debt: $6652 million
+Payments due by period less than 1 year: $510 million
+
+Percentage of long-term debt that is current debt = (Payments due by period less than 1 year / Total long-term debt) x 100
+= ($510 million / $6652 million) x 100
+= 7.67%
+
+Final Answer: 7.67%",7.67%,0.07667,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,"what is the total fair value of non-vested shares as of september 26 , 2009?","To find the total fair value of non-vested shares as of September 26, 2009, we need to multiply the number of non-vested shares by the weighted-average grant-date fair value.
+
+Number of non-vested shares as of September 26, 2009: 2770
+Weighted-average grant-date fair value: $21.96
+
+Total fair value of non-vested shares = Number of non-vested shares * Weighted-average grant-date fair value
+= 2770 * $21.96
+= $60,631,200
+
+Final Answer: $60,631,200","$60,631,200",60829.2,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,as of december 312018 what was the percent of restricted cash and marketable securities dedicated to the support our insurance programs,"To find the percentage of restricted cash and marketable securities dedicated to the support of our insurance programs, we need to divide the amount dedicated to insurance programs by the total amount of restricted cash and marketable securities and multiply by 100.
+
+Amount dedicated to insurance programs: $78.6 million
+Total amount of restricted cash and marketable securities: $108.1 million
+
+Percentage = (Amount dedicated to insurance programs / Total amount of restricted cash and marketable securities) * 100
+= ($78.6 / $108.1) * 100
+= 72.7%
+
+Final Answer: 72.7",72.7,0.7271,arithmetic,False,,,
+finqa,test,2,True,meta-llama/Llama-3.1-8B-Instruct,in 2006 what was the percent of the recognized a pre-tax gain to the proceeds of the sale of its global branded pharmaceuticals businesses,"To find the percent of the recognized pre-tax gain to the proceeds of the sale of its global branded pharmaceuticals businesses in 2006, we need to divide the recognized pre-tax gain by the proceeds and multiply by 100.
+
+Recognized pre-tax gain = $1.074 billion
+Proceeds of the sale = $1.209 billion
+
+Percent = (Recognized pre-tax gain / Proceeds of the sale) * 100
+= ($1.074 billion / $1.209 billion) * 100
+= 88.8%
+
+Final Answer: 88.8%",88.8%,0.88834,arithmetic,False,,,

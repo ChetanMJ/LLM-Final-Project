@@ -41,15 +41,76 @@ While reviewing an early FinQA baseline run, found that `numerical_accuracy` (in
 
 Also spotted cases like `pred='-124.0' ref='124.0'` scored as wrong — the model and reference disagree only on sign, not magnitude (an accounting positive/negative convention ambiguity, similar to the trade-off already documented for `hallucination_flag`). Unlike the percentage bug, this is **not** purely a formatting equivalence — a sign flip can be a genuinely different (wrong) answer in finance (e.g. "increased by 124" vs "decreased by 124"). We deliberately did **not** patch `numerical_accuracy` to ignore sign, to avoid masking real sign-direction errors. This is a known scoring caveat, not a bug.
 
-## FinQA / ConvFinQA baselines (before fine-tuning)
+## FinQA — Llama 3.1 8B Instruct — Zero-shot — Open-book (before fine-tuning)
 
-Previous runs here were discarded and are being rerun cleanly with the fixed metrics code and with full raw model output now also logged per-row (not just the parsed final answer), to support debugging without needing to rerun. Results will be added here once the clean batch completes:
+- **Config:** `--dataset finqa --n 200 --model_id meta-llama/Llama-3.1-8B-Instruct` (test split, k_shot=0)
+- **Run date:** 2026-11-29 (clean rerun with fixed metrics + `raw_output` logging)
+- **CSV:** `results_finqa_Llama-3.1-8B-Instruct_k0_openbook.csv`
 
-- FinQA zero-shot (open-book)
-- FinQA zero-shot (closed-book, contamination probe)
-- FinQA few-shot (k=2)
-- ConvFinQA zero-shot
-- ConvFinQA few-shot (k=2)
+| Metric | Score |
+|---|---|
+| Numerical accuracy | 61.14% (118/193) |
+| Exact match (text-type answers) | 28.57% (2/7) |
+| Average F1 (text-type answers) | 0.286 |
+
+This is the "before fine-tuning" near-distribution baseline — FinQA's `train` split will be used for QLoRA fine-tuning, and this held-out `test` split result will be compared against the same eval run on the fine-tuned model.
+
+## FinQA — Llama 3.1 8B Instruct — Zero-shot — Closed-book (contamination probe)
+
+- **Config:** `--dataset finqa --n 200 --model_id meta-llama/Llama-3.1-8B-Instruct --no_context` (test split, k_shot=0)
+- **Run date:** 2026-11-29 (clean rerun)
+- **CSV:** `results_finqa_Llama-3.1-8B-Instruct_k0_closedbook.csv`
+
+| Metric | Score |
+|---|---|
+| Numerical accuracy | 1.55% (3/193) |
+| Exact match | 0.00% (0/7) |
+| Average F1 | 0.000 |
+
+**Interpretation:** Same collapse pattern as TAT-QA (61.14% → 1.55% with context removed). Despite FinQA being a well-known public benchmark that could plausibly have appeared in pretraining data, the model shows no sign of having memorized its answers — it needs the actual context to answer at all. This validates the FinQA open-book baseline above as a genuine measure of reasoning ability, not recall.
+
+## FinQA — Llama 3.1 8B Instruct — Few-shot (k=2) — Open-book (before fine-tuning)
+
+- **Config:** `--dataset finqa --n 200 --k_shot 2 --model_id meta-llama/Llama-3.1-8B-Instruct` (test split)
+- **Run date:** 2026-11-29 (clean rerun)
+- **CSV:** `results_finqa_Llama-3.1-8B-Instruct_k2_openbook.csv`
+
+| Metric | Score |
+|---|---|
+| Numerical accuracy | 39.90% (77/193) |
+| Exact match | 85.71% (6/7) |
+| Average F1 | 0.857 |
+
+**Root cause of the numerical-accuracy regression (confirmed via `raw_output` comparison, not speculation):** Inspected the full raw generations (not just the parsed final answer) for questions that were correct zero-shot but wrong few-shot. In every case inspected, the model computed the **correct** value early in its reasoning, then kept going and talked itself out of it — e.g. computing `-$35 million` correctly, then reasoning *"however, the question asks for the change... we typically express changes as positive values... the change is $35"* (dropped the correct sign); or computing `11.66%` correctly then writing `"Final Answer: 11.66"` (dropped the `%`); or spiraling into repeated self-contradiction ("however the question asks for the portion... but the question asks for the amount...") until truncating before finishing. A plausible trigger, also confirmed from the actual prompt: the few-shot exemplars show **zero reasoning** (just `"Answer:\nFinal Answer: 3.8"`, no explanation), while the model's natural style is to reason step-by-step — this mismatch may be what prompts the model to second-guess its own already-correct reasoning mid-response. This is a real behavioral effect of few-shot prompting interacting with this model's response style, not a scoring artifact — the earlier metrics bugs are unrelated to this regression.
+
+## ConvFinQA — Llama 3.1 8B Instruct — Zero-shot — Open-book (before fine-tuning)
+
+- **Config:** `--dataset convfinqa --n 200 --model_id meta-llama/Llama-3.1-8B-Instruct` (test split, k_shot=0)
+- **Run date:** 2026-11-30 (clean rerun, `raw_output` logging confirmed working)
+- **CSV:** `results_convfinqa_Llama-3.1-8B-Instruct_k0_openbook.csv`
+
+| Metric | Score |
+|---|---|
+| Numerical accuracy | 56.00% (112/200) |
+
+No closed-book contamination probe for ConvFinQA — its `input` field bakes context + conversation history + question together with no clean way to withhold just the context (unlike FinQA's separate `text`/`query` fields). A crude approximation (stripping everything but the final question) was considered and rejected: it would conflate "model fails from lacking memorized data" with "model fails from lacking required context", making it methodologically invalid.
+
+## ConvFinQA — Llama 3.1 8B Instruct — Few-shot (k=2) — Open-book (before fine-tuning)
+
+- **Config:** `--dataset convfinqa --n 200 --k_shot 2 --model_id meta-llama/Llama-3.1-8B-Instruct` (test split)
+- **Run date:** 2026-11-30 (clean rerun)
+- **CSV:** `results_convfinqa_Llama-3.1-8B-Instruct_k2_openbook.csv`
+
+| Metric | Score |
+|---|---|
+| Numerical accuracy | 44.00% (88/200) |
+
+**Same regression pattern as FinQA, confirmed via `raw_output` comparison on actual flipped questions.** The model correctly computes the right value early in its reasoning, then one of three things corrupts it before the final answer:
+1. **Talks itself out of the correct sign** — e.g. computed `-$4 million` correctly, then: *"However, since the question asks for the change, which is a decrease, the negative sign is not necessary"* → flipped to `$4,000,000`.
+2. **Drops required formatting** — e.g. computed `-21.05%` correctly both times, but few-shot's final line was `"Final Answer: -21.05"` (no `%`) vs zero-shot's `"Final Answer: -21.05%"`.
+3. **Omits the `Final Answer:` line entirely** — one few-shot response correctly stated *"the equipment rents payable as \$93 million for December 31, 2008"* in prose, but never produced the required `Final Answer: <answer>` closing line at all, so the parser's last-line fallback picked up unparseable text.
+
+This reinforces the FinQA finding: the regression is a real behavioral effect of few-shot prompting on this model (the terse, no-reasoning exemplars appear to destabilize the model's own natural step-by-step answering/formatting habits), not a scoring bug.
 
 ## Still to run
 

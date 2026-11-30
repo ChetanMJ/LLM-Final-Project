@@ -1,0 +1,407 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Using device=cuda, dtype=torch.bfloat16
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 4105.82it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+Writing structured results to: results_convfinqa_Llama-3.1-8B-Instruct_k2_openbook.csv
+pred='$60.94' ref='60.94' numeric_correct=True
+
+pred='$25.14' ref='25.14' numeric_correct=True
+
+pred='$35.80' ref='35.8' numeric_correct=True
+
+pred='35.8' ref='25.14' numeric_correct=False
+
+pred='The final answer is 142.5.' ref='1.42403' numeric_correct=False
+
+pred='$4,000,000' ref='-4.0' numeric_correct=False
+
+pred='-21.05' ref='-0.21053' numeric_correct=False
+
+pred='The percentage change is 37.5%, not -0.21053.' ref='3.0' numeric_correct=False
+
+pred='37.5' ref='0.375' numeric_correct=False
+
+pred='10.8' ref='0.10826' numeric_correct=False
+
+pred='10.826' ref='10.82621' numeric_correct=False
+
+pred='To find the equipment rents payable in 2008, we can look at the table provided in the text. The table shows the equipment rents payable as $93 million for December 31, 2008.' ref='93.0' numeric_correct=False
+
+pred='103.0' ref='103.0' numeric_correct=False
+
+pred='$10.0' ref='-10.0' numeric_correct=False
+
+pred='So, the correct answer is the opposite of what we previously calculated, which is 10.0.' ref='103.0' numeric_correct=False
+
+pred='-9.71' ref='-0.09709' numeric_correct=False
+
+pred='0.25' ref='4.0' numeric_correct=False
+
+pred='37800000.0' ref='37.8' numeric_correct=False
+
+pred='37.8' ref='2.7' numeric_correct=False
+
+pred='4.0' ref='14.0' numeric_correct=False
+
+pred='257' ref='257.0' numeric_correct=False
+
+pred='The final answer is 12.57.' ref='0.12574' numeric_correct=False
+
+pred='6823.0' ref='6823.0' numeric_correct=False
+
+pred='6161.0' ref='6161.0' numeric_correct=False
+
+pred='662.0' ref='662.0' numeric_correct=False
+
+pred='The value for 2012 is already given as $6161.' ref='6161.0' numeric_correct=True
+
+pred='10.76' ref='0.10745' numeric_correct=False
+
+pred='60' ref='0.24691' numeric_correct=False
+
+pred='0.24691 * 100 = 24.691' ref='24.69136' numeric_correct=False
+
+pred='The total revenue of the risk and insurance brokerage services segment in 2009 is $6305.' ref='6305.0' numeric_correct=True
+
+pred='The total revenue of the risk and insurance brokerage services segment in 2008 was $6197.' ref='6197.0' numeric_correct=True
+
+pred='$108' ref='108.0' numeric_correct=True
+
+pred='The final answer is 1.74.' ref='0.01743' numeric_correct=False
+
+pred='-19.51' ref='18.77' numeric_correct=False
+
+pred='The change in price is $149.39 - $110.28 = $39.11. However, the question asks for the change from 2015 to 2016, so we need to look at the values for 1/3/2015 and 1/2/2016. The value for 1/3/2015 is $110.28 and the' ref='1000.0' numeric_correct=False
+
+pred='The change in price of the S&P 500 from 2015 to 2016 is 149.39 - 135.18 = 14.21. However, the question asks for the change from 2015 to 2016, and the table shows the price at the end of 2015 as 135.18 and at the end of 2016 as 149.39. The price at the end of 2015 is actually 135.18, and the price at the end of 2014 is 112.60. The change in price of the S&P 500 from 2014 to 2015 is 135.18 - 112.60 = 22.58. The change in price of the S&P 500 from 2015 to 2016 is 149.39 - 135.18 = 14.21. However, the question asks for the change from 2015 to 2016, and the table shows the price at the end of' ref='18770.0' numeric_correct=False
+
+pred='1.058' ref='1.07513' numeric_correct=False
+
+pred='1.07513 - 1 = 0.07513.' ref='0.07513' numeric_correct=False
+
+pred='93000' ref='93000.0' numeric_correct=False
+
+pred='To find the number of gas customers in 2007,' ref='86000.0' numeric_correct=False
+
+pred='7000' ref='7000.0' numeric_correct=False
+
+pred='So, the change in the number of gas customers represents an 8.14% increase over the year.' ref='0.0814' numeric_correct=False
+
+pred='$11,503' ref='11503.0' numeric_correct=True
+
+pred='$10815' ref='10815.0' numeric_correct=True
+
+pred='688.0' ref='688.0' numeric_correct=False
+
+pred='So, the decline in the net earnings in millions is 932 million.' ref='932.0' numeric_correct=False
+
+pred='13.4' ref='0.134' numeric_correct=False
+
+pred='The final answer is 7864.' ref='6955.22388' numeric_correct=False
+
+pred='2015 net' ref='6.95522' numeric_correct=False
+
+pred='10.2' ref='10.2' numeric_correct=False
+
+pred='724.4' ref='724.4' numeric_correct=False
+
+pred='So, the growth rate in total shipment volume from 2010 to 2011 is 1.4%.' ref='0.01408' numeric_correct=False
+
+pred='To find the total accumulated other comprehensive losses in 2015, we need to look at the table provided in Note 17. The total accumulated other comprehensive losses for 2015 is shown in row 5 of the table, which is $-9402.' ref='9402.0' numeric_correct=False
+
+pred='-6826.0' ref='6826.0' numeric_correct=False
+
+pred='2576' ref='2576.0' numeric_correct=False
+
+pred='37.7' ref='0.37738' numeric_correct=False
+
+pred='2636.0' ref='2636.0' numeric_correct=False
+
+pred='62.83' ref='0.62912' numeric_correct=False
+
+pred='$2.2 billion' ref='2200.0' numeric_correct=False
+
+pred='325.0' ref='325.0' numeric_correct=False
+
+pred='$1.875 billion' ref='2525.0' numeric_correct=False
+
+pred='Variance = ($4.0 - $1.8)^2 + ($1' ref='4.4' numeric_correct=False
+
+pred='However, the question asks for the variance in the first section, but the answer is given in the second section. The question asks for the variance in the first section, but the answer is given in the second section. The answer in the second section is $1.8, which is the same as the answer in the first section.' ref='3.3' numeric_correct=False
+
+pred='$5.' ref='7.7' numeric_correct=False
+
+pred='The final answer is $4.0.' ref='3.85' numeric_correct=False
+
+pred='($7.7 + $5.' ref='2.5' numeric_correct=False
+
+pred='The final answer is $3.7' ref='1.25' numeric_correct=False
+
+pred='750.0' ref='750.0' numeric_correct=False
+
+pred='700.0' ref='700.0' numeric_correct=False
+
+pred='$1450' ref='1450.0' numeric_correct=True
+
+pred='4938.0' ref='4950.0' numeric_correct=False
+
+pred='2450.0' ref='0.29293' numeric_correct=False
+
+pred='$965635' ref='965635.0' numeric_correct=True
+
+pred='75896.0' ref='75896.0' numeric_correct=False
+
+pred='Total sum = $503215 + $462420 + $75896 = $619631.' ref='1041531.0' numeric_correct=False
+
+pred='1041951 / 1000 = 1041.951' ref='1041.531' numeric_correct=False
+
+pred='503,000,000' ref='503.0' numeric_correct=False
+
+pred='814.0' ref='814.0' numeric_correct=False
+
+pred='-384,000,000' ref='-311.0' numeric_correct=False
+
+pred='So, the change in net favorable prior period development over the years is 311 million.' ref='814.0' numeric_correct=False
+
+pred='-38.2' ref='-0.38206' numeric_correct=False
+
+pred='$50.8' ref='50.8' numeric_correct=True
+
+pred='The final answer is 5.5%.' ref='0.05504' numeric_correct=False
+
+pred='2012' ref='2012.0' numeric_correct=False
+
+pred='2008.0' ref='2008.0' numeric_correct=False
+
+pred='5' ref='4.0' numeric_correct=False
+
+pred='$104,000,000' ref='26.0' numeric_correct=False
+
+pred='104.0' ref='104.0' numeric_correct=False
+
+pred='For the 3.50% notes due' ref='1.07513' numeric_correct=False
+
+pred='The final answer is 7.51.' ref='0.07513' numeric_correct=False
+
+pred='So, the fair value of all notes due in 2015 and 2017 is $753 + $785 = $1538.' ref='1538.0' numeric_correct=False
+
+pred='2672.0' ref='2672.0' numeric_correct=False
+
+pred='$385,373' ref='385373.0' numeric_correct=True
+
+pred='385.373' ref='385.373' numeric_correct=False
+
+pred='149000.0' ref='149.0' numeric_correct=False
+
+pred='$149 ÷ 385.373 = 0.387' ref='0.38664' numeric_correct=False
+
+pred='$39.6' ref='37.4' numeric_correct=False
+
+pred='The final answer is $39.6 billion.' ref='39.6' numeric_correct=False
+
+pred='So, the 2008 amount represented a decrease of approximately 5.56% from the 2007 amount.' ref='0.94444' numeric_correct=False
+
+pred='Tier 2 capital in 2008 was $37.4 billion (not 39.6, as the question about tier 2 capital in 2007 was answered as 39.6, but the table actually shows 39.6 as total capital, and 39.6 - 82 = 39.4, and 39.4 - 82 = -42.6, but 82 - 39.6 = 42.4, and 42.4 - 4.4 = 38, and 38 + 1.4 = 39.4, and 39.4 - 1.4 = 38, and 38 + 1.4 = 39.4, and 39.4 - 1.4 = 38, and 38 + 1.4 = 39.4, and 39.4 - 1.4 = 38, and 38 + 1.4 = 39.4, and 39.4 -' ref='108.4' numeric_correct=False
+
+pred='$121.6' ref='121.6' numeric_correct=True
+
+pred='The final answer is -13.2.' ref='-13.2' numeric_correct=False
+
+pred='Average RD&E spending = ($1.3 billion + $1.2' ref='0.1' numeric_correct=False
+
+pred='This change is $100 million / $1.3 billion = 0.0769 or approximately 7.69% of the RD&E spendings in 2013.' ref='0.08333' numeric_correct=False
+
+pred='To find the percentage of net sales that the RD&E spendings were in 2013, we can divide the RD&E spendings by the net sales: ($1.3 billion / net sales in 2013) = 18% (' ref='0.18' numeric_correct=False
+
+pred='The final answer is $7.2222.' ref='7.22222' numeric_correct=True
+
+pred='$1542.0' ref='1542.0' numeric_correct=True
+
+pred='1666.0' ref='1666.0' numeric_correct=False
+
+pred='-124.0' ref='-124.0' numeric_correct=False
+
+pred='-0.0744' ref='-0.07443' numeric_correct=False
+
+pred='$125,750,000' ref='503.0' numeric_correct=False
+
+pred='974.0' ref='974.0' numeric_correct=False
+
+pred='1477.0' ref='1477.0' numeric_correct=False
+
+pred='738.5' ref='738.5' numeric_correct=False
+
+pred='$11.9' ref='1.2' numeric_correct=False
+
+pred='$9.0' ref='5.7' numeric_correct=False
+
+pred='$6.9' ref='6.9' numeric_correct=True
+
+pred='15.6' ref='12.8' numeric_correct=False
+
+pred='6.57' ref='4.26667' numeric_correct=False
+
+pred='-34446' ref='-34446.0' numeric_correct=False
+
+pred='-3.37' ref='-0.03378' numeric_correct=False
+
+pred='$93.5' ref='93.5' numeric_correct=True
+
+pred='The final answer is 0.935.' ref='0.935' numeric_correct=False
+
+pred='$196152' ref='196152.0' numeric_correct=True
+
+pred='$172,945' ref='172945.0' numeric_correct=True
+
+pred='23007' ref='23207.0' numeric_correct=False
+
+pred='The final answer is 13.4%.' ref='0.13419' numeric_correct=False
+
+pred='$76.7' ref='76.7' numeric_correct=True
+
+pred='To find the total of estimated future contingent acquisition obligations payable in cash in 2013, we need to look at the table provided. The total contingent acquisition payments in 2013 is $75.9 million.' ref='75.6' numeric_correct=False
+
+pred='-1.1' ref='1.1' numeric_correct=False
+
+pred='0.0145' ref='0.01434' numeric_correct=False
+
+pred='-1.45' ref='1.43416' numeric_correct=False
+
+pred='Total cost of shares purchased = $9,718,830 + $' ref='0.88' numeric_correct=False
+
+pred='The final answer is $81.15.' ref='81.15' numeric_correct=True
+
+pred='The final answer is $64.48.' ref='64.48' numeric_correct=True
+
+pred='$16.67' ref='16.67' numeric_correct=True
+
+pred='However, the' ref='0.25853' numeric_correct=False
+
+pred='-21.08' ref='-21.08' numeric_correct=False
+
+pred='21.08 / 100 = 0.2108' ref='-0.2108' numeric_correct=False
+
+pred='-1.0' ref='-1.0' numeric_correct=False
+
+pred='-1.0' ref='29.5' numeric_correct=False
+
+pred='-3.4' ref='-0.0339' numeric_correct=False
+
+pred='35' ref='0.64961' numeric_correct=False
+
+pred='However, the question asks for the percentage of sq ft of the office in Alpharetta, Georgia' ref='2.37383' numeric_correct=False
+
+pred='-633' ref='-633.0' numeric_correct=False
+
+pred='-1.19' ref='-0.01187' numeric_correct=False
+
+pred='So, the percentage of impairment charges to net revenue in 2013 is 0.456%.' ref='0.00455' numeric_correct=False
+
+pred='$11,503' ref='11503.0' numeric_correct=True
+
+pred='10815.0' ref='10815.0' numeric_correct=False
+
+pred='688.0' ref='688.0' numeric_correct=False
+
+pred='688.0' ref='10815.0' numeric_correct=False
+
+pred='So, the change in operating income represents 6.4% of the 2016 operating income.' ref='0.06362' numeric_correct=False
+
+pred='The final answer is $3228.' ref='3228.0' numeric_correct=True
+
+pred='The final answer is -3363.' ref='-3363.0' numeric_correct=False
+
+pred='-1835.0' ref='-135.0' numeric_correct=False
+
+pred='To find the minimum annual rental payment in 2011, we need to look at the table provided. The table shows the aggregate future minimum annual rental payments for the next five years and thereafter under non-cancellable operating leases. The minimum annual rental payment for 2011 is $3200.' ref='3200.0' numeric_correct=True
+
+pred='3160.0' ref='3160.0' numeric_correct=False
+
+pred='40.0' ref='40.0' numeric_correct=False
+
+pred='So, the percent change from 2010 to 2011 is 1.27%.' ref='0.01266' numeric_correct=False
+
+pred='180' ref='180.0' numeric_correct=False
+
+pred='So, the answer is $45 + $44 = $89.' ref='224.0' numeric_correct=False
+
+pred='224 divided by 5 is 44.8.' ref='44.8' numeric_correct=False
+
+pred='137.81' ref='137.81' numeric_correct=False
+
+pred='37.81' ref='37.81' numeric_correct=False
+
+pred='The final answer is 37.81.' ref='0.3781' numeric_correct=False
+
+pred='$598.9' ref='598.9' numeric_correct=True
+
+pred='The final answer is 3.55%.' ref='0.03558' numeric_correct=False
+
+pred='56.73' ref='56.73' numeric_correct=False
+
+pred='53.14' ref='53.14' numeric_correct=False
+
+pred='$3.59' ref='3.59' numeric_correct=True
+
+pred='So, the growth rate during this time was 6.76%.' ref='0.06756' numeric_correct=False
+
+pred='The total number of shares purchased during November 2007 is 8310. To convert this to millions of dollars, we need to divide by 1,000,000' ref='20743588.7' numeric_correct=False
+
+pred='The' ref='20.74359' numeric_correct=False
+
+pred='3655945' ref='0.47645' numeric_correct=False
+
+pred='88' ref='0.88' numeric_correct=False
+
+pred='-$1889' ref='-1889.0' numeric_correct=False
+
+pred='-1.29' ref='-0.01289' numeric_correct=False
+
+pred='2.25' ref='2.25' numeric_correct=False
+
+pred='$3.4 million' ref='3.4' numeric_correct=False
+
+pred='So, the percentage change in the aggregate fair values of outstanding fuel hedges between 2014 and 2015 is approximately 9.88%.' ref='0.09884' numeric_correct=False
+
+pred='To find the total in raw materials and supplies in 2018, we need to look at the table provided in Note 6. The total in raw materials and supplies in 2018 is $506.5.' ref='506.5' numeric_correct=True
+
+pred='$488.8' ref='488.8' numeric_correct=True
+
+pred='17.7' ref='17.7' numeric_correct=False
+
+pred='So, the change in raw materials and supplies over the year was 17.7.' ref='488.8' numeric_correct=False
+
+pred='3.62' ref='0.03621' numeric_correct=False
+
+pred='$6635' ref='6635.0' numeric_correct=True
+
+pred='5520.0' ref='5520.0' numeric_correct=False
+
+pred='$1115.0' ref='1115.0' numeric_correct=True
+
+pred='20.2' ref='0.20199' numeric_correct=False
+
+pred='-$26' ref='-26.0' numeric_correct=False
+
+pred='-35.96' ref='-0.35616' numeric_correct=False
+
+pred='-15.64' ref='-15.64' numeric_correct=False
+
+pred='However, the question asks for the percent change, but the answer to the previous question was the net change, which was -15.64. The percent change is the opposite of the net change, so the percent change is actually 15.64 / 126.23 * 100 = -12.41% is incorrect, the correct answer is -15.64 / 126.23 * 100 = -12.41% is incorrect, the correct answer is -15.64 / 126.23 * 100 = -12.41% is incorrect, the correct answer is -15.64 / 126.23' ref='-0.1239' numeric_correct=False
+
+pred='$2.0' ref='6.0' numeric_correct=False
+
+pred='$4.0' ref='2.0' numeric_correct=False
+
+pred='$4.0' ref='4.0' numeric_correct=True
+
+pred='300' ref='0.33333' numeric_correct=False
+
+pred='14.5' ref='6.88702' numeric_correct=False
+
+pred='The final answer is 9.423.' ref='9.41928' numeric_correct=False
+
+pred='-124.0' ref='124.0' numeric_correct=False
+
+=== ConvFinQA results over 200 questions (k_shot=2) ===
+Numerical accuracy: 88/200 = 44.00%

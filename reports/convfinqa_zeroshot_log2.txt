@@ -1,0 +1,407 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Using device=cuda, dtype=torch.bfloat16
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 4295.96it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+Writing structured results to: results_convfinqa_Llama-3.1-8B-Instruct_k0_openbook.csv
+pred='$60.94' ref='60.94' numeric_correct=True
+
+pred='$25.14' ref='25.14' numeric_correct=True
+
+pred='$35.80' ref='35.8' numeric_correct=True
+
+pred='35.8' ref='25.14' numeric_correct=False
+
+pred='So, the change represents a 142.5% increase from the 2005 weighted average exercise price.' ref='1.42403' numeric_correct=False
+
+pred='-$4 million' ref='-4.0' numeric_correct=False
+
+pred='-21.05%' ref='-0.21053' numeric_correct=False
+
+pred='The percentage change is -3.70%.' ref='3.0' numeric_correct=False
+
+pred='Percentage change: (-$53 million /' ref='0.375' numeric_correct=False
+
+pred='10.8%' ref='0.10826' numeric_correct=False
+
+pred='10.826' ref='10.82621' numeric_correct=False
+
+pred='$93' ref='93.0' numeric_correct=True
+
+pred='$103' ref='103.0' numeric_correct=True
+
+pred='$10' ref='-10.0' numeric_correct=False
+
+pred='However, the question asks for the value for 2007 again, which is $103.' ref='103.0' numeric_correct=True
+
+pred='-9.71%' ref='-0.09709' numeric_correct=False
+
+pred='0.25' ref='4.0' numeric_correct=False
+
+pred='0.25' ref='37.8' numeric_correct=False
+
+pred='$37.8 million' ref='2.7' numeric_correct=False
+
+pred='7.14' ref='14.0' numeric_correct=False
+
+pred='257' ref='257.0' numeric_correct=False
+
+pred='The final answer is 12.58.' ref='0.12574' numeric_correct=False
+
+pred='$6823' ref='6823.0' numeric_correct=True
+
+pred='$6161' ref='6161.0' numeric_correct=True
+
+pred='$662' ref='662.0' numeric_correct=True
+
+pred='$662' ref='6161.0' numeric_correct=False
+
+pred='10.76' ref='0.10745' numeric_correct=False
+
+pred='0.247' ref='0.24691' numeric_correct=False
+
+pred='24.691' ref='24.69136' numeric_correct=False
+
+pred='$6305' ref='6305.0' numeric_correct=True
+
+pred='$6197' ref='6197.0' numeric_correct=True
+
+pred='$108' ref='108.0' numeric_correct=True
+
+pred='1.74' ref='0.01743' numeric_correct=False
+
+pred='$19.51' ref='18.77' numeric_correct=False
+
+pred='To find 100000 divided by' ref='1000.0' numeric_correct=False
+
+pred='The product of the change and the quotient is $19.51 * 1000.0 = $19510.0.' ref='18770.0' numeric_correct=False
+
+pred='Ratio = Total fair value / Total carrying value = $5,309 / $4,950 = 1.07' ref='1.07513' numeric_correct=False
+
+pred='1.07513 - 1 = 0.07513' ref='0.07513' numeric_correct=False
+
+pred='However, the question asks for the total number of gas customers in 2008, not the increase in gas customers. The text does not provide the' ref='93000.0' numeric_correct=False
+
+pred='The final answer is 84,400.' ref='86000.0' numeric_correct=False
+
+pred='The final answer is 7000.' ref='7000.0' numeric_correct=False
+
+pred='8.14' ref='0.0814' numeric_correct=False
+
+pred='$11,503' ref='11503.0' numeric_correct=True
+
+pred='$10,815' ref='10815.0' numeric_correct=True
+
+pred='$688' ref='688.0' numeric_correct=True
+
+pred='$5,068' ref='932.0' numeric_correct=False
+
+pred='Since the 2015 net earnings are not provided, we cannot calculate the percentage of the 2015 net earnings decline.' ref='0.134' numeric_correct=False
+
+pred='Now that we have the 2016 net earnings, we can find the 2015 net' ref='6955.22388' numeric_correct=False
+
+pred='So, the 2015 net earnings were approximately $6.96 billion.' ref='6.95522' numeric_correct=False
+
+pred='10.2' ref='10.2' numeric_correct=False
+
+pred='The final answer is 724.4.' ref='724.4' numeric_correct=False
+
+pred='The final answer is 1.4%.' ref='0.01408' numeric_correct=False
+
+pred='-$9402' ref='9402.0' numeric_correct=True
+
+pred='$-6826' ref='6826.0' numeric_correct=False
+
+pred='$1576' ref='2576.0' numeric_correct=False
+
+pred='37.8' ref='0.37738' numeric_correct=False
+
+pred='$2636' ref='2636.0' numeric_correct=True
+
+pred='0.6293' ref='0.62912' numeric_correct=False
+
+pred='$2.2 billion' ref='2200.0' numeric_correct=False
+
+pred='$325' ref='325.0' numeric_correct=True
+
+pred='$1,875' ref='2525.0' numeric_correct=False
+
+pred='However, the table actually shows the Value-at-R' ref='4.4' numeric_correct=False
+
+pred='However, the question asks for the variance of the foreign exchange products in the first section, which is actually the variance of the 2008 annual average values. The variance is calculated as the square of the standard deviation. The standard deviation is the square root of the variance. The variance of the 2008 annual average values is (1.8 - 1.8)^2 = 0. However, this is the variance of the mean, not the variance of the values. The variance of the values is the average of the squared differences from the mean. The mean is 1.8, and the squared differences are (1.8-1.' ref='3.3' numeric_correct=False
+
+pred='For the second section, the average variance is (2.4 + 0.6) / 2 = 1.5. However, this is the maximum and minimum variance, not the average variance for the year. The average variance for the year is (1.1 + 2.4 + 0.6) / 3 = 1.33. However, the question asks for the variance of the interest-rate products in the second section' ref='7.7' numeric_correct=False
+
+pred='4.0' ref='3.85' numeric_correct=False
+
+pred='$2.8' ref='2.5' numeric_correct=False
+
+pred='For the interest' ref='1.25' numeric_correct=False
+
+pred='$750,000,000' ref='750.0' numeric_correct=False
+
+pred='$700' ref='700.0' numeric_correct=True
+
+pred='$1450.0' ref='1450.0' numeric_correct=True
+
+pred='$4938' ref='4950.0' numeric_correct=True
+
+pred='$2450' ref='0.29293' numeric_correct=False
+
+pred='$965,635' ref='965635.0' numeric_correct=True
+
+pred='$75896' ref='75896.0' numeric_correct=True
+
+pred='$1,041,531' ref='1041531.0' numeric_correct=True
+
+pred='2334.16' ref='1041.531' numeric_correct=False
+
+pred='$503 million' ref='503.0' numeric_correct=False
+
+pred='The value is 6.8.' ref='814.0' numeric_correct=False
+
+pred='-$311.0' ref='-311.0' numeric_correct=False
+
+pred='-311.0' ref='814.0' numeric_correct=False
+
+pred='-38.2%' ref='-0.38206' numeric_correct=False
+
+pred='$50.8 million' ref='50.8' numeric_correct=False
+
+pred='5.5%' ref='0.05504' numeric_correct=False
+
+pred='2012' ref='2012.0' numeric_correct=False
+
+pred='The final answer is 2008.' ref='2008.0' numeric_correct=False
+
+pred='The final answer is 5.' ref='4.0' numeric_correct=False
+
+pred='$104,000,000' ref='26.0' numeric_correct=False
+
+pred='$130.0' ref='104.0' numeric_correct=False
+
+pred='1.078' ref='1.07513' numeric_correct=False
+
+pred='So, the fair value is 7.51% higher than the carrying value.' ref='0.07513' numeric_correct=False
+
+pred='$1538' ref='1538.0' numeric_correct=True
+
+pred='To find the total fair value including the value of notes due in 2019, we add the fair value of the notes due in 2019 to the total fair value of the notes due in 2015 and 2017: $1538 + $' ref='2672.0' numeric_correct=False
+
+pred='$385,373' ref='385373.0' numeric_correct=True
+
+pred='$385.373' ref='385.373' numeric_correct=True
+
+pred='<answer>. Since the question about the lease obligation at Entergy Louisiana is not the last question, I will answer the last question first.' ref='149.0' numeric_correct=False
+
+pred='149.0 / 385.373 ≈ 0.387' ref='0.38664' numeric_correct=False
+
+pred='$37.4 billion' ref='37.4' numeric_correct=False
+
+pred='$39.6' ref='39.6' numeric_correct=True
+
+pred='The final answer is -2.2.' ref='0.94444' numeric_correct=False
+
+pred='$108.4' ref='108.4' numeric_correct=True
+
+pred='$37.4' ref='121.6' numeric_correct=False
+
+pred='-13.2' ref='-13.2' numeric_correct=False
+
+pred='Since the question asks for the' ref='0.1' numeric_correct=False
+
+pred='7.69%' ref='0.08333' numeric_correct=False
+
+pred='However, the question asks for the change as a percentage of the spendings in 2013, which is 0.1 / 1.3 = 0.07692.' ref='0.18' numeric_correct=False
+
+pred='$7.222 billion' ref='7.22222' numeric_correct=False
+
+pred='$1542' ref='1542.0' numeric_correct=True
+
+pred='$1666' ref='1666.0' numeric_correct=True
+
+pred='-124' ref='-124.0' numeric_correct=False
+
+pred='-0.0744' ref='-0.07443' numeric_correct=False
+
+pred='$125,750,000' ref='503.0' numeric_correct=False
+
+pred='$974,000,000' ref='974.0' numeric_correct=False
+
+pred='$1,477,000,000' ref='1477.0' numeric_correct=False
+
+pred='$738.5' ref='738.5' numeric_correct=True
+
+pred='$29.6' ref='1.2' numeric_correct=False
+
+pred='$9.0' ref='5.7' numeric_correct=False
+
+pred='$6.9' ref='6.9' numeric_correct=True
+
+pred='15.6' ref='12.8' numeric_correct=False
+
+pred='Since we are considering the years 2007, 2003, and 2008, we will use the liability at December 31, 2008, for the 2008 value, the liability at December 31, 2007, for the 2007 value, and the liability at December 31, 2007, for the 2003 value is not correct, we will use the liability at December 31, 2008, for the 2003 value is not correct, we will use the liability at December 31, 2007, for the 2003 value is not correct, we will use the liability at December 31, 2008, for the 2003 value is not correct, we will use the liability at December 31, 2007, for the 2003 value is not correct, we will use the liability at December 31, 2008' ref='4.26667' numeric_correct=False
+
+pred='-$34,446' ref='-34446.0' numeric_correct=False
+
+pred='-3.38%' ref='-0.03378' numeric_correct=False
+
+pred='$93.5' ref='93.5' numeric_correct=True
+
+pred='0.935' ref='0.935' numeric_correct=False
+
+pred='$196,152' ref='196152.0' numeric_correct=True
+
+pred='$172,945' ref='172945.0' numeric_correct=True
+
+pred='$23,107' ref='23207.0' numeric_correct=True
+
+pred='13.4' ref='0.13419' numeric_correct=False
+
+pred='$66.4' ref='76.7' numeric_correct=False
+
+pred='$75.9' ref='75.6' numeric_correct=True
+
+pred='-$0.8' ref='1.1' numeric_correct=False
+
+pred='$0.6' ref='0.01434' numeric_correct=False
+
+pred='1.445' ref='1.43416' numeric_correct=False
+
+pred='= $880,' ref='0.88' numeric_correct=False
+
+pred='$0.88, $81.15' ref='81.15' numeric_correct=False
+
+pred='$64.48' ref='64.48' numeric_correct=True
+
+pred='The increase is $16.67 per share.' ref='16.67' numeric_correct=True
+
+pred='$0.88' ref='0.25853' numeric_correct=False
+
+pred='-$21.08' ref='-21.08' numeric_correct=False
+
+pred='-0.2108' ref='-0.2108' numeric_correct=False
+
+pred='-$1 billion' ref='-1.0' numeric_correct=False
+
+pred='-$1.0' ref='29.5' numeric_correct=False
+
+pred='-3.4%' ref='-0.0339' numeric_correct=False
+
+pred='64.96%' ref='0.64961' numeric_correct=False
+
+pred='The percentage of sq ft not leased is (254,000 - 165,000) / 254,000 = 89,000 / 254,000 = 0.35. However, the question asks for the percentage of sq ft not leased, which is the same as 1 - (165,000 / 254,000) = 1 - 0.65 = 0.35. However, the question asks for the percentage of sq ft not leased, which is the same as 1 - (165,000 / 254,000) = 1 - 0.65 = 0.35. However, the question asks for the percentage of sq ft not leased, which is the same as 1 - (165,000 / 254,000) =' ref='2.37383' numeric_correct=False
+
+pred='$633' ref='-633.0' numeric_correct=False
+
+pred='-1.19%' ref='-0.01187' numeric_correct=False
+
+pred='0.456%' ref='0.00455' numeric_correct=False
+
+pred='$11,503' ref='11503.0' numeric_correct=True
+
+pred='$10,815' ref='10815.0' numeric_correct=True
+
+pred='$688.0' ref='688.0' numeric_correct=True
+
+pred='$10,815.0' ref='10815.0' numeric_correct=True
+
+pred='6.4%' ref='0.06362' numeric_correct=False
+
+pred='$3228' ref='3228.0' numeric_correct=True
+
+pred='Cash used for share repurchases in 2010' ref='-3363.0' numeric_correct=False
+
+pred='Next,' ref='-135.0' numeric_correct=False
+
+pred='$3200' ref='3200.0' numeric_correct=True
+
+pred='$3160' ref='3160.0' numeric_correct=True
+
+pred='40' ref='40.0' numeric_correct=False
+
+pred='The percent change is (40 / 3160) * 100 = 1.26565%.' ref='0.01266' numeric_correct=False
+
+pred='$180' ref='180.0' numeric_correct=True
+
+pred='$224' ref='224.0' numeric_correct=True
+
+pred='44.8' ref='44.8' numeric_correct=False
+
+pred='137.81' ref='137.81' numeric_correct=False
+
+pred='$37.81' ref='37.81' numeric_correct=True
+
+pred='37.81' ref='0.3781' numeric_correct=False
+
+pred='$598.9' ref='598.9' numeric_correct=True
+
+pred='3.56%' ref='0.03558' numeric_correct=False
+
+pred='$56.73' ref='56.73' numeric_correct=True
+
+pred='$53.14' ref='53.14' numeric_correct=True
+
+pred='$3.59' ref='3.59' numeric_correct=True
+
+pred='So, the growth rate during this time was 6.76%.' ref='0.06756' numeric_correct=False
+
+pred='$0.37' ref='20743588.7' numeric_correct=False
+
+pred='The table does not provide the exact number of shares repurchased under this agreement, but it mentions that 675,000 shares were under this agreement. We also know that the total number of shares repurchased during the quarter ended December 31, 2007 was 1' ref='20.74359' numeric_correct=False
+
+pred='3655945' ref='0.47645' numeric_correct=False
+
+pred='≈ 0.4777 * 100 /' ref='0.88' numeric_correct=False
+
+pred='-$1,889' ref='-1889.0' numeric_correct=False
+
+pred='-1.29%' ref='-0.01289' numeric_correct=False
+
+pred='2.25' ref='2.25' numeric_correct=False
+
+pred='$3.4 million' ref='3.4' numeric_correct=False
+
+pred='9.88%' ref='0.09884' numeric_correct=False
+
+pred='$506.5' ref='506.5' numeric_correct=True
+
+pred='$488.8' ref='488.8' numeric_correct=True
+
+pred='$17.7' ref='17.7' numeric_correct=True
+
+pred='488.8' ref='488.8' numeric_correct=False
+
+pred='3.62%' ref='0.03621' numeric_correct=False
+
+pred='$6635' ref='6635.0' numeric_correct=True
+
+pred='$5520' ref='5520.0' numeric_correct=True
+
+pred='$1115' ref='1115.0' numeric_correct=True
+
+pred='20.18%' ref='0.20199' numeric_correct=False
+
+pred='-$26' ref='-26.0' numeric_correct=False
+
+pred='The final answer is -35.48%.' ref='-0.35616' numeric_correct=False
+
+pred='-15.64' ref='-15.64' numeric_correct=False
+
+pred='-12.39' ref='-0.1239' numeric_correct=False
+
+pred='$2' ref='6.0' numeric_correct=False
+
+pred='$8' ref='2.0' numeric_correct=False
+
+pred='$4' ref='4.0' numeric_correct=True
+
+pred='300' ref='0.33333' numeric_correct=False
+
+pred='0.145' ref='6.88702' numeric_correct=False
+
+pred='The final answer is 10.62.' ref='9.41928' numeric_correct=False
+
+pred='-$124 million' ref='124.0' numeric_correct=False
+
+=== ConvFinQA results over 200 questions (k_shot=0) ===
+Numerical accuracy: 112/200 = 56.00%
