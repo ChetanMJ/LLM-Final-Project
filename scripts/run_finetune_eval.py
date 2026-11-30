@@ -60,11 +60,12 @@ def run_finqa_eval(client: HFChatModelClient, n: int, include_context: bool = Tr
             prompt = format_finqa_fewshot_prompt(exemplars, prompt_input)
         else:
             prompt = format_finqa_prompt(prompt_input)
-        prediction = parse_final_answer(client.generate(prompt))
+        raw_output = client.generate(prompt)
+        prediction = parse_final_answer(raw_output)
 
         reference_number = extract_number(row["answer"])
         logger_kwargs = dict(dataset="finqa", split="test", k_shot=k_shot, include_context=include_context,
-                              model_id=client.model_id, question=row["text"], prediction=prediction)
+                              model_id=client.model_id, question=row["text"], raw_output=raw_output, prediction=prediction)
         if reference_number is not None:
             pred_scaled = parse_scaled_number(prediction)
             correct = pred_scaled is not None and numerical_accuracy(str(pred_scaled), reference_number)

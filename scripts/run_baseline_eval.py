@@ -39,7 +39,7 @@ class ResultLogger:
 
     FIELDS = [
         "dataset", "split", "k_shot", "include_context", "model_id",
-        "question", "prediction", "reference", "answer_type",
+        "question", "raw_output", "prediction", "reference", "answer_type",
         "numeric_correct", "exact_match", "f1", "hallucinated",
     ]
 
