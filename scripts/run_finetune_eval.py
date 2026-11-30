@@ -11,7 +11,7 @@ import argparse
 import torch
 from datasets import load_dataset
 
-from src.eval.metrics import exact_match, extract_number, f1_score, numerical_accuracy
+from src.eval.metrics import aggregate_scores, exact_match, extract_number, f1_score, numerical_accuracy
 from src.models.hf_chat_client import HFChatModelClient
 from src.prompting.templates import (
     format_convfinqa_fewshot_prompt,
@@ -51,10 +51,7 @@ def build_convfinqa_exemplars(k: int, split: str = "train") -> list[dict]:
 def run_finqa_eval(client: HFChatModelClient, n: int, include_context: bool = True, k_shot: int = 0, logger: ResultLogger | None = None) -> None:
     dataset = load_dataset(FINQA_ID, split="test")
     exemplars = build_finqa_exemplars(k_shot)
-
-    numeric_total = numeric_correct = 0
-    text_total = em_correct = 0
-    f1_sum = 0.0
+    scored_rows = []
 
     for i in range(n):
         row = dataset[i]
@@ -71,36 +68,31 @@ def run_finqa_eval(client: HFChatModelClient, n: int, include_context: bool = Tr
         if reference_number is not None:
             pred_scaled = parse_scaled_number(prediction)
             correct = pred_scaled is not None and numerical_accuracy(str(pred_scaled), reference_number)
-            numeric_total += 1
-            numeric_correct += int(correct)
+            scored_rows.append({"prediction": prediction, "reference": row["answer"], "answer_type": "arithmetic"})
             if logger:
                 logger.log(**logger_kwargs, reference=row["answer"], answer_type="arithmetic", numeric_correct=correct)
             print(f"Q: {row['text']}\n  pred={prediction!r} ref={row['answer']!r} numeric_correct={correct}\n")
         else:
             em = exact_match(prediction, row["answer"])
             f1 = f1_score(prediction, row["answer"])
-            text_total += 1
-            em_correct += int(em)
-            f1_sum += f1
+            scored_rows.append({"prediction": prediction, "reference": row["answer"], "answer_type": "text"})
             if logger:
                 logger.log(**logger_kwargs, reference=row["answer"], answer_type="text", exact_match=em, f1=f1)
             print(f"Q: {row['text']}\n  pred={prediction!r} ref={row['answer']!r} em={em} f1={f1:.2f}\n")
 
+    scores = aggregate_scores(scored_rows)
     print(f"=== FinQA results over {n} questions (k_shot={k_shot}, include_context={include_context}) ===")
-    if numeric_total:
-        print(f"Numerical accuracy: {numeric_correct}/{numeric_total} = {numeric_correct/numeric_total:.2%}")
-    if text_total:
-        print(f"Exact match: {em_correct}/{text_total} = {em_correct/text_total:.2%}")
-        print(f"Average F1: {f1_sum/text_total:.3f}")
+    if scores["numeric_total"]:
+        print(f"Numerical accuracy: {scores['numeric_correct']}/{scores['numeric_total']} = {scores['numeric_accuracy']:.2%}")
+    if scores["text_total"]:
+        print(f"Exact match: {scores['em_correct']}/{scores['text_total']} = {scores['exact_match']:.2%}")
+        print(f"Average F1: {scores['avg_f1']:.3f}")
 
 
 def run_convfinqa_eval(client: HFChatModelClient, n: int, k_shot: int = 0, logger: ResultLogger | None = None) -> None:
     dataset = load_dataset(CONVFINQA_ID, split="test")
     exemplars = build_convfinqa_exemplars(k_shot)
-
-    numeric_total = numeric_correct = 0
-    text_total = em_correct = 0
-    f1_sum = 0.0
+    scored_rows = []
 
     for i in range(n):
         row = dataset[i]
@@ -116,27 +108,25 @@ def run_convfinqa_eval(client: HFChatModelClient, n: int, k_shot: int = 0, logge
         if reference_number is not None:
             pred_scaled = parse_scaled_number(prediction)
             correct = pred_scaled is not None and numerical_accuracy(str(pred_scaled), reference_number)
-            numeric_total += 1
-            numeric_correct += int(correct)
+            scored_rows.append({"prediction": prediction, "reference": row["output"], "answer_type": "arithmetic"})
             if logger:
                 logger.log(**logger_kwargs, reference=row["output"], answer_type="arithmetic", numeric_correct=correct)
             print(f"pred={prediction!r} ref={row['output']!r} numeric_correct={correct}\n")
         else:
             em = exact_match(prediction, row["output"])
             f1 = f1_score(prediction, row["output"])
-            text_total += 1
-            em_correct += int(em)
-            f1_sum += f1
+            scored_rows.append({"prediction": prediction, "reference": row["output"], "answer_type": "text"})
             if logger:
                 logger.log(**logger_kwargs, reference=row["output"], answer_type="text", exact_match=em, f1=f1)
             print(f"pred={prediction!r} ref={row['output']!r} em={em} f1={f1:.2f}\n")
 
+    scores = aggregate_scores(scored_rows)
     print(f"=== ConvFinQA results over {n} questions (k_shot={k_shot}) ===")
-    if numeric_total:
-        print(f"Numerical accuracy: {numeric_correct}/{numeric_total} = {numeric_correct/numeric_total:.2%}")
-    if text_total:
-        print(f"Exact match: {em_correct}/{text_total} = {em_correct/text_total:.2%}")
-        print(f"Average F1: {f1_sum/text_total:.3f}")
+    if scores["numeric_total"]:
+        print(f"Numerical accuracy: {scores['numeric_correct']}/{scores['numeric_total']} = {scores['numeric_accuracy']:.2%}")
+    if scores["text_total"]:
+        print(f"Exact match: {scores['em_correct']}/{scores['text_total']} = {scores['exact_match']:.2%}")
+        print(f"Average F1: {scores['avg_f1']:.3f}")
 
 
 def main() -> None:

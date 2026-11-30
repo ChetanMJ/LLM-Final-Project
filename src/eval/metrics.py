@@ -165,6 +165,56 @@ def hallucination_flag(prediction: str, context: str) -> bool:
     return False
 
 
+def aggregate_scores(rows: list[dict]) -> dict:
+    """THE canonical way to turn a batch of per-question results into summary
+    metrics. Used both live (immediately after an eval run finishes) and
+    later (recomputed from a saved results CSV, e.g. after a metrics bug fix)
+    -- there is intentionally only one implementation of this logic, so the
+    numbers can never drift between "live" and "recomputed later".
+
+    Each row is a dict with at least: "prediction", "reference", "answer_type"
+    ("arithmetic" -> scored with numerical_accuracy; anything else non-empty
+    -> scored with exact_match/f1_score). Rows with a missing/unparseable
+    reference number for "arithmetic" are skipped (not counted either way).
+
+    Returns a dict: {"numeric_total", "numeric_correct", "numeric_accuracy",
+    "text_total", "em_correct", "exact_match", "avg_f1"}. A key's "*_total"
+    is 0 if no rows of that type were present (its average keys are omitted).
+    """
+    numeric_total = numeric_correct = 0
+    text_total = em_correct = 0
+    f1_sum = 0.0
+
+    for row in rows:
+        reference = row.get("reference", "")
+        prediction = row.get("prediction", "")
+        answer_type = row.get("answer_type", "")
+
+        if answer_type == "arithmetic":
+            reference_number = extract_number(reference)
+            if reference_number is None:
+                continue
+            numeric_total += 1
+            numeric_correct += int(numerical_accuracy(prediction, reference_number))
+        elif answer_type:
+            text_total += 1
+            em_correct += int(exact_match(prediction, reference))
+            f1_sum += f1_score(prediction, reference)
+
+    result = {
+        "numeric_total": numeric_total,
+        "numeric_correct": numeric_correct,
+        "text_total": text_total,
+        "em_correct": em_correct,
+    }
+    if numeric_total:
+        result["numeric_accuracy"] = numeric_correct / numeric_total
+    if text_total:
+        result["exact_match"] = em_correct / text_total
+        result["avg_f1"] = f1_sum / text_total
+    return result
+
+
 if __name__ == "__main__":
     # Try these and reason about WHY each metric gives the result it does --
     # that's more valuable here than memorizing expected outputs.
