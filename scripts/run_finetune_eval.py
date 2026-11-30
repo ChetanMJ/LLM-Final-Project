@@ -26,10 +26,11 @@ FINQA_ID = "ChanceFocus/flare-finqa"
 CONVFINQA_ID = "FinGPT/fingpt-convfinqa"
 
 
-def default_csv_path(dataset: str, model_id: str, k_shot: int, include_context: bool = True) -> str:
+def default_csv_path(dataset: str, model_id: str, k_shot: int, include_context: bool = True, finetuned: bool = False) -> str:
     model_slug = model_id.split("/")[-1]
     context_tag = "openbook" if include_context else "closedbook"
-    return f"results_{dataset}_{model_slug}_k{k_shot}_{context_tag}.csv"
+    suffix = "_finetuned" if finetuned else ""
+    return f"results_{dataset}_{model_slug}_k{k_shot}_{context_tag}{suffix}.csv"
 
 
 def build_finqa_exemplars(k: int, split: str = "train") -> list[dict]:
@@ -136,6 +137,7 @@ def main() -> None:
     parser.add_argument("--dataset", choices=["finqa", "convfinqa"], required=True)
     parser.add_argument("--n", type=int, default=50)
     parser.add_argument("--model_id", default=DEFAULT_MODEL_ID)
+    parser.add_argument("--adapter_path", default=None, help="Path to a trained LoRA adapter, to evaluate the fine-tuned model instead of the base model")
     parser.add_argument("--k_shot", type=int, default=0)
     parser.add_argument("--no_context", action="store_true", help="Closed-book contamination probe (FinQA only)")
     parser.add_argument("--output_csv", default=None)
@@ -147,9 +149,9 @@ def main() -> None:
         device, dtype = "cpu", torch.float32
     print(f"Using device={device}, dtype={dtype}")
 
-    client = HFChatModelClient(model_id=args.model_id, device=device, torch_dtype=dtype)
+    client = HFChatModelClient(model_id=args.model_id, device=device, torch_dtype=dtype, adapter_path=args.adapter_path)
     include_context = not args.no_context
-    csv_path = args.output_csv or default_csv_path(args.dataset, args.model_id, args.k_shot, include_context)
+    csv_path = args.output_csv or default_csv_path(args.dataset, args.model_id, args.k_shot, include_context, finetuned=args.adapter_path is not None)
     print(f"Writing structured results to: {csv_path}")
     logger = ResultLogger(csv_path)
 

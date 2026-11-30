@@ -11,10 +11,22 @@ from .base import ModelClient
 
 
 class HFChatModelClient(ModelClient):
-    def __init__(self, model_id: str, device: str = "cpu", torch_dtype: torch.dtype = torch.float32):
+    def __init__(self, model_id: str, device: str = "cpu", torch_dtype: torch.dtype = torch.float32,
+                 adapter_path: str | None = None):
         self.model_id = model_id
+        self.adapter_path = adapter_path
         self.tokenizer = AutoTokenizer.from_pretrained(model_id)
         self.model = AutoModelForCausalLM.from_pretrained(model_id, torch_dtype=torch_dtype)
+        if adapter_path is not None:
+            # Apply a QLoRA adapter on top of the base model for evaluating
+            # the fine-tuned model. The base model is loaded here in plain
+            # torch_dtype (not 4-bit) -- standard practice for inference:
+            # the adapter was TRAINED against a 4-bit quantized base, but is
+            # applied here against the full-precision base, which is fine
+            # since the LoRA math (W + scaling * B @ A) is additive and not
+            # quantization-specific.
+            from peft import PeftModel
+            self.model = PeftModel.from_pretrained(self.model, adapter_path)
         self.model.to(device)
         self.device = device
 
