@@ -101,11 +101,12 @@ def run_convfinqa_eval(client: HFChatModelClient, n: int, k_shot: int = 0, logge
             prompt = format_convfinqa_fewshot_prompt(exemplars, row["instruction"], row["input"])
         else:
             prompt = format_convfinqa_prompt(row["instruction"], row["input"])
-        prediction = parse_final_answer(client.generate(prompt))
+        raw_output = client.generate(prompt)
+        prediction = parse_final_answer(raw_output)
 
         reference_number = extract_number(row["output"])
         logger_kwargs = dict(dataset="convfinqa", split="test", k_shot=k_shot, include_context=True,
-                              model_id=client.model_id, question=row["input"][-200:], prediction=prediction)
+                              model_id=client.model_id, question=row["input"][-200:], raw_output=raw_output, prediction=prediction)
         if reference_number is not None:
             pred_scaled = parse_scaled_number(prediction)
             correct = pred_scaled is not None and numerical_accuracy(str(pred_scaled), reference_number)
