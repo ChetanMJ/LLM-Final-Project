@@ -112,8 +112,49 @@ No closed-book contamination probe for ConvFinQA — its `input` field bakes con
 
 This reinforces the FinQA finding: the regression is a real behavioral effect of few-shot prompting on this model (the terse, no-reasoning exemplars appear to destabilize the model's own natural step-by-step answering/formatting habits), not a scoring bug.
 
+## QLoRA Fine-tuning Run
+
+- **Config:** Full combined train split (FinQA 6251 + ConvFinQA 11104 = 17,355 rows), 2 epochs, `per_device_train_batch_size=8`, `gradient_accumulation_steps=2` (effective batch size 16), `learning_rate=2e-4`, 4-bit NF4 quantization (`build_quantization_config()`), LoRA `r=16, alpha=32` on `q/k/v/o_proj` (`build_lora_config()`)
+- **Run date:** 2026-11-30
+- **Runtime:** 45,030s (~12.5h) on AWS g5.2xlarge, 1x A10G — 2170 total optimizer steps
+- **Final train_loss:** 0.6311 (average over the run); loss trended from ~1.9 early on down to ~0.3-0.4 by the end — smooth, healthy monotonic decline, no divergence (see `reports/qlora_training_loss.png`)
+- **Adapter saved to:** `outputs/qlora-llama3.1-8b-finqa/` (only ~27MB — just the LoRA `lora_A`/`lora_B` matrices, not a full model copy)
+
+## FinQA — Llama 3.1 8B Instruct + QLoRA adapter — Zero-shot — Open-book (before vs. after fine-tuning)
+
+- **Config:** `--dataset finqa --n 200 --model_id meta-llama/Llama-3.1-8B-Instruct --adapter_path outputs/qlora-llama3.1-8b-finqa`
+- **Run date:** 2026-11-30
+- **CSV:** `results_finqa_Llama-3.1-8B-Instruct_k0_openbook_finetuned.csv`
+
+| Metric | Before (base) | After (fine-tuned) |
+|---|---|---|
+| Numerical accuracy | 61.14% (118/193) | 42.49% (82/193) |
+| Exact match (text-type) | 28.57% (2/7) | 71.43% (5/7) |
+| Average F1 (text-type) | 0.286 | 0.714 |
+
+## FinQA — Llama 3.1 8B Instruct + QLoRA adapter — Few-shot (k=2) — Open-book (before vs. after fine-tuning)
+
+- **Config:** `--dataset finqa --n 200 --k_shot 2 --model_id meta-llama/Llama-3.1-8B-Instruct --adapter_path outputs/qlora-llama3.1-8b-finqa`
+- **Run date:** 2026-11-30
+- **CSV:** `results_finqa_Llama-3.1-8B-Instruct_k2_openbook_finetuned.csv`
+
+| Metric | Before (base) | After (fine-tuned) |
+|---|---|---|
+| Numerical accuracy | 39.90% (77/193) | 35.23% (68/193) |
+| Exact match (text-type) | 85.71% (6/7) | 57.14% (4/7) |
+| Average F1 (text-type) | 0.857 | 0.571 |
+
+### Key findings from fine-tuning (confirmed via `raw_output` inspection, not speculation)
+
+1. **Fine-tuning taught the model to stop reasoning — a real, double-edged behavioral change.** Average raw generation length dropped from **509 characters (before) to just 10 characters (after)**, a 98.1% reduction. Before fine-tuning, every response showed step-by-step arithmetic (e.g. `"($301 million / $2,575 million) * 100 = 11.68%"`) before a final answer. After fine-tuning, the model outputs **only a bare number**, directly mimicking FinQA's training format (`format_finqa_example` maps `query → raw answer`, with zero intermediate reasoning shown — that's literally how the dataset itself is structured).
+
+2. **This hurt numerical/arithmetic accuracy** (61.14%→42.49% zero-shot, 39.90%→35.23% few-shot). This matches a well-documented effect in LLM research: chain-of-thought reasoning improves arithmetic accuracy, and training the model to skip straight to an answer removes that benefit, even on data from the same distribution it was fine-tuned on. Near-miss errors are common post-fine-tuning (e.g. `0.09573` vs ref `0.09864`) — the model is still "in the right neighborhood" but lacks the self-correction that showing work provides. Sign-flip errors (e.g. `-94.0` vs ref `94.0`) also persist.
+
+3. **This substantially helped text/categorical answers in the zero-shot case** (exact match 28.57%→71.43%, F1 0.286→0.714) — likely because yes/no and short categorical answers don't benefit from reasoning the same way, and the model's new terse, direct-answer style maps cleanly onto exact-match scoring. Note this reversed in the few-shot case (85.71%→57.14%) — the regression mechanism documented above interacts with this too, and isn't yet disentangled from the fine-tuning effect for few-shot specifically.
+
+4. **Inference efficiency improved dramatically as a side effect.** Generating ~10 characters instead of ~509 means far fewer tokens per response, directly reducing inference latency/cost — a practical deployment benefit, even though it's the same root cause (loss of CoT) that hurt numerical accuracy. This is a real trade-off worth highlighting in the final report: QLoRA fine-tuning (with this training data format) buys speed and improves non-arithmetic answer accuracy, at the cost of arithmetic reasoning accuracy.
+
 ## Still to run
 
-- TAT-QA few-shot (open-book and closed-book)
-- FinanceBench zero-shot and few-shot (open-book and closed-book)
-- QLoRA fine-tuning run, then re-run all of the above against the fine-tuned model for before/after comparison
+- ConvFinQA zero-shot and few-shot evaluation of the fine-tuned model
+- TAT-QA zero-shot/few-shot and FinanceBench zero-shot/few-shot — both "before" (base model, not yet run for TAT-QA few-shot/FinanceBench at all) and "after" (fine-tuned model)
