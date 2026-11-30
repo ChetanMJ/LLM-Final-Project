@@ -26,9 +26,10 @@ FINQA_ID = "ChanceFocus/flare-finqa"
 CONVFINQA_ID = "FinGPT/fingpt-convfinqa"
 
 
-def default_csv_path(dataset: str, model_id: str, k_shot: int) -> str:
+def default_csv_path(dataset: str, model_id: str, k_shot: int, include_context: bool = True) -> str:
     model_slug = model_id.split("/")[-1]
-    return f"results_{dataset}_{model_slug}_k{k_shot}.csv"
+    context_tag = "openbook" if include_context else "closedbook"
+    return f"results_{dataset}_{model_slug}_k{k_shot}_{context_tag}.csv"
 
 
 def build_finqa_exemplars(k: int, split: str = "train") -> list[dict]:
@@ -47,7 +48,7 @@ def build_convfinqa_exemplars(k: int, split: str = "train") -> list[dict]:
     return [{"input": dataset[i]["input"], "output": dataset[i]["output"]} for i in range(k)]
 
 
-def run_finqa_eval(client: HFChatModelClient, n: int, k_shot: int = 0, logger: ResultLogger | None = None) -> None:
+def run_finqa_eval(client: HFChatModelClient, n: int, include_context: bool = True, k_shot: int = 0, logger: ResultLogger | None = None) -> None:
     dataset = load_dataset(FINQA_ID, split="test")
     exemplars = build_finqa_exemplars(k_shot)
 
@@ -57,14 +58,15 @@ def run_finqa_eval(client: HFChatModelClient, n: int, k_shot: int = 0, logger: R
 
     for i in range(n):
         row = dataset[i]
+        prompt_input = row["query"] if include_context else row["text"]
         if k_shot > 0:
-            prompt = format_finqa_fewshot_prompt(exemplars, row["query"])
+            prompt = format_finqa_fewshot_prompt(exemplars, prompt_input)
         else:
-            prompt = format_finqa_prompt(row["query"])
+            prompt = format_finqa_prompt(prompt_input)
         prediction = parse_final_answer(client.generate(prompt))
 
         reference_number = extract_number(row["answer"])
-        logger_kwargs = dict(dataset="finqa", split="test", k_shot=k_shot, include_context=True,
+        logger_kwargs = dict(dataset="finqa", split="test", k_shot=k_shot, include_context=include_context,
                               model_id=client.model_id, question=row["text"], prediction=prediction)
         if reference_number is not None:
             pred_scaled = parse_scaled_number(prediction)
@@ -84,7 +86,7 @@ def run_finqa_eval(client: HFChatModelClient, n: int, k_shot: int = 0, logger: R
                 logger.log(**logger_kwargs, reference=row["answer"], answer_type="text", exact_match=em, f1=f1)
             print(f"Q: {row['text']}\n  pred={prediction!r} ref={row['answer']!r} em={em} f1={f1:.2f}\n")
 
-    print(f"=== FinQA results over {n} questions (k_shot={k_shot}) ===")
+    print(f"=== FinQA results over {n} questions (k_shot={k_shot}, include_context={include_context}) ===")
     if numeric_total:
         print(f"Numerical accuracy: {numeric_correct}/{numeric_total} = {numeric_correct/numeric_total:.2%}")
     if text_total:
@@ -143,6 +145,7 @@ def main() -> None:
     parser.add_argument("--n", type=int, default=50)
     parser.add_argument("--model_id", default=DEFAULT_MODEL_ID)
     parser.add_argument("--k_shot", type=int, default=0)
+    parser.add_argument("--no_context", action="store_true", help="Closed-book contamination probe (FinQA only)")
     parser.add_argument("--output_csv", default=None)
     args = parser.parse_args()
 
@@ -153,15 +156,16 @@ def main() -> None:
     print(f"Using device={device}, dtype={dtype}")
 
     client = HFChatModelClient(model_id=args.model_id, device=device, torch_dtype=dtype)
-    csv_path = args.output_csv or default_csv_path(args.dataset, args.model_id, args.k_shot)
+    include_context = not args.no_context
+    csv_path = args.output_csv or default_csv_path(args.dataset, args.model_id, args.k_shot, include_context)
     print(f"Writing structured results to: {csv_path}")
     logger = ResultLogger(csv_path)
 
     try:
         if args.dataset == "finqa":
-            run_finqa_eval(client, args.n, k_shot=args.k_shot, logger=logger)
+            run_finqa_eval(client, args.n, include_context=include_context, k_shot=args.k_shot, logger=logger)
         else:
-            run_convfinqa_eval(client, args.n, k_shot=args.k_shot, logger=logger)
+            run_convfinqa_eval(client, args.n, k_shot=args.k_shot, logger=logger)  # no closed-book variant (ConvFinQA bakes context+question together)
     finally:
         logger.close()
 
