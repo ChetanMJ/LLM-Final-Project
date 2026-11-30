@@ -88,21 +88,34 @@ def extract_number(text: str) -> float | None:
 
 
 def numerical_accuracy(prediction: str, reference: float, tolerance: float = 0.01) -> bool:
-    """TODO:
-      1. number = extract_number(prediction); if None, return False (couldn't
-         find any number -> definitely wrong).
-      2. Compare within a RELATIVE tolerance: abs(number - reference) <=
-         tolerance * abs(reference). Handle reference == 0 as a special case
-         (fall back to an absolute tolerance, e.g. abs(number) <= tolerance).
+    """Compare prediction to reference within a RELATIVE tolerance, with one
+    extra wrinkle: some datasets (e.g. FinQA) store percentage answers as a
+    decimal fraction (0.07667 meaning 7.667%), while models naturally answer
+    with a "%" string (e.g. "7.66%"). extract_number() strips the "%" but
+    does NOT divide by 100, so "7.66%" extracts as 7.66, not 0.0766 -- a
+    direct comparison against a decimal-fraction reference would wrongly
+    fail. To handle both conventions safely (without knowing which one a
+    given dataset uses), if the prediction contains "%", we additionally
+    accept a match after dividing by 100 -- this is purely additive (it can
+    only convert a previously-missed match into a correct one, never the
+    reverse), so it cannot break datasets/answers using the other convention.
     """
     number = extract_number(prediction)
     if number is None:
         return False
 
-    if reference == 0:
-        return abs(number) <= tolerance
+    def _within_tolerance(value: float) -> bool:
+        if reference == 0:
+            return abs(value) <= tolerance
+        return abs(value - reference) <= tolerance * abs(reference)
 
-    return abs(number - reference) <= tolerance * abs(reference)
+    if _within_tolerance(number):
+        return True
+
+    if "%" in prediction:
+        return _within_tolerance(number / 100)
+
+    return False
 
 
 def hallucination_flag(prediction: str, context: str) -> bool:
