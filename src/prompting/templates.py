@@ -182,3 +182,69 @@ def format_financebench_fewshot_prompt(exemplars, evidence_text, question, inclu
         f"Here are some example questions and answers:\n\n{exemplar_blocks}\n---\n\n"
         f"Now answer this question:\n\n{context_block}Question: {question}\n"
     )
+
+
+def format_finqa_prompt(query: str) -> str:
+    """Build a zero-shot prompt for a single FinQA question. `query` already
+    contains the context + question combined (that's how FinQA ships it),
+    so we just add our own answer-formatting instruction on top."""
+    instructions = (
+        "You are a financial analyst assistant. Answer the question using "
+        "numerical reasoning where needed. Keep your reasoning brief, then "
+        "end your response with a single line in the exact form:\n"
+        "Final Answer: <answer>\n"
+    )
+    return f"{instructions}\n{query}\n"
+
+
+def _format_finqa_example_block(query: str, answer: str) -> str:
+    return f"{query}\nFinal Answer: {answer}\n"
+
+
+def format_finqa_fewshot_prompt(exemplars: list[dict], query: str) -> str:
+    """`exemplars` is a list of dicts: {"query", "answer"}."""
+    instructions = (
+        "You are a financial analyst assistant. Answer the question using "
+        "numerical reasoning where needed. Keep your reasoning brief, then "
+        "end your response with a single line in the exact form:\n"
+        "Final Answer: <answer>\n"
+    )
+    exemplar_blocks = "\n---\n".join(
+        _format_finqa_example_block(ex["query"], ex["answer"]) for ex in exemplars
+    )
+    return (
+        f"{instructions}\n"
+        f"Here are some example questions and answers:\n\n{exemplar_blocks}\n---\n\n"
+        f"Now answer this question:\n\n{query}\n"
+    )
+
+
+def format_convfinqa_prompt(instruction: str, input_text: str) -> str:
+    """Build a zero-shot prompt for a single ConvFinQA question. `input_text`
+    already contains the context + conversation history + final question."""
+    formatting_instruction = (
+        "Keep your reasoning brief, then end your response with a single "
+        "line in the exact form:\nFinal Answer: <answer>\n"
+    )
+    return f"{instruction}\n{formatting_instruction}\n{input_text}\n"
+
+
+def _format_convfinqa_example_block(input_text: str, output: str) -> str:
+    return f"{input_text}\nFinal Answer: {output}\n"
+
+
+def format_convfinqa_fewshot_prompt(exemplars: list[dict], instruction: str, input_text: str) -> str:
+    """`exemplars` is a list of dicts: {"input", "output"}."""
+    formatting_instruction = (
+        "Keep your reasoning brief, then end your response with a single "
+        "line in the exact form:\nFinal Answer: <answer>\n"
+    )
+    exemplar_blocks = "\n---\n".join(
+        _format_convfinqa_example_block(ex["input"], ex["output"]) for ex in exemplars
+    )
+    return (
+        f"{instruction}\n{formatting_instruction}\n"
+        f"Here are some example questions and answers:\n\n{exemplar_blocks}\n---\n\n"
+        f"Now answer this question:\n\n{input_text}\n"
+    )
+
