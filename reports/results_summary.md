@@ -31,7 +31,31 @@ Results from `scripts/run_baseline_eval.py`. Raw per-question data for each run 
 
 **Interpretation:** With the table removed, every metric collapses (numerical accuracy 70.79% → 0.22%, hallucination rate 18.87% → 73.67%). The model cannot answer correctly without the source context, which indicates it has **not** memorized TAT-QA's answers — it genuinely depends on the provided table, supporting the validity of the open-book results above as a measure of real reading-comprehension/reasoning rather than memorization.
 
+## Metric fix: percentage-as-decimal scoring bug (2026-11-29)
+
+While reviewing the FinQA baseline below, found that `numerical_accuracy` (in `src/eval/metrics.py`) was scoring many correct answers as wrong. FinQA stores percentage answers as a decimal fraction (e.g. `0.07667` meaning 7.667%), but the model naturally answers with a `"%"` string (e.g. `"7.66%"`). `extract_number` stripped the `%` sign but never divided by 100, so `"7.66%"` was compared directly against `0.07667` and failed, even though they represent the same value.
+
+**Fix:** `numerical_accuracy` now additionally accepts a match after dividing the extracted number by 100 whenever the prediction string contains `%`. This is purely additive (can only convert a previously-missed match into a correct one), so it cannot change any already-correct scoring on TAT-QA/FinanceBench. Rescoring the FinQA baseline below with the fix raised numerical accuracy from 13.47% to **61.14%** — the bug was responsible for most of the apparent "failures."
+
+## FinQA — Llama 3.1 8B Instruct — Zero-shot — Open-book (before fine-tuning)
+
+- **Config:** `--dataset finqa --n 200 --model_id meta-llama/Llama-3.1-8B-Instruct` (test split, k_shot=0)
+- **Run date:** 2026-11-29
+- **CSV:** `results_finqa_Llama-3.1-8B-Instruct_k0.csv`
+
+| Metric | Score |
+|---|---|
+| Numerical accuracy (rescored w/ % fix) | 61.14% (118/193) |
+| Exact match (text-type answers) | 28.57% (2/7) |
+| Average F1 (text-type answers) | 0.286 |
+
+This is the "before fine-tuning" near-distribution baseline — FinQA's `train` split will be used for QLoRA fine-tuning, and this held-out `test` split result will be compared against the same eval run on the fine-tuned model.
+
 ## Still to run
 
+- FinQA closed-book contamination probe (`--no_context`) — checks whether the base model already memorized FinQA (a well-known public benchmark) from pretraining
+- FinQA few-shot
+- ConvFinQA zero-shot and few-shot (open-book only — no closed-book variant possible, context+question are baked together in `input`)
 - TAT-QA few-shot (open-book and closed-book)
 - FinanceBench zero-shot and few-shot (open-book and closed-book)
+- QLoRA fine-tuning run, then re-run all of the above against the fine-tuned model for before/after comparison
