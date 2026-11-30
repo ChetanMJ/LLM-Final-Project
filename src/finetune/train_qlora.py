@@ -50,8 +50,8 @@ def build_sft_config(output_dir: str, dry_run: bool) -> SFTConfig:
         )
     return SFTConfig(
         output_dir=output_dir,
-        per_device_train_batch_size=4,
-        gradient_accumulation_steps=4,
+        per_device_train_batch_size=8,
+        gradient_accumulation_steps=2,
         num_train_epochs=2,
         learning_rate=2e-4,
         bf16=True,
