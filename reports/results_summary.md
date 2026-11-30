@@ -182,5 +182,10 @@ Unlike FinQA, **ConvFinQA's numerical accuracy substantially *improved* after fi
 
 ## Still to run
 
-- Experiment: can the fine-tuned model still be coaxed into chain-of-thought via a more forceful prompt instruction? (in progress)
 - TAT-QA zero-shot/few-shot and FinanceBench zero-shot/few-shot — both "before" (base model, not yet run for TAT-QA few-shot/FinanceBench at all) and "after" (fine-tuned model)
+
+## Experiment: can the fine-tuned model still be prompted into chain-of-thought?
+
+- **Script:** `scripts/test_cot_forcing.py` — tested 5 real FinQA test questions against the fine-tuned model with two prompts: (1) the normal eval prompt, and (2) a forceful prompt explicitly requiring visible step-by-step reasoning ("You MUST show your complete step-by-step calculation... Do NOT respond with just a bare number -- that is not acceptable").
+- **Result: No.** Both prompts produced nearly identical bare-number outputs (e.g. `'0.09573'` vs `'0.09568'` for the same question — a tiny difference attributable to normal decoding variance from different prompt tokens, not genuine reasoning). The model completely ignored the explicit instruction to show its work.
+- **Interpretation:** The QLoRA adapter's learned bias toward terse, bare-answer responses is strong enough to override an explicit, directly-contradicting prompt instruction. This is plausible given the training data: every one of the ~17,355 training examples uniformly demonstrated a bare-answer response with zero counter-examples showing reasoning — creating a very entrenched behavioral pattern that isn't just a stylistic preference, but appears to dominate instruction-following for this specific response-format decision. This suggests recovering chain-of-thought behavior after this kind of fine-tuning would likely require retraining with a mixed dataset (some examples showing reasoning, some bare answers) rather than prompting alone.
