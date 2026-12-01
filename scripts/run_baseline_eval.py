@@ -295,6 +295,7 @@ def main() -> None:
     parser.add_argument("--dataset", choices=["tatqa", "financebench"], required=True)
     parser.add_argument("--n", type=int, default=5)
     parser.add_argument("--model_id", default=DEFAULT_MODEL_ID)
+    parser.add_argument("--adapter_path", default=None, help="Path to a trained LoRA adapter, to evaluate the fine-tuned model instead of the base model")
     parser.add_argument("--no_context", action="store_true", help="Closed-book contamination probe")
     parser.add_argument("--split", default="validation", help="TAT-QA split (train/validation/test). Ignored for financebench.")
     parser.add_argument("--k_shot", type=int, default=0, help="Number of few-shot exemplars (0 = zero-shot)")
@@ -307,10 +308,12 @@ def main() -> None:
         device, dtype = "cpu", torch.float32
     print(f"Using device={device}, dtype={dtype}")
 
-    client = HFChatModelClient(model_id=args.model_id, device=device, torch_dtype=dtype)
+    client = HFChatModelClient(model_id=args.model_id, device=device, torch_dtype=dtype, adapter_path=args.adapter_path)
     include_context = not args.no_context
 
     csv_path = args.output_csv or default_csv_path(args.dataset, args.model_id, args.k_shot, include_context)
+    if args.adapter_path:
+        csv_path = csv_path.replace(".csv", "_finetuned.csv")
     print(f"Writing structured results to: {csv_path}")
     logger = ResultLogger(csv_path)
 
