@@ -180,9 +180,54 @@ Unlike FinQA, **ConvFinQA's numerical accuracy substantially *improved* after fi
 
 **Plausible explanation**: ConvFinQA's conversational format means many of its questions are simple follow-ups referencing values already computed or stated earlier in the same conversation (visible in the `input` field's baked-in history) — closer to **retrieval/extraction** than the from-scratch multi-step arithmetic FinQA's single-shot questions often require. Direct, terse answering may suit that retrieval-style task well, while it removes a genuine reasoning aid FinQA's harder computations benefit from. This suggests QLoRA fine-tuning's net effect on numerical reasoning **depends on the underlying task structure**, not just the training data format — a nuanced, genuine finding for the project's "complementarity" research question, not a single uniform "fine-tuning helps/hurts" story.
 
+## TAT-QA — Llama 3.1 8B Instruct — Few-shot (k=2) — Open-book (before fine-tuning)
+
+- **Config:** `--dataset tatqa --n 274 --k_shot 2 --model_id meta-llama/Llama-3.1-8B-Instruct` (validation split)
+- **Run date:** 2026-12-01
+- **CSV:** `results_tatqa_Llama-3.1-8B-Instruct_k2_openbook.csv`
+
+| Metric | Zero-shot | Few-shot (k=2) |
+|---|---|---|
+| Numerical accuracy | 70.79% (635/897) | 69.27% (629/908) |
+| Exact match | 38.55% (288/747) | 53.40% (393/736) |
+| Average F1 | 0.562 | 0.710 |
+| Hallucination rate (non-arithmetic only) | 18.87% (177/938) | 14.29% (134/938) |
+
+**Notably, TAT-QA few-shot does NOT show the catastrophic self-correction regression seen in FinQA/ConvFinQA.** Numerical accuracy is roughly flat (70.79%→69.27%), while exact match and hallucination rate both *improved* with few-shot exemplars. This suggests the FinQA/ConvFinQA few-shot regression is not a universal property of this model's few-shot behavior, but specific to how those particular terse, no-reasoning exemplars interacted with FinQA/ConvFinQA's prompt style — worth noting as a boundary condition on that earlier finding.
+
+## FinanceBench — Llama 3.1 8B Instruct — Zero-shot (before fine-tuning)
+
+- **Config:** `--dataset financebench --n 150 --model_id meta-llama/Llama-3.1-8B-Instruct` (train split, only split available)
+- **Run date:** 2026-12-01
+- **CSVs:** `results_financebench_Llama-3.1-8B-Instruct_k0_openbook.csv`, `results_financebench_Llama-3.1-8B-Instruct_k0_closedbook.csv`
+
+| Metric | Open-book | Closed-book (contamination probe) |
+|---|---|---|
+| Numerical accuracy | 9.33% (14/150) | 0.67% (1/150) |
+| Hallucination rate (extraction-only, n=31) | 32.26% (10/31) | 64.52% (20/31) |
+
+**Interpretation:** FinanceBench is substantially harder than TAT-QA/FinQA/ConvFinQA for this model even open-book (9.33% vs. 56-71% elsewhere) — consistent with FinanceBench's harder multi-step SEC-filing calculations requiring precise line-item extraction across full filing excerpts. The closed-book collapse (9.33%→0.67%, hallucination rate roughly doubling) confirms no memorization, same pattern as TAT-QA/FinQA.
+
+## FinanceBench — Llama 3.1 8B Instruct — Few-shot (k=2) (before fine-tuning)
+
+- **Config:** `--dataset financebench --n 148 --k_shot 2 --model_id meta-llama/Llama-3.1-8B-Instruct` (n=148, not 150, to avoid exemplar/eval-row overlap — see `build_financebench_exemplars` docstring)
+- **Run date:** 2026-12-01
+- **CSVs:** `results_financebench_Llama-3.1-8B-Instruct_k2_openbook.csv`, `results_financebench_Llama-3.1-8B-Instruct_k2_closedbook.csv`
+
+| Metric | Open-book | Closed-book |
+|---|---|---|
+| Numerical accuracy | 7.43% (11/148) | 0.00% (0/148) |
+| Hallucination rate (extraction-only, n=31) | 38.71% (12/31) | 29.03% (9/31) |
+
+Numerical accuracy is slightly lower with few-shot (9.33%→7.43%), a small-scale echo of the FinQA/ConvFinQA few-shot pattern, though FinanceBench's overall low scores and small sample (150 rows) make this less conclusive than the FinQA finding.
+
+## Note on scope: TAT-QA few-shot closed-book was NOT run
+
+Originally included in the batch plan, then deliberately cancelled partway through (~3h elapsed, ~150/1644 questions done, closed-book running ~10x slower per-question than open-book since the model doesn't converge on a confident answer without context). On reflection this run was unnecessary to begin with: contamination is a fixed property of pretraining exposure, not prompting style — the zero-shot closed-book result already definitively establishes TAT-QA was not memorized, so a few-shot closed-book re-check would not have revealed anything new.
+
 ## Still to run
 
-- TAT-QA zero-shot/few-shot and FinanceBench zero-shot/few-shot — both "before" (base model, not yet run for TAT-QA few-shot/FinanceBench at all) and "after" (fine-tuned model)
+- TAT-QA and FinanceBench evaluation of the fine-tuned model (zero-shot/few-shot, open-book; closed-book not needed per the contamination-is-prompting-independent reasoning above)
 
 ## Experiment: can the fine-tuned model still be prompted into chain-of-thought?
 
