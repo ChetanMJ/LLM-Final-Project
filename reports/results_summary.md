@@ -225,9 +225,31 @@ Numerical accuracy is slightly lower with few-shot (9.33%→7.43%), a small-scal
 
 Originally included in the batch plan, then deliberately cancelled partway through (~3h elapsed, ~150/1644 questions done, closed-book running ~10x slower per-question than open-book since the model doesn't converge on a confident answer without context). On reflection this run was unnecessary to begin with: contamination is a fixed property of pretraining exposure, not prompting style — the zero-shot closed-book result already definitively establishes TAT-QA was not memorized, so a few-shot closed-book re-check would not have revealed anything new.
 
+## MAJOR FINDING: QLoRA fine-tuning catastrophically fails to transfer to out-of-distribution datasets (TAT-QA, FinanceBench)
+
+- **Configs:** Same as the base-model TAT-QA/FinanceBench runs above, but with `--adapter_path outputs/qlora-llama3.1-8b-finqa` (fine-tuned model)
+- **Run date:** 2026-12-01
+- **CSVs:** `results_tatqa_Llama-3.1-8B-Instruct_k0_openbook_finetuned.csv`, `results_tatqa_Llama-3.1-8B-Instruct_k2_openbook_finetuned.csv`, `results_financebench_Llama-3.1-8B-Instruct_k0_openbook_finetuned.csv`, `results_financebench_Llama-3.1-8B-Instruct_k2_openbook_finetuned.csv`
+
+| Dataset | Metric | Before (base) | After (fine-tuned) |
+|---|---|---|---|
+| TAT-QA zero-shot | Numerical accuracy | 70.79% (635/897) | **21.89% (155/708)** |
+| TAT-QA zero-shot | Exact match | 38.55% (288/747) | **21.05% (197/936)** |
+| TAT-QA few-shot | Numerical accuracy | 69.27% (629/908) | **19.86% (141/710)** |
+| TAT-QA few-shot | Exact match | 53.40% (393/736) | **24.95% (233/934)** |
+| FinanceBench zero-shot | Numerical accuracy | 9.33% (14/150) | **0.00% (0/150)** |
+| FinanceBench few-shot | Numerical accuracy | 7.43% (11/148) | **0.00% (0/148)** |
+
+**Root cause (confirmed via `raw_output` inspection — not speculation): the fine-tuned model's response is overwhelmingly a completely empty string on both TAT-QA and FinanceBench.** This is a more severe failure mode than the FinQA/ConvFinQA "bare terse number" behavior documented earlier — on out-of-distribution prompts, the model often generates nothing at all, rather than a short-but-wrong answer.
+
+**Interpretation:** This is unlike the FinQA/ConvFinQA results, which showed a nuanced *content-level* trade-off (losing chain-of-thought reasoning, helping or hurting depending on task structure). Here, the failure looks structural: `format_finqa_example`/`format_convfinqa_example` (the training data formatters) build training examples directly from FinQA/ConvFinQA's own pre-built instruction phrasing and context formatting, with zero reasoning shown. Fine-tuning on ~17,355 examples that are *uniformly* structured this way appears to have overfit the model not just to a terse *answer style*, but to the FinQA/ConvFinQA *prompt structure/phrasing* itself. When given a different prompt template (`format_tatqa_prompt`/`format_financebench_prompt` — different instruction wording, table/evidence formatting, "You are a financial analyst assistant..." framing never seen during training), the model frequently fails to produce any output at all, rather than falling back to its original (pre-fine-tuning) reasoning behavior.
+
+**Why this matters for the project's core research question:** this is strong evidence that **narrow, single-format QLoRA fine-tuning can severely damage general-purpose capability on tasks/prompt-formats outside the fine-tuning distribution**, even when the underlying domain (financial QA) is the same. This is a meaningful argument in favor of RAG as a complementary (or alternative) approach: RAG augments the *input* without altering the model's weights/behavior at all, so it carries no risk of this kind of generalization collapse. It also suggests that a more robust fine-tuning recipe (e.g., training on a greater diversity of prompt formats/instruction styles, or preserving some reasoning-style examples) would likely be necessary before QLoRA fine-tuning could be deployed without this kind of regression on other real-world query formats.
+
 ## Still to run
 
-- TAT-QA and FinanceBench evaluation of the fine-tuned model (zero-shot/few-shot, open-book; closed-book not needed per the contamination-is-prompting-independent reasoning above)
+- RAG retrieval pipeline (SEC filing index + retrieval-augmented inference)
+- Full evaluation matrix: base vs. fine-tuned × no-RAG vs. RAG
 
 ## Experiment: can the fine-tuned model still be prompted into chain-of-thought?
 
