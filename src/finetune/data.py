@@ -44,6 +44,36 @@ def format_convfinqa_example(row: dict, tokenizer: PreTrainedTokenizerBase) -> s
     ]
     return tokenizer.apply_chat_template(messages, tokenize=False)
 
+
+def format_finqa_cot_example(row: dict, tokenizer: PreTrainedTokenizerBase) -> str:
+    """Convert one self-distilled FinQA CoT row ({"query": ..., "cot_response": ...})
+    into a single chat-formatted training string.
+
+    TODO: same idea as format_finqa_example, but the assistant turn's content
+    is row["cot_response"] (the model's own kept reasoning + final answer)
+    instead of row["answer"].
+    """
+    messages = [
+        {"role": "user", "content": row["query"]},
+        {"role": "assistant", "content": row["cot_response"]},
+    ]
+    return tokenizer.apply_chat_template(messages, tokenize=False)
+
+
+def format_convfinqa_cot_example(row: dict, tokenizer: PreTrainedTokenizerBase) -> str:
+    """Convert one self-distilled ConvFinQA CoT row
+    ({"instruction": ..., "input": ..., "cot_response": ...}) into a single
+    chat-formatted training string.
+
+    TODO: same idea as format_convfinqa_example, but the assistant turn's
+    content is row["cot_response"] instead of row["output"].
+    """
+    messages = [
+        {"role": "user", "content": row["instruction"] + "\n" + row["input"]},
+        {"role": "assistant", "content": row["cot_response"]},
+    ]
+    return tokenizer.apply_chat_template(messages, tokenize=False)
+
 if __name__ == "__main__":
     # Quick sanity check using the small local Qwen model's tokenizer (we
     # only need its chat template here, not the model weights themselves).
