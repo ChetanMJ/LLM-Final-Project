@@ -15,7 +15,12 @@ import requests
 from datasets import load_dataset
 
 OUTPUT_DIR = "data/sec_filings/raw"
-USER_AGENT = "Mozilla/5.0 (research project; contact: your-email@example.com)"
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                  "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+    "Accept": "application/pdf,text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "en-US,en;q=0.9",
+}
 
 
 def get_unique_filings() -> list[dict]:
@@ -60,7 +65,12 @@ def download_filing(doc_name: str, doc_link: str, output_dir: str) -> bool:
     if os.path.exists(dest_path):
         return True
 
-    response = requests.get(doc_link, headers={"User-Agent": USER_AGENT}, timeout=30)
+    try:
+        response = requests.get(doc_link, headers=HEADERS, timeout=30)
+    except requests.exceptions.RequestException as e:
+        print(f"Warning: failed to download {doc_name} ({e})")
+        return False
+
     if response.ok:
         with open(dest_path, "wb") as f:
             f.write(response.content)
