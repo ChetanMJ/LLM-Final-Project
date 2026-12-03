@@ -29,12 +29,12 @@ FINQA_ID = "ChanceFocus/flare-finqa"
 CONVFINQA_ID = "FinGPT/fingpt-convfinqa"
 
 
-def generate_finqa_cot_data(client: HFChatModelClient, n: int) -> list[dict]:
-    """Generate CoT reasoning for `n` FinQA train rows, keeping only examples
-    where the model's final answer is correct.
+def generate_finqa_cot_data(client: HFChatModelClient, n: int, start: int = 0) -> list[dict]:
+    """Generate CoT reasoning for `n` FinQA train rows starting at `start`,
+    keeping only examples where the model's final answer is correct.
 
     TODO:
-      1. Load FinQA's "train" split, select the first `n` rows.
+      1. Load FinQA's "train" split, select rows [start, start+n).
       2. For each row:
          a. Build the prompt with format_finqa_prompt(row["query"]) (same
             function used for eval -- it already asks for brief reasoning
@@ -59,8 +59,9 @@ def generate_finqa_cot_data(client: HFChatModelClient, n: int) -> list[dict]:
 
     dataset = load_dataset(FINQA_ID, split="train")
     kept = []
+    end = min(start + n, len(dataset))
 
-    for i in range(n):
+    for i in range(start, end):
         row = dataset[i]
         prompt = format_finqa_prompt(row["query"])
         raw_output = client.generate(prompt)
@@ -76,18 +77,18 @@ def generate_finqa_cot_data(client: HFChatModelClient, n: int) -> list[dict]:
         if correct:
             kept.append({"query": row["query"], "cot_response": raw_output})
 
-        if (i + 1) % 100 == 0:
-            print(f"{i + 1}/{n} processed, {len(kept)} kept so far")
+        if (i - start + 1) % 100 == 0:
+            print(f"{i - start + 1}/{end - start} processed, {len(kept)} kept so far")
 
     return kept
 
 
-def generate_convfinqa_cot_data(client: HFChatModelClient, n: int) -> list[dict]:
-    """Generate CoT reasoning for `n` ConvFinQA train rows, keeping only
-    examples where the model's final answer is correct.
+def generate_convfinqa_cot_data(client: HFChatModelClient, n: int, start: int = 0) -> list[dict]:
+    """Generate CoT reasoning for `n` ConvFinQA train rows starting at `start`,
+    keeping only examples where the model's final answer is correct.
 
     TODO: same idea as generate_finqa_cot_data, but:
-      1. Load ConvFinQA's "train" split, select the first `n` rows.
+      1. Load ConvFinQA's "train" split, select rows [start, start+n).
       2. Build the prompt with format_convfinqa_prompt(row["instruction"], row["input"]).
       3. Compare against row["output"] instead of row["answer"].
       4. Append {"instruction": row["instruction"], "input": row["input"],
@@ -99,8 +100,9 @@ def generate_convfinqa_cot_data(client: HFChatModelClient, n: int) -> list[dict]
 
     dataset = load_dataset(CONVFINQA_ID, split="train")
     kept = []
+    end = min(start + n, len(dataset))
 
-    for i in range(n):
+    for i in range(start, end):
         row = dataset[i]
         prompt = format_convfinqa_prompt(row["instruction"], row["input"])
         raw_output = client.generate(prompt)
@@ -116,8 +118,8 @@ def generate_convfinqa_cot_data(client: HFChatModelClient, n: int) -> list[dict]
         if correct:
             kept.append({"instruction": row["instruction"], "input": row["input"], "cot_response": raw_output})
 
-        if (i + 1) % 100 == 0:
-            print(f"{i + 1}/{n} processed, {len(kept)} kept so far")
+        if (i - start + 1) % 100 == 0:
+            print(f"{i - start + 1}/{end - start} processed, {len(kept)} kept so far")
 
     return kept
 
@@ -139,6 +141,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--dataset", choices=["finqa", "convfinqa"], required=True)
     parser.add_argument("--n", type=int, default=3000)
+    parser.add_argument("--start", type=int, default=0, help="Row offset to start from, to extend a prior run over the remaining rows without redoing them")
     parser.add_argument("--model_id", default=MODEL_ID, help="Override for local CPU testing, e.g. Qwen/Qwen2.5-0.5B-Instruct")
     parser.add_argument("--output", default=None, help="Override the output JSONL path")
     args = parser.parse_args()
@@ -152,11 +155,12 @@ def main() -> None:
     client = HFChatModelClient(model_id=args.model_id, device=device, torch_dtype=dtype)
 
     if args.dataset == "finqa":
-        examples = generate_finqa_cot_data(client, args.n)
-        output_path = args.output or "data/processed/finqa_cot_train.jsonl"
+        examples = generate_finqa_cot_data(client, args.n, start=args.start)
+        default_path = "data/processed/finqa_cot_train.jsonl" if args.start == 0 else "data/processed/finqa_cot_train_part2.jsonl"
     else:
-        examples = generate_convfinqa_cot_data(client, args.n)
-        output_path = args.output or "data/processed/convfinqa_cot_train.jsonl"
+        examples = generate_convfinqa_cot_data(client, args.n, start=args.start)
+        default_path = "data/processed/convfinqa_cot_train.jsonl" if args.start == 0 else "data/processed/convfinqa_cot_train_part2.jsonl"
+    output_path = args.output or default_path
 
     save_jsonl(examples, output_path)
     print(f"Kept {len(examples)}/{args.n} examples (correct final answer). Saved to {output_path}")
