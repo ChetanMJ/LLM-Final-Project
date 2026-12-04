@@ -19,3 +19,4 @@ numpy
 tqdm
 jupyter
 matplotlib
+pypdf
