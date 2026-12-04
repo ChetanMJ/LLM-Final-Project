@@ -11,6 +11,7 @@ Run:
 """
 import argparse
 import csv
+import os
 import re
 
 import torch
@@ -47,6 +48,8 @@ class ResultLogger:
     ]
 
     def __init__(self, path: str):
+        if os.path.exists(path):
+            print(f"WARNING: {path} already exists and will be overwritten.")
         self.file = open(path, "w", newline="")
         self.writer = csv.DictWriter(self.file, fieldnames=self.FIELDS)
         self.writer.writeheader()
@@ -331,7 +334,8 @@ def main() -> None:
 
     csv_path = args.output_csv or default_csv_path(args.dataset, args.model_id, args.k_shot, include_context)
     if args.adapter_path:
-        csv_path = csv_path.replace(".csv", "_finetuned.csv")
+        adapter_slug = os.path.basename(args.adapter_path.rstrip("/"))
+        csv_path = csv_path.replace(".csv", f"_finetuned_{adapter_slug}.csv")
     if args.rag:
         csv_path = csv_path.replace(".csv", "_rag.csv")
     print(f"Writing structured results to: {csv_path}")

@@ -7,6 +7,7 @@ Run:
     python scripts/run_finetune_eval.py --dataset convfinqa --n 50 --k_shot 2
 """
 import argparse
+import os
 
 import torch
 from datasets import load_dataset
@@ -26,10 +27,10 @@ FINQA_ID = "ChanceFocus/flare-finqa"
 CONVFINQA_ID = "FinGPT/fingpt-convfinqa"
 
 
-def default_csv_path(dataset: str, model_id: str, k_shot: int, include_context: bool = True, finetuned: bool = False) -> str:
+def default_csv_path(dataset: str, model_id: str, k_shot: int, include_context: bool = True, adapter_path: str | None = None) -> str:
     model_slug = model_id.split("/")[-1]
     context_tag = "openbook" if include_context else "closedbook"
-    suffix = "_finetuned" if finetuned else ""
+    suffix = f"_finetuned_{os.path.basename(adapter_path.rstrip('/'))}" if adapter_path else ""
     return f"results_{dataset}_{model_slug}_k{k_shot}_{context_tag}{suffix}.csv"
 
 
@@ -151,7 +152,7 @@ def main() -> None:
 
     client = HFChatModelClient(model_id=args.model_id, device=device, torch_dtype=dtype, adapter_path=args.adapter_path)
     include_context = not args.no_context
-    csv_path = args.output_csv or default_csv_path(args.dataset, args.model_id, args.k_shot, include_context, finetuned=args.adapter_path is not None)
+    csv_path = args.output_csv or default_csv_path(args.dataset, args.model_id, args.k_shot, include_context, adapter_path=args.adapter_path)
     print(f"Writing structured results to: {csv_path}")
     logger = ResultLogger(csv_path)
 
