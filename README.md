@@ -65,6 +65,17 @@ pip install -r requirements.txt
 huggingface-cli login
 ```
 
+## RAG retrieval evaluation methodology
+
+`scripts/eval_rag_retrieval.py` measures **Recall@k** (does the chunk needed to answer a question actually get retrieved?) against FinanceBench's own gold `evidence_text`, without calling any LLM — pure embedding + search, so it's cheap to iterate on before spending GPU time on full generation.
+
+FinanceBench has only a single 150-row split (no separate train/val/test), and it is used purely as an evaluation set throughout this project (never trained on). This creates a risk: tuning retrieval parameters like `k` (and especially subjective scoring thresholds) by checking their effect on FinanceBench results is a form of test-set leakage — it lets us cherry-pick whatever configuration happens to score best on the exact data we report final numbers on, rather than honestly measuring retrieval quality.
+
+To avoid this:
+- The first `DEV_SIZE` (20) questions are reserved as a **dev split**, used *only* for picking `k` (via `--split dev`). This doesn't collide with `run_baseline_eval.py`'s few-shot exemplars, which are drawn from the *end* of the same dataset (`build_financebench_exemplars`).
+- The remaining ~130 questions are the **held-out eval split** (`--split eval`), checked only *after* `k` is already fixed, and reported as-is — no further adjustment based on the result.
+- The recall-scoring metric itself prefers **numeric match** (`is_recalled_numeric`: does a retrieved chunk contain one of the specific numbers in the gold evidence, within a relative tolerance?) over a generic word-overlap check, since an early word-overlap-with-tunable-threshold approach was found to be unstable (recall swung from ~37% to ~74% just by loosening the threshold from 0.6 to 0.3), making it unsuitable as an honest metric. A fixed, untuned word-overlap threshold (0.6) is kept only as a fallback for the rare evidence snippet with no extractable numbers.
+
 ## Known metric limitations
 
 - **Hallucination rate** (`hallucination_flag` in `src/eval/metrics.py`) compares the *magnitude* of numbers cited in a prediction against numbers present in the source context, ignoring sign. This avoids false positives from accounting notation (e.g. a cash outflow shown as `(1,577)` in a table vs. a natural-language answer describing it as `"$1,577 million"`), but as a trade-off it will not catch a model that reports the correct magnitude with the wrong direction (e.g. calling a `+500` gain a `-500` loss).

@@ -24,8 +24,11 @@ from src.prompting.templates import (
     format_tatqa_fewshot_prompt,
     format_tatqa_prompt,
 )
+from src.rag.retriever import EMBEDDING_MODEL_ID, load_index, retrieve
 
 DEFAULT_MODEL_ID = "Qwen/Qwen2.5-0.5B-Instruct"  # swap to meta-llama/Llama-3.1-8B-Instruct on AWS
+RAG_INDEX_DIR = "data/processed/rag_index"
+RAG_K = 3  # chosen via scripts/eval_rag_retrieval.py's dev split, see README
 _SCALE_MULTIPLIERS = {
     "thousand": 1_000,
     "million": 1_000_000,
@@ -234,11 +237,17 @@ def run_tatqa_eval(client: HFChatModelClient, n: int, include_context: bool, spl
               f"{hallucinated_count}/{hallucination_eligible_total} = {hallucinated_count/hallucination_eligible_total:.2%}")
             
 
-def run_financebench_eval(client: HFChatModelClient, n: int, include_context: bool, k_shot: int = 0, logger: ResultLogger | None = None) -> None:
+def run_financebench_eval(client: HFChatModelClient, n: int, include_context: bool, k_shot: int = 0, logger: ResultLogger | None = None, use_rag: bool = False) -> None:
     from src.eval.metrics import extract_number
 
     dataset = load_dataset("PatronusAI/financebench", split="train")
     exemplars = build_financebench_exemplars(k_shot, n)
+
+    if use_rag:
+        from sentence_transformers import SentenceTransformer
+        rag_index, rag_metadata = load_index(RAG_INDEX_DIR)
+        rag_indexed_doc_names = {m["doc_name"] for m in rag_metadata}
+        rag_model = SentenceTransformer(EMBEDDING_MODEL_ID)
 
     total = 0
     correct = 0
@@ -247,9 +256,17 @@ def run_financebench_eval(client: HFChatModelClient, n: int, include_context: bo
 
     for i in range(n):
         row = dataset[i]
-        evidence_text = row["evidence"][0]["evidence_text"]
         question = row["question"]
         reference = extract_number(row["answer"])
+
+        if use_rag:
+            if row["doc_name"] not in rag_indexed_doc_names:
+                print(f"Q: {question}\n  skipped (filing {row['doc_name']!r} not in RAG index)\n")
+                continue
+            retrieved = retrieve(question, rag_index, rag_metadata, rag_model, k=RAG_K, doc_name=row["doc_name"])
+            evidence_text = "\n\n".join(chunk["text"] for chunk in retrieved)
+        else:
+            evidence_text = row["evidence"][0]["evidence_text"]
 
         if k_shot > 0:
             prompt = format_financebench_fewshot_prompt(exemplars, evidence_text, question, include_context)
@@ -299,6 +316,7 @@ def main() -> None:
     parser.add_argument("--no_context", action="store_true", help="Closed-book contamination probe")
     parser.add_argument("--split", default="validation", help="TAT-QA split (train/validation/test). Ignored for financebench.")
     parser.add_argument("--k_shot", type=int, default=0, help="Number of few-shot exemplars (0 = zero-shot)")
+    parser.add_argument("--rag", action="store_true", help="FinanceBench only: use retrieved SEC filing chunks instead of oracle evidence_text")
     parser.add_argument("--output_csv", default=None, help="Override the auto-generated CSV output filename")
     args = parser.parse_args()
 
@@ -314,6 +332,8 @@ def main() -> None:
     csv_path = args.output_csv or default_csv_path(args.dataset, args.model_id, args.k_shot, include_context)
     if args.adapter_path:
         csv_path = csv_path.replace(".csv", "_finetuned.csv")
+    if args.rag:
+        csv_path = csv_path.replace(".csv", "_rag.csv")
     print(f"Writing structured results to: {csv_path}")
     logger = ResultLogger(csv_path)
 
@@ -321,12 +341,10 @@ def main() -> None:
         if args.dataset == "tatqa":
             run_tatqa_eval(client, args.n, include_context, split=args.split, k_shot=args.k_shot, logger=logger)
         else:
-            run_financebench_eval(client, args.n, include_context, k_shot=args.k_shot, logger=logger)
+            run_financebench_eval(client, args.n, include_context, k_shot=args.k_shot, logger=logger, use_rag=args.rag)
     finally:
         logger.close()
 
 
-if __name__ == "__main__":
-    main()
 if __name__ == "__main__":
     main()
